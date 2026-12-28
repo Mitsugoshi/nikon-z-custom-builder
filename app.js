@@ -271,12 +271,12 @@ function drawFeatures() {
   for (const g of list) {
     const inside = pack.features.filter(f => groupOf(f) === g.id);
     if (!inside.length) continue;
-    const count = h('span', { class: 'n' }), n = h('span', { class: 'n' }), name = say(g.name), slot = h('div', { class: 'slot' });
+    const count = h('span', { class: 'n' }), n = h('span', { class: 'n' }), name = say(g.name);
     const buttons = inside.every(f => always(pack).has(f.id)) ? [] : [h('button', { type: 'button', class: 'plain', 'aria-label': T.groupAll(name), onclick: () => setGroup(g.id, true) }, T.all),
       h('button', { type: 'button', class: 'plain', 'aria-label': T.groupNone(name), onclick: () => setGroup(g.id, false) }, T.none)];
-    const el = h('section', { class: 'group' }, h('header', { class: 'feature-cols' }, h('h3', {}, h('span', {}, name), ' ', count), h('div', {}, buttons)), slot, h('ul', {}, inside.map(row)));
+    const el = h('section', { class: 'group' }, h('header', { class: 'feature-cols' }, h('h3', {}, h('span', {}, name), ' ', count), h('div', {}, buttons)), h('ul', {}, inside.map(row)));
     const go = h('button', { type: 'button', onclick: () => { asked = g.id; show(el); spy(); } }, h('span', {}, name), ' ', n);
-    groups.set(g.id, { name, ids: inside.map(f => f.id), el, go, count, n, slot, buttons });
+    groups.set(g.id, { name, ids: inside.map(f => f.id), el, go, count, n, buttons });
     $('features').append(el);
     $('jump').append(go);
   }
@@ -302,7 +302,7 @@ function reason(f, x) {
 function row(f) {
   const x = texts.features?.[f.id] ?? {}, name = title(f.id), i = k => `${k}-${f.id}`;
   const flip = onOff(f.id, { 'aria-describedby': `${i('i')} ${i('w')} ${i('t')}` });
-  const panel = h('div', { class: 'more', id: i('m'), hidden: true }), slot = h('div', { class: 'slot' });
+  const panel = h('div', { class: 'more', id: i('m'), hidden: true });
   const label = p('span', has(x.name) ? x.name : f.id);
   const more = h('button', { type: 'button', class: 'name', 'aria-expanded': 'false', 'aria-controls': i('m'), 'aria-label': T.moreAbout(name), onclick: () => press() },
     label, h('i', { class: 'chev', 'aria-hidden': 'true' }));
@@ -325,16 +325,15 @@ function row(f) {
   const hit = h('span', { class: 'hit', hidden: true }), summary = has(x.summary) && p('p', x.summary);
   if (summary) summary.append(' ', hit);
   const cell = h('span', { class: 'where', id: i('w') });
-  const el = h('li', { class: 'feature feature-cols', onclick: e => { if (wide.matches && !e.target.closest('button, a, .slot') && !String(getSelection())) press(); } },
+  const el = h('li', { class: 'feature feature-cols', onclick: e => { if (wide.matches && !e.target.closest('button, a') && !String(getSelection())) press(); } },
     more, flip,
     cell,
     h('span', { class: 'size num' }, f.size ? bytes(f.size) : ''),
     h('span', { class: `test is-${state}`, id: i('t') }, h('span', { class: 'short', 'aria-hidden': 'true' }, T.test[state]), h('span', { class: 'long' }, T.state[state])),
-    h('div', { class: 'info', id: i('i') }, summary || h('p', {}, hit), reason(f, x)),
-    slot);
+    h('div', { class: 'info', id: i('i') }, summary || h('p', {}, hit), reason(f, x)));
   const all = l => [x.name?.[l], x.summary?.[l], ...(x.about?.[l] ?? []).map(a => a.t), ...(x.warnings?.[l] ?? [])];
   const text = flat([...lines(x.about).map(a => a.t), ...lines(x.warnings)].join('\n'));
-  const both = flat([...all('en'), ...all('zh')].filter(Boolean).join('\n')), r = { el, flip, more, slot, panel, fold, hit };
+  const both = flat([...all('en'), ...all('zh')].filter(Boolean).join('\n')), r = { el, flip, more, panel, fold, hit };
   r.where = of => {   // the numbers in Custom Settings depend on the selection
     if (panel.childNodes.length) fill(panel.querySelector('.numbers'), numbers(x, of));
     const now = where(x, of), at = say(now);
@@ -452,7 +451,7 @@ function paint() {
   $('all').hidden = $('none').hidden = !!query;
   $('found').hidden = !query;
   $('found').textContent = !query ? '' : hits ? T.foundAll(hits) : T.noHits;
-  $('left').hidden = !out.length;
+  $('left').classList.toggle('none', $('left-fold').disabled = !out.length);
   $('left').querySelector('.n').textContent = out.length;
   fill($('left').querySelector('ul'), out.map(id => h('li', {}, h('button', { type: 'button', onclick: () => jump(id) }, title(id)))));
   $('count').textContent = T.count(picked.size, pack.features.length);
@@ -465,10 +464,8 @@ function paint() {
   $('build').classList.toggle('main', !result);   // once the files are there, saving them is the next step
   $('build').textContent = busy ? T.building : result ? T.again : T.build;
   fill($('msg-top'), ...note('top'));
-  fill($('msg-all'), ...note('all'));
+  fill($('said'), ...note('said'));
   fill($('copy-note'), notes.copy?.() ?? h('p', {}, T.copyNote));
-  for (const [id, g] of groups) fill(g.slot, ...note('g:' + id));
-  for (const [id, r] of rows) fill(r.slot, ...note(id));
 }
 const note = place => notes[place] ? [h('div', { class: 'note' }, notes[place]())] : [];
 const leftOut = () => [...groups.values()].flatMap(g => g.ids).filter(id => !picked.has(id));
@@ -483,24 +480,36 @@ function jump(id) {
   r.more.focus({ preventScroll: true });
 }
 
-// Shows the new selection and says in place what else has changed. "head": what has been done, for the buttons that change
-// many at once. "from": gives the button that was pressed, which gets the focus back after Undo.
-function change(next, place, { added = [], removed = [], why = {}, errors = [], head, from } = {}) {
+// Does something and keeps "el" where it is on the screen, whatever has become longer or shorter above it.
+function steady(el, act) {
+  const top = el?.getBoundingClientRect().top;
+  act();
+  const by = el?.isConnected ? el.getBoundingClientRect().top - top : 0;
+  if (by) scrollBy({ top: by, behavior: 'instant' });
+}
+
+// Shows the new selection. What else has changed is said above the foot of the page, so that the list does not move.
+// "head": what has been done; "lead": the same, but only worth a message when something else has changed too.
+// "from": gives the button that was pressed, which gets the focus back after Undo and Close.
+function change(next, { added = [], removed = [], why = {}, errors = [], head, lead, from } = {}) {
   const before = picked, code = encode(pack, before);
   picked = next;
   notes = {};
   const on = added.filter(a => a.how !== 'fixed' && !before.has(a.id)), off = removed.filter(id => before.has(id));
   const clash = errors.filter(e => e.conflict);
   if (clash.length) picked = before;
-  const undo = encode(pack, picked) !== code && (() => { change(before, 'top'); from?.().focus(); });
+  const undo = encode(pack, picked) !== code && (() => { change(before, { from }); from().focus({ preventScroll: true }); });
   if (on.length || off.length || clash.length || head) {
-    notes[place] = () => clash.length ? [h('p', {}, T.cannot(clash.map(e => names(e.conflict)).join(lang === 'zh' ? '；' : '; ')))] : [
-      head && h('p', {}, head()),
-      off.length ? h('p', {}, T.alsoOff) : null,
-      off.length ? h('ul', {}, off.map(id => h('li', {}, title(id) + T.colon + cause(why[id])))) : null,
-      on.length ? h('p', {}, T.alsoOn) : null,
-      on.length ? h('ul', {}, on.map(a => h('li', {}, title(a.id) + T.colon + (a.how === 'together' ? T.whyTogether : T.whyNeededBy)(title(a.because[0]))))) : null,
-      undo && h('button', { type: 'button', class: 'plain', onclick: undo }, T.undo)];
+    const close = () => { delete notes.said; fill($('said')); from().focus({ preventScroll: true }); };
+    const list = (items, line) => h('ul', {}, items.map(x => h('li', {}, line(x))));
+    const said = () => {   // made again when the language changes
+      const first = h('p', {}, (head ?? lead)());
+      if (off.length || on.length) first.append(lang === 'zh' ? '' : ' ', off.length ? T.alsoOff : T.alsoOn);
+      return [first, off.length > 0 && list(off, id => title(id) + T.colon + cause(why[id])), off.length > 0 && on.length > 0 && h('p', {}, T.alsoOn),
+        on.length > 0 && list(on, a => title(a.id) + T.colon + (a.how === 'together' ? T.whyTogether : T.whyNeededBy)(title(a.because[0])))];
+    };
+    notes.said = () => [...clash.length ? [h('p', {}, T.cannot(clash.map(e => names(e.conflict)).join(lang === 'zh' ? '；' : '; ')))] : said(),
+      h('div', { class: 'actions' }, undo && h('button', { type: 'button', class: 'plain', onclick: undo }, T.undo), h('button', { type: 'button', class: 'plain', onclick: close }, T.close))];
   }
   const now = encode(pack, picked);
   if (now !== code) {
@@ -508,23 +517,20 @@ function change(next, place, { added = [], removed = [], why = {}, errors = [], 
     if (result || busy || failed) { result = failed = null; busy = false; turn++; changed = true; }
     if (kept?.code === now) { result = kept.result; changed = false; }   // back to the selection these files are for
   }
-  drawResult();
-  remember();
-  paint();
+  steady(from?.(), () => { drawResult(); remember(); paint(); });
   announce([...document.querySelectorAll('.note:not(#card-slot *) :is(p, li)')].map(e => e.textContent).join(' ') + ' ' + $('count').textContent);
 }
 const cause = w => !w ? T.whyFixed : w.how === 'together' ? T.whyTogether(title(w.because)) : w.how === 'conflict' ? T.whyConflict(title(w.because)) : T.whyNeeds(title(w.because));
 
 function toggle(id) {
   const r = picked.has(id) ? untick(pack, picked, id) : tick(pack, picked, id);
-  change(r.picked, id, { ...r, from: () => rows.get(id).flip });
-  if (wide.matches) rows.get(id).el.scrollIntoView({ block: 'nearest' });   // what else has changed is said there
+  change(r.picked, { ...r, lead: () => (r.picked.has(id) ? T.nowOn : T.nowOff)(title(id)), from: () => rows.get(id).flip });
 }
 
 // "All on" and "All off", for a group or for everything. On never switches a feature off: what is off at the start, or cannot
 // be combined with something that is on, stays as it is and is named.
-function setMany(ids, on, place, from) {
-  const start = all(pack), fixed = ids.some(id => always(pack).has(id)), whole = place === 'all';
+function setMany(ids, on, whole, from) {
+  const start = all(pack), fixed = ids.some(id => always(pack).has(id));
   let next = picked;
   const sum = { added: [], removed: [], why: {}, from };
   if (on) {
@@ -546,9 +552,9 @@ function setMany(ids, on, place, from) {
       Object.assign(sum.why, r.why);
     }
   }
-  change(next, place, sum);
+  change(next, sum);
 }
-const setGroup = (id, on) => setMany(groups.get(id).ids, on, 'g:' + id, () => groups.get(id).buttons[on ? 0 : 1]);
+const setGroup = (id, on) => setMany(groups.get(id).ids, on, false, () => groups.get(id).buttons[on ? 0 : 1]);
 
 async function copyLink() {
   const url = `${pageUrl()}#${pack.id}=${encode(pack, picked)}`;
@@ -834,8 +840,8 @@ $('change').addEventListener('click', () => unfold($('choice').hidden));
 const foldLeft = on => { $('left-list').hidden = !on; $('left-fold').setAttribute('aria-expanded', on); };
 $('left-fold').addEventListener('click', () => foldLeft($('left-list').hidden));
 foldLeft(barred.matches);
-$('all').addEventListener('click', () => setMany(pack.features.map(f => f.id), true, 'all', () => $('all')));
-$('none').addEventListener('click', () => setMany(pack.features.map(f => f.id), false, 'all', () => $('none')));
+$('all').addEventListener('click', () => setMany(pack.features.map(f => f.id), true, true, () => $('all')));
+$('none').addEventListener('click', () => setMany(pack.features.map(f => f.id), false, true, () => $('none')));
 $('copy').addEventListener('click', copyLink);
 $('build').addEventListener('click', run);
 for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => look(b.dataset.view));

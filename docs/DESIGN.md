@@ -51,7 +51,9 @@ app.js moves the few that need another parent (search, notice, details, files).
 - The search looks in names, menu places and texts of both languages, all words must be in the feature. When a hit is only in the text,
   the row says so. Down and Enter lead from the search into the list.
 - "All on" never switches anything off. It names what stays off because it cannot be combined, or because it is off at the start. "All on",
-  "All off" and every change that takes other features along can be undone; the note stands where the button is.
+  "All off" and every change that takes other features along can be undone. The message (`#said`) stands on the foot of
+  the page, over the list and not in it: a press on a switch moves nothing. What gets longer above the list, such as "Left out" on a phone,
+  is made up for by `steady()`, because not every browser does that itself.
 - The head of the list names the camera. The table of cameras is folded once one is chosen or remembered, "Change camera" opens it.
   Below 1180 px host, version and licence are folded under the title, so that the search is in the first view.
 - Every feature has one ON/OFF switch (`onOff()`, `role="switch"`): in the last column of its row, and beside the title when it is open

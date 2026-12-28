@@ -440,10 +440,10 @@ test('All on never switches anything off; every change can be undone and is anno
   await flip(page, 'Day').click();   // takes Night out
   await page.locator('#all').click();
   assert.deepEqual([await flip(page, 'Day').isChecked(), await flip(page, 'Night').isChecked()], [true, false]);
-  assert.match(await text(page, '#side .note'), /^Everything is on except Night\. Use the ON\/OFF/);
+  assert.match(await text(page, '#said .note'), /^Everything is on except Night\. Use the ON\/OFF/);
   assert.equal(await undo.count(), 0, 'nothing has changed');
   await page.locator('#none').click();
-  assert.match(await text(page, '#side .note'), /^Everything is off except what is always in\./);
+  assert.match(await text(page, '#said .note'), /^Everything is off except what is always in\./);
   await says('1 of 7 features');
   await undo.press('Enter');
   assert.deepEqual([await flip(page, 'Day').isChecked(), await text(page, '#count')], [true, '6 of 7 features']);
@@ -451,12 +451,12 @@ test('All on never switches anything off; every change can be undone and is anno
   await says('6 of 7 features');
 
   await page.getByRole('button', { name: 'All off: Colours' }).click();
-  assert.match(await text(page, '.group .note'), /^This group is off\.\s+Undo$/);
+  assert.match(await text(page, '#said .note'), /^This group is off\.\s+Undo\s+Close$/);
   await undo.press('Enter');
   assert.ok(await page.getByRole('button', { name: 'All off: Colours' }).evaluate(e => e === document.activeElement));
   await page.getByRole('button', { name: 'All off: Display' }).click();
   await page.getByRole('button', { name: 'All on: Display' }).click();
-  assert.match(await text(page, '.group .note'), /^This group is on\.\s+Undo$/);
+  assert.match(await text(page, '#said .note'), /^This group is on\.\s+Undo\s+Close$/);
   await flip(page, 'Grid').click();
   await says('Zoom: needs Grid');
   await undo.press('Enter');
@@ -669,6 +669,36 @@ test('one-file version works from a file, without network', { skip }, async () =
   }
 });
 
+test('a switch does not move the page, and what else has changed can be closed', { skip }, async () => {
+  for (const o of [playwright.devices['iPhone SE'], playwright.devices['Pixel 7'], { ...pc, hasTouch: true }]) for (const anchor of ['auto', 'none']) {   // Safari has no scroll anchoring
+    const { defaultBrowserType: _, ...options } = o, page = await visit('#demo-link', options);
+    await opened(page);
+    await page.evaluate(a => { const c = new CSSStyleSheet(); c.replaceSync(`* { overflow-anchor: ${a} !important }`); document.adoptedStyleSheets = [c]; }, anchor);
+    if (o !== pc && await page.locator('#left-fold').isVisible()) await page.locator('#left-fold').click();   // the list above the switches gets longer and shorter
+    for (const name of ['Grid', 'Zoom', 'Red', 'Grid', 'Blue', 'Day']) {
+      const one = flip(page, name);
+      await one.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const tops = () => page.locator('.feature').evaluateAll(l => l.map(e => Math.round(e.getBoundingClientRect().top)));
+      const before = await tops(), was = await one.getAttribute('aria-checked');
+      await one.dispatchEvent('click');
+      assert.notEqual(await one.getAttribute('aria-checked'), was);
+      assert.deepEqual(await tops(), before, `${name} ${anchor}`);
+      await page.waitForTimeout(50);
+      assert.deepEqual(await tops(), before, `${name} ${anchor}, later`);
+    }
+    assert.match(await text(page, '#said'), /^Day is on\. Also switched off:\s+Night: cannot be combined with Day\s+Undo\s+Close$/);
+    const [say, foot] = await Promise.all(['#said', '#dock'].map(x => page.locator(x).boundingBox()));
+    assert.ok(Math.abs(say.y + say.height - foot.y) <= 1 && say.y > foot.y / 2, 'the message stands on the foot of the page');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    assert.equal(await page.locator('#said .note').count(), 0);
+    assert.ok(await flip(page, 'Day').evaluate(e => e === document.activeElement));
+    assert.equal(await flip(page, 'Day').evaluate(e => getComputedStyle(e).webkitTapHighlightColor), 'rgba(0, 0, 0, 0)');
+    const box = await flip(page, 'Day').boundingBox();
+    if (options.isMobile) assert.ok(box.height >= 44 && box.width >= 44, 'large enough for a finger');
+    await finish(page);
+  }
+});
+
 test('published packs: a selection built in the page is the same as in Node', { skip: skip || !existsSync(join(root, 'packs/index.json')) }, async () => {
   packs = '';
   try {
@@ -752,7 +782,7 @@ test('published packs: Z 7 zebras need another camera host, and "All on" leaves 
   await flip(page, 'Photo highlights (zebra stripes)').click();
   assert.doesNotMatch(await text(page, '#result'), warning);
   await page.locator('#all').click();
-  assert.match(await text(page, '#side .note'), /^Everything is on except Photo highlights/);
+  assert.match(await text(page, '#said .note'), /^Everything is on except Photo highlights/);
   await finish(page);
 }));
 

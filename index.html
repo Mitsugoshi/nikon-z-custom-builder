@@ -47,13 +47,12 @@
         <button type="button" class="plain" id="all" data-t="all"></button>
         <button type="button" class="plain" id="none" data-t="none"></button>
       </header>
-      <div id="msg-all" class="slot"></div>
       <nav id="jump"></nav>
       <div class="share">
         <button type="button" class="plain" id="copy" data-t="copy"></button>
         <div id="copy-note"></div>
       </div>
-      <div id="left" hidden>
+      <div id="left">
         <h3><button type="button" id="left-fold" aria-expanded="false" aria-controls="left-list"><span data-t="leftOut"></span><i class="chev" aria-hidden="true"></i></button> <span class="n"></span></h3>
         <ul id="left-list" hidden></ul>
       </div>
@@ -135,6 +134,7 @@
   </aside>
 </main>
 <div class="dock" id="dock">
+  <div id="said" class="slot"></div>
   <p id="dock-model"></p>
   <p id="sum"><strong id="count"></strong> <span id="size"></span></p>
   <button type="button" id="build" class="main" data-t="build"></button>
