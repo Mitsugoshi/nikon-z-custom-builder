@@ -3,70 +3,142 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2b2927">
 <meta name="description" content="Choose which custom features your Nikon Z camera gets and save the files for the memory card. Unofficial, not from Nikon.">
 <title>Nikon Z custom builder</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="switches">
-    <div class="pair" role="group" aria-label="Language / 语言">
-      <button type="button" data-lang="en" lang="en">English</button>
-      <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
-    </div>
-    <button type="button" id="theme"></button>
-  </div>
+<button type="button" id="skip" data-t="skip" hidden></button>
+<header class="bar" id="head">
   <h1 data-t="title">Nikon Z custom builder</h1>
-  <p class="lead" data-t="lead">Choose which custom features your camera gets, then save the files for its memory card.</p>
-  <p class="quiet" data-t="unofficial">Unofficial, not from Nikon. Modified camera software can damage a camera, and you use it at your own risk.</p>
+  <button type="button" role="switch" id="lang" aria-checked="false" aria-label="中文 (Chinese)"><span lang="en">EN</span><span lang="zh-Hans">中文</span></button>
 </header>
 <main>
   <noscript><p class="box">This page needs JavaScript. / 此页面需要 JavaScript。</p></noscript>
-  <section aria-labelledby="h-camera">
-    <h2 id="h-camera"><span class="no">1</span> <span data-t="step1">Choose your camera</span></h2>
-    <div id="cameras" class="cameras" role="radiogroup" aria-labelledby="h-camera"></div>
-    <details id="elsewhere" hidden>
-      <summary data-t="other"></summary>
-      <p class="quiet" data-t="otherNote"></p>
-      <ul></ul>
-    </details>
-    <div id="about-pack"></div>
+  <p id="unofficial" data-t="unofficial">Unofficial, not from Nikon. Modified camera software can damage a camera, and you use it at your own risk.</p>
+  <section id="cover" aria-labelledby="model">
+    <h2 id="model" data-t="step1">Choose your camera</h2>
+    <p class="lead" data-t="lead">Choose which custom features your camera gets, then save the files for its memory card.</p>
+    <div id="chosen"></div>
+    <button type="button" class="plain" id="change" aria-expanded="false" aria-controls="choice"><span data-t="change"></span><i class="chev" aria-hidden="true"></i></button>
+    <div id="cover-note" class="slot"></div>
+    <div id="choice">
+      <div class="heads camera-cols" aria-hidden="true"><span></span><span data-t="colCamera"></span><span data-t="colFirmware"></span><span data-t="colProject"></span></div>
+      <div id="cameras" role="radiogroup" aria-label=""></div>
+      <details id="elsewhere" hidden>
+        <summary data-t="other"></summary>
+        <p class="quiet" data-t="otherNote"></p>
+        <ul></ul>
+      </details>
+    </div>
+    <div id="place-camera"></div>
   </section>
   <div id="work" hidden>
-    <section aria-labelledby="h-features">
-      <h2 id="h-features"><span class="no">2</span> <span data-t="step2"></span></h2>
-      <p data-t="step2Note"></p>
-      <div class="tools">
-        <label class="search"><span class="sr" data-t="search"></span><input type="search" id="search" autocomplete="off" spellcheck="false"></label>
-        <button type="button" id="all" data-t="all"></button>
-        <button type="button" id="none" data-t="none"></button>
-        <button type="button" id="copy" data-t="copy"></button>
+    <label class="search" id="find"><span class="sr" data-t="search"></span><input type="search" id="search" autocomplete="off" spellcheck="false"></label>
+    <section id="side" aria-labelledby="h-features">
+      <header>
+        <h2 id="h-features" data-t="step2"></h2>
+        <button type="button" class="plain" id="all" data-t="all"></button>
+        <button type="button" class="plain" id="none" data-t="none"></button>
+      </header>
+      <div id="msg-all" class="slot"></div>
+      <nav id="jump"></nav>
+      <div class="share">
+        <button type="button" class="plain" id="copy" data-t="copy"></button>
+        <div id="copy-note"></div>
       </div>
-      <div id="msg-top" class="slot"></div>
-      <div class="split">
-        <nav id="jump" data-label="jump"></nav>
-        <div id="features"></div>
+      <div id="left" hidden>
+        <h3><button type="button" id="left-fold" aria-expanded="false" aria-controls="left-list"><span data-t="leftOut"></span><i class="chev" aria-hidden="true"></i></button> <span class="n"></span></h3>
+        <ul id="left-list" hidden></ul>
       </div>
     </section>
-    <div class="dock">
-      <p><strong id="count"></strong> <span id="size"></span></p>
-      <button type="button" id="build" class="main" data-t="build"></button>
+    <section id="list" aria-labelledby="h-features">
+      <div id="msg-top" class="slot"></div>
+      <p id="hint"></p>
+      <div class="heads feature-cols" aria-hidden="true"><span data-t="colFeature"></span><span data-t="colMenu" class="only-wide"></span><span data-t="colSize" class="num"></span><span data-t="colTest"></span><span data-t="colSwitch"></span></div>
+      <p id="found" hidden></p>
+      <div id="features"></div>
+    </section>
+    <div id="place-files"></div>
+  </div>
+  <footer>
+    <p data-t="foot1"></p>
+    <p id="foot2"></p>
+  </footer>
+  <aside id="plate" hidden>
+    <div class="tabs" role="group" id="tabs">
+      <button type="button" data-view="camera" data-t="viewCamera"></button>
+      <button type="button" data-view="feature" data-t="viewFeature"></button>
+      <button type="button" data-view="files" data-t="viewFiles"></button>
+      <span id="section"></span>
     </div>
-    <section aria-labelledby="h-build">
-      <h2 id="h-build"><span class="no">3</span> <span data-t="step3"></span></h2>
+    <section id="view-camera">
+      <figure class="drawing">
+        <svg id="back" class="back" viewBox="-4 -30 756 432" role="img" aria-label="">
+        <g class="hair">
+        <path d="M38 81v11M44 81v11M50 81v11M56 81v11M62 81v11M68 81v11M74 81v11M80 81v11M86 81v11M92 81v11M98 81v11"/>
+        <path d="M458 94v15M463 94v15M468 94v15M473 94v15M478 94v15M483 94v15M488 94v15M493 94v15M498 94v15M503 94v15"/>
+        <path d="M172 48h100M206 60h32"/>
+        <path d="M484 262v124M484 262c12-3 24-5 37-5"/>
+        <path d="M474 122c10 30 14 70 8 128"/>
+        <path d="M502 300v46"/>
+        </g><g class="line">
+        <path d="M14 384V112c0-10 6-17 16-17h88M318 95h112c34 0 66-1 82 4 12 4 17 12 17 24l-5 134-3 121c0 12-6 20-18 20H30c-10 0-16-4-16-14"/>
+        <path d="M118 95c6-14 10-30 16-46 6-17 18-30 40-34h96c22 4 32 16 37 34 4 16 6 32 11 46"/>
+        <path d="M184 15V6h12v5h52V6h12v9"/>
+        <path d="M33 95V83c0-3 2-5 5-5h64c3 0 5 2 5 5v12"/><path d="M44 78v-5h52v5"/>
+        <path d="M400 95c10-16 34-28 66-28 26 0 44 9 52 34"/>
+        <path d="M452 92h60v19h-60z"/>
+        <path d="M172 34h100c9 0 14 5 14 13v66c0 8-5 13-14 13H172c-9 0-14-5-14-13V47c0-8 5-13 14-13z"/><path d="M186 56h72c4 0 6 2 6 6v40c0 4-2 6-6 6h-72c-4 0-6-2-6-6V62c0-4 2-6 6-6z"/><path d="M194 66h56v32h-56z"/>
+        <path d="M306 62h9v20h-4"/>
+        <path d="M14 118c-8-1-12-6-12-12s5-10 12-9M529 118c8-1 12-6 12-12s-6-10-14-8"/>
+        <path d="M40 156h336c4 0 6 2 6 6v224c0 4-2 6-6 6H40c-4 0-6-2-6-6V162c0-4 2-6 6-6z"/><path d="M52 168h312v212H52z"/>
+        <path d="M330 118a19 19 0 1 0 31 22l10 6 4-7-11-7a19 19 0 0 0-34-14z"/>
+        <circle cx="463" cy="236" r="2.5"/>
+        </g>
+        <g class="part" data-part="play"><g><circle cx="52" cy="128" r="11"/><path d="M48 123v10l8-5z"/></g><path class="leader" d="M52 139v83h12"/><text x="70" y="229"></text></g>
+        <g class="part" data-part="del"><g><circle cx="92" cy="128" r="11"/><path d="M87 124h10M89 124v9h6v-9"/></g><path class="leader" d="M92 139v52h12"/><text x="110" y="198"></text></g>
+        <g class="part" data-part="monitor"><g><path d="M112 74h9l-3 12h-9z"/></g><path class="leader" d="M116 73V40"/><text x="0" y="31"></text></g>
+        <g class="part" data-part="disp"><g><circle cx="345" cy="130" r="10"/></g><path class="leader" d="M345 140v60h-10"/><text x="329" y="207" text-anchor="end"></text></g>
+        <g class="part" data-part="afon"><g><circle cx="424" cy="127" r="14"/></g><path class="leader" d="M438 127h121"/><text x="566" y="134"></text></g>
+        <g class="part" data-part="sub"><g><circle cx="420" cy="182" r="17"/><circle cx="420" cy="182" r="11"/></g><path class="leader" d="M437 182h122"/><text x="566" y="189"></text></g>
+        <g class="part" data-part="i"><g><circle cx="412" cy="228" r="9"/><path d="M412 227v5M412 222.6v.2"/></g><path class="leader" d="M421 228h138"/><text x="566" y="235"></text></g>
+        <g class="part" data-part="multi"><g><path fill-rule="evenodd" d="M430 249a37 37 0 1 0 .1 0zM430 271a15 15 0 1 1-.1 0z"/></g><path class="leader" d="M463 302h26l6 6h64"/><text x="566" y="315"></text></g>
+        <g class="part" data-part="ok"><g><circle cx="430" cy="286" r="11"/></g><path class="leader" d="M441 286h28l20 -14h70"/><text x="566" y="279"></text></g>
+        <g class="part" data-part="zin"><g><circle cx="408" cy="344" r="10"/><path d="M404 344h8M408 340v8"/></g><path class="leader" d="M398 344h-14l-12-16h-22"/><text x="344" y="335" text-anchor="end"></text></g>
+        <g class="part" data-part="menu"><g><circle cx="454" cy="344" r="10"/></g><path class="leader" d="M464 344h95"/><text x="566" y="351"></text></g>
+        <g class="part" data-part="zout"><g><circle cx="408" cy="374" r="10"/><path d="M404 374h8"/></g><path class="leader" d="M398 374h-14l-12-14h-22"/><text x="344" y="367" text-anchor="end"></text></g>
+        <g class="part" data-part="release"><g><circle cx="454" cy="374" r="10"/></g><path class="leader" d="M464 374h95"/><text x="566" y="381"></text></g>
+        <g class="part" data-part="shutter"><g><path d="M474 68v-9c0-3 2-5 5-5h20c3 0 5 2 5 5v12"/></g><path class="leader" d="M489 54V38h70"/><text x="566" y="45"></text></g>
+        <g class="part" data-part="rec"><g><path d="M409 85v-9h14v3"/></g><path class="leader" d="M416 76V-14h143"/><text x="566" y="-7"></text></g>
+        <g class="part" data-part="iso"><g><path d="M432 72v-8h15v4"/></g><path class="leader" d="M440 64V12h119"/><text x="566" y="19"></text></g>
+        <g class="part" data-part="dial"><g><path d="M452 92h60v19h-60z"/></g><path class="leader" d="M512 100h22l12-22h13"/><text x="566" y="85"></text></g>
+        <g class="part front" data-part="fn1"><g><circle cx="376" cy="196" r="9"/></g><path class="leader" d="M367 196h-17"/><text x="344" y="203" text-anchor="end"></text></g>
+        <g class="part front" data-part="fn2"><g><circle cx="376" cy="236" r="9"/></g><path class="leader" d="M367 236h-17"/><text x="344" y="243" text-anchor="end"></text></g>
+        </svg>
+        <figcaption data-t="backCaption"></figcaption>
+      </figure>
+      <p class="before" data-t="hostText"></p>
+      <div id="about-pack"></div>
+    </section>
+    <section id="view-feature"></section>
+    <section id="view-files" aria-labelledby="h-build" hidden>
+      <h2 id="h-build" data-t="needed"></h2>
       <div id="result"></div>
     </section>
-  </div>
+  </aside>
 </main>
-<footer>
-  <p data-t="foot1"></p>
-  <p data-t="foot2"></p>
-</footer>
+<div class="dock" id="dock">
+  <p id="dock-model"></p>
+  <p id="sum"><strong id="count"></strong> <span id="size"></span></p>
+  <button type="button" id="build" class="main" data-t="build"></button>
+</div>
 <p id="live" class="sr" role="status"></p>
 </body>
 </html>

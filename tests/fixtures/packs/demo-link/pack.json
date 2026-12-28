@@ -103,6 +103,7 @@
   {
    "name": "DEMO.WAV",
    "file": "files/DEMO.WAV",
+   "sha256": "0ceed98d830e6831ed5b6faad7e3637c74c8cdb7786f9f1fbc82a7f83a1b8804",
    "when": [
     "demo_clock",
     "demo_grid"
@@ -111,6 +112,7 @@
   {
    "name": "SOUNDS/RED.WAV",
    "file": "files/RED.WAV",
+   "sha256": "5e45b646e0e592a8067b9cab2a433a1990272db1cc60031ad1aacba136811f0d",
    "when": [
     "demo_red"
    ],
@@ -119,6 +121,7 @@
   {
    "name": "LICENCE.TXT",
    "file": "files/LICENCE.TXT",
+   "sha256": "3dc491cf580cf49e30906a0d934706d18ad0fbd5e8d92f4526c688a32fdeaa94",
    "info": true
   }
  ],

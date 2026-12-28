@@ -1,12 +1,12 @@
 # Nikon Z custom builder
 
-A web page that makes the memory card files for custom features on Nikon Z cameras. Choose your camera, untick what you do
-not want, press **Build** and save the files. It works on a phone and needs no installation, no login and no compiler.
+A web page that makes the memory card files for custom features on Nikon Z cameras. Choose your camera, switch off what you
+do not want, press **Build** and save the files. It works on a phone and needs no installation, no login and no compiler.
 
 **Unofficial, not from Nikon.** Nikon is a trademark of its owner. Modified camera software can damage a camera; use it at
 your own risk.
 
-**In preparation:** the page is not online yet.
+**Open the page:** https://mitsugoshi.github.io/nikon-z-custom-builder/
 
 [中文说明](#中文)
 
@@ -15,13 +15,14 @@ your own risk.
 1. Install the *camera host* of the project once, with the project's own guide. The page links to it. The files made here do
    nothing on a camera without the host.
 2. Open the page and choose your camera. Every feature shows what it does, where it is in the menu and whether it was tested
-   on a camera. "More" shows details and pictures.
-3. Untick what you do not want. If another feature needs it, the page says what else goes.
+   on a camera. A press on a name shows details and pictures.
+3. Everything is on at the start. Press ON to switch off what you do not want. If another feature needs it, the page says what
+   else goes. On a PC, the bar at the left lists what you left out.
 4. Press **Build**. Then use "Save to card" (computers, and phones whose browser can write to folders), "Save files" or the ZIP.
 5. Follow the steps below the files. In short: camera off, battery out, keep the old files, put **all** new files on the top
    level of **one** card, start the camera and look at the version page.
 
-If everything stays ticked, you get the project's full build: its own release files, unchanged, if that version was released.
+If everything stays on, you get the project's full build: its own release files, unchanged, if that version was released.
 Otherwise the build has a build id. The camera shows it on the version page if the project has one, and `BUILD.TXT` lists what
 is inside together with a link that restores the selection.
 
@@ -42,11 +43,11 @@ For other cameras the page links to the projects that support them.
 ## Safety
 
 - No Nikon firmware is in this repository, and the page never asks for any. Please do not add any in issues or pull requests.
-- The page checks every part it loads against a checksum and gives out nothing if one is wrong.
+- Every part and file of a pack is checked against its checksum when the page loads it. If one is wrong, nothing is made.
 - A custom selection is made from the same compiled sources as the release, but a particular selection has usually not been
   tried on a camera by anyone. The label "Tested on camera" is what the project says about the feature in its own build.
 - Everything runs in the browser. Nothing is uploaded, there are no cookies and no statistics. Pictures come from GitHub, and
-  only when you open "More".
+  only when you open a feature.
 
 ## One file for sharing
 
@@ -100,31 +101,33 @@ files. The page lists them with every build, and the ZIP and "Save to card" cont
 
 ## 中文
 
-这是一个网页工具，用来生成尼康 Z 相机自定义功能所需的存储卡文件。选择相机，取消不需要的功能，点“生成”，然后保存文件。
+这是一个网页工具，用来生成尼康 Z 相机自定义功能所需的存储卡文件。选择相机，关闭不需要的功能，点“生成”，然后保存文件。
 手机上也能使用，无需安装、登录或编译。
+
+**打开网页：** https://mitsugoshi.github.io/nikon-z-custom-builder/
 
 **非官方工具，与尼康无关。** 修改版相机软件可能损坏相机，使用风险由您自行承担。
 
 ### 使用方法
 
 1. 先按项目自己的指南安装一次**宿主固件**（页面有链接）。没有宿主时，此处生成的文件不起作用。
-2. 打开网页并选择相机。每项功能都写明用途、菜单位置和是否经过实机测试，点“更多”可查看详细说明和图片。
-3. 取消不需要的功能。如果其他功能依赖它，页面会说明哪些功能会一起取消。
+2. 打开网页并选择相机。每项功能都写明用途、菜单位置和是否经过实机测试，点功能名称可查看详细说明和图片。
+3. 所有功能默认开启。点 ON 即可关闭不需要的功能。如果其他功能依赖它，页面会说明哪些功能会一起关闭。在电脑上，左侧栏会列出已关闭的功能。
 4. 点“生成”，然后选择“写入存储卡”（电脑，以及支持写入文件夹的手机浏览器）、“保存文件”或 ZIP。
 5. 按页面下方的步骤操作：关机并取出电池，保留旧文件，把**全部**新文件放到**同一张卡**的根目录，开机后查看版本页。
 
-全部勾选时，得到的是项目的完整版本；如果该版本已正式发布，就是原版发布文件，不作任何改动。自选功能时会有一个生成编号，`BUILD.TXT` 中有功能清单和恢复选择的链接。
+全部开启时，得到的是项目的完整版本；如果该版本已正式发布，就是原版发布文件，不作任何改动。自选功能时会有一个生成编号，`BUILD.TXT` 中有功能清单和恢复选择的链接。
 
 要恢复原样，请放回旧文件，或从卡上删除 `.BIN` 文件。
 
-**如果要取消的功能已分配给相机按键，** 请先在相机上把该按键设为“无”，之后再重新分配。
+**如果要关闭的功能已分配给相机按键，** 请先在相机上把该按键设为“无”，之后再重新分配。
 
 ### 安全说明
 
 - 本仓库不包含尼康固件，页面也不会要求您提供固件。请不要在 Issue 或 Pull Request 中上传固件。
-- 页面会核对每个部件的校验值，不一致时不会生成任何文件。
+- 页面载入每个部件和文件时都会核对校验值，不一致时不会生成任何文件。
 - 自选组合使用与发布版相同的已编译代码，但具体某个组合通常没有人在相机上试过。“已实机测试”是项目对其自身版本中该功能的说明。
-- 所有操作都在浏览器中完成，不上传任何内容，没有 Cookie，也没有统计。只有点开“更多”时才会从 GitHub 载入图片。
+- 所有操作都在浏览器中完成，不上传任何内容，没有 Cookie，也没有统计。只有打开某项功能时才会从 GitHub 载入图片。
 
 ### 单文件版本
 

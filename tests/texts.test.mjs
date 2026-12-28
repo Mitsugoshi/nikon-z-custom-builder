@@ -12,11 +12,12 @@ const json = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const sources = process.env.SOURCES;
 const TREE = { 'z7-tylermcm': 'z7' };   // folder in SOURCES when it is not the pack id
 const LANGS = ['en', 'zh'], STATES = ['camera', 'partly', 'offline', 'unknown'];
-const index = json('packs/index.json');
+const index = json('packs/index.json'), words = json('tools/translations.json');
+const loose = !!process.env.ONE_LANGUAGE_OK;   // a new release may have texts that nobody has translated yet; its pull request lists them
 
 // Own words in front of a quote, marked in the maps as "Label: =quote".
 const maps = join(root, 'tools/feature_map');
-const labels = readdirSync(maps).flatMap(f => [...strings(json(`tools/feature_map/${f}`))]).map(([, s]) => s.match(/^(.* )=\S/)?.[1]).filter(Boolean);
+const labels = readdirSync(maps).flatMap(f => [...strings(json(`tools/feature_map/${f}`))]).map(([, s]) => s.match(/^(.* )=\S/)?.[1].trim()).filter(Boolean);
 
 // Every string with the way to it, for messages.
 function* strings(x, at = '') {
@@ -31,6 +32,15 @@ const clean = (x, where) => {
     assert.doesNotMatch(s, /\p{Extended_Pictographic}|undefined|\bNone\b.*\bnull\b|�/u, `${where}${at}: unexpected characters`);
   }
 };
+
+test('translations.json', () => {
+  clean(words, 'translations.json');
+  for (const [en, zh] of Object.entries(words.zh)) {
+    assert.match(zh, /\p{Script=Han}/u, en);
+    // numbers, menu codes and file names are the same in both languages
+    for (const x of en.match(/\b(?:[a-g]\d{1,2}|[\w-]+\.(?:BIN|TXT|BMP|JPG|NEF|CFG|IDX|DAT|LOG|MOV))\b|\d+(?:\.\d+)?/g) ?? []) assert.ok(zh.includes(x), `${en}: ${x} is missing in "${zh}"`);
+  }
+});
 
 test('index.json', () => {
   assert.equal(index.format, 1);
@@ -71,6 +81,13 @@ for (const { id, path } of index.packs) {
         assert.notEqual(f.about[k].at(-1)?.k, 'h', `${i}: ends with a heading`);
       }
       clean(f, i);
+      // both languages everywhere; what the project does not have in one of them is in tools/translations.json
+      if (!loose) for (const k of ['name', 'summary', 'where', 'stateNote', 'about', 'warnings']) assert.equal(!!f[k]?.en?.length, !!f[k]?.zh?.length, `${i}: ${k} is there in one language only`);
+      for (const x of f.images) assert.ok(loose ? x.alt : x.alt.en && x.alt.zh, `${i}: caption "${x.alt}" in one language only`);
+      for (const [k, l] of (f.translated ?? []).map(t => t.split('.'))) {
+        const [to, from] = [f[k][l], f[k][l === 'zh' ? 'en' : 'zh']].map(v => [v].flat().map(x => x.t ?? x));
+        assert.deepEqual(to, from.map(t => words[l][t]), `${i}: ${k} is not the text in tools/translations.json`);
+      }
     }
     if (pack) {
       for (const f of pack.features) assert.ok(texts.features[f.id], `${f.id}: in pack.json, but it has no texts`);
@@ -86,7 +103,6 @@ for (const { id, path } of index.packs) {
       assert.ok(f.images.length <= 4 && new Set(f.images.map(x => x.url)).size === f.images.length, `${i}: pictures`);
       for (const x of f.images) {
         assert.ok(x.url.startsWith(`https://raw.githubusercontent.com/${repo}/${commit}/`), `${i}: ${x.url}`);
-        assert.ok(x.alt, `${i}: picture without a description`);
       }
     }
   });
@@ -111,8 +127,8 @@ for (const { id, path } of index.packs) {
       .every(x => inside(x) || x.split(/[:：;；,/／]/).every(y => inside(y.trim().replace(/^(default|默认|OFF|ON|\d\.\dx) /, ''))));
     const quoted = [];
     for (const [i, f] of features) for (const k of LANGS) {
-      if (!(k === 'zh' && f.zhBy)) quoted.push([i, f.summary[k]]);
-      quoted.push([i, f.stateNote[k]], ...f.warnings[k].map(w => [i, w]), ...f.about[k].map(a => [i, a.t]));
+      const own = t => f.translated?.includes(`${t}.${k}`) || (t === 'summary' && k === 'zh' && f.zhBy);
+      for (const t of ['summary', 'stateNote', 'warnings', 'about']) if (!own(t)) quoted.push(...[f[t][k]].flat().map(x => [i, x?.t ?? x]));
     }
     const have = quoted.filter(q => q[1]).map(([i, s]) => [i, labels.reduce((a, l) => a.replace(l, ''), s)]);
     assert.ok(have.length > 100 && !found('This sentence is not in any of the projects.'));

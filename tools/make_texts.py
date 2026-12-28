@@ -196,6 +196,7 @@ class Texts:
         self.dropped = {k: [re.compile(x) for x in conf.get('drop', {}).get(k, [])] for k in LANGS}
         self.no_heading = re.compile(conf.get('headings', '(?!)'), re.I)
         self.rows, self.groups = [], []
+        self.words = json.loads((Path(__file__).resolve().parent / 'translations.json').read_text(encoding='utf-8'))
         self.read_tables()
 
     # --- files
@@ -278,7 +279,7 @@ class Texts:
             name = next(t['file'] for t in self.conf['tables'] if t['lang'] == lang)
         doc = self.doc(name)
         exact = re.match(r'(.* )?=(?=\S)(.*)', find)
-        label, find = (exact[1] or '', exact[2]) if exact else ('', find)
+        label, find = (re.sub('： $', '：', exact[1] or ''), exact[2]) if exact else ('', find)
         near, _, want = find.rpartition(' >> ')
         for b in doc.blocks if doc else []:
             whole = self.tidy(b)
@@ -517,12 +518,37 @@ class Texts:
                 if anchor == 'english':
                     out['guideZh'] = url
         out['images'] = self.pictures(i, f, out['name']['en'])
+        self.translate(i, out)
         for k in LANGS:
             if not out['summary'].get(k):
                 self.lose(f'{i}: no summary in "{k}"')
             if f.get('guide') and f.get('about', True) and not out['about'][k] and k in f.get('langs', self.conf.get('langs', LANGS)):
                 self.lose(f'{i}: nothing left of the guide in "{k}"')
         return out
+
+    def translate(self, i, out):
+        """Texts that the project has in one language only, from tools/translations.json: {"zh": {English: Chinese}, "en": {Chinese: English}}."""
+        own = []
+        for to, frm in (('zh', 'en'), ('en', 'zh')):
+            for key in ('summary', 'stateNote', 'about', 'warnings'):
+                src = out[key].get(frm)
+                if not src or out[key].get(to):
+                    continue
+                items = [src] if isinstance(src, str) else [x['t'] if key == 'about' else x for x in src]
+                new = [self.words.get(to, {}).get(t) for t in items]
+                if None in new:   # all or nothing: half a text in the other language helps nobody
+                    self.notes.append(f'{i}: {key} is not in "{to}": ' + items[new.index(None)][:60])
+                    continue
+                out[key][to] = new[0] if isinstance(src, str) else [{**x, 't': t} for x, t in zip(src, new)] if key == 'about' else new
+                own.append(f'{key}.{to}')
+        for x in out['images']:
+            zh = self.words.get('zh', {}).get(x['alt'])
+            if zh:
+                x['alt'] = {'en': x['alt'], 'zh': zh}
+            elif language(x['alt']) == 'en':
+                self.notes.append(f"{i}: caption is not in \"zh\": {x['alt'][:60]}")
+        if own:
+            out['translated'] = own
 
     def ids(self):
         src = self.conf.get('ids')

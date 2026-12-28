@@ -16,10 +16,10 @@
    "id": "z7ii-fork",
    "camera": "Nikon Z 7II",
    "firmware": "C 1.70",
-   "title": {"en": "tylermcm's version of z7ii-extensions", "zh": "tylermcm 修改版 z7ii-extensions"},
+   "title": {"en": "tylermcm's version of z7ii-extensions", "zh": "tylermcm 的 z7ii-extensions 修改版"},
    "note": {
     "en": "The original project plus a digital teleconverter and AF area + AF-ON while a button is held, with the settings in Nikon's own menu places. The merge with v0.46.0 has not been fully tested on a camera.",
-    "zh": "在原项目上增加数字增距镜，以及按住按键时切换 AF 区域并对焦，设置放在尼康原厂菜单的对应位置。与 v0.46.0 合并后的版本尚未完成实机测试。"
+    "zh": "在原项目上增加数码增距，以及按住按键时切换 AF 区域并对焦，设置放在尼康原厂菜单的对应位置。与 v0.46.0 合并后的版本尚未完成实机测试。"
    },
    "path": "packs/z7ii-fork/"
   },
@@ -43,7 +43,7 @@
    "url": "https://github.com/WonderLantern/wonder-lantern-z30",
    "note": {
     "en": "Has its own Windows and macOS program for picking features. It makes a card file and a loader that is flashed once. Many features, but not all, are reported as tested on a camera.",
-    "zh": "自带 Windows 和 macOS 程序，可以自选功能。生成存储卡文件和只需刷写一次的加载器。许多功能（不是全部）标明已实机测试。"
+    "zh": "自带 Windows 和 macOS 程序，可以自选功能。生成存储卡文件和只需刷入一次的加载器。许多功能（不是全部）标明已实机测试。"
    }
   },
   {
@@ -53,7 +53,7 @@
    "url": "https://github.com/WonderLantern/WonderLantern-z6",
    "note": {
     "en": "One card file per feature: shutter sound, long exposures, grids and battery percentage. Copy only the ones you want. The loader is flashed once.",
-    "zh": "每项功能一个存储卡文件：快门声音、长曝光、网格和电量百分比，只复制需要的即可。加载器只需刷写一次。"
+    "zh": "每项功能一个存储卡文件：快门声音、长曝光、网格和电量百分比，只复制需要的即可。加载器只需刷入一次。"
    }
   },
   {
@@ -63,7 +63,7 @@
    "url": "https://github.com/Space3044/z6-extensions",
    "note": {
     "en": "One card file per feature, so you copy only the ones you want. The loader is flashed once. Does not work together with WonderLantern-z6. The descriptions are in Chinese.",
-    "zh": "每项功能一个存储卡文件，只复制需要的即可。加载器只需刷写一次。不能与 WonderLantern-z6 同时使用。说明为中文。"
+    "zh": "每项功能一个存储卡文件，只复制需要的即可。加载器只需刷入一次。不能与 WonderLantern-z6 同时使用。说明为中文。"
    }
   },
   {
@@ -73,7 +73,7 @@
    "url": "https://github.com/WonderLantern/wonder-lantern-z5",
    "note": {
     "en": "One fixed set of card files. Features are switched on in the camera menu, and most start off. The loader is flashed once. Read its warning about going back to Nikon's firmware first.",
-    "zh": "固定的一套存储卡文件，功能在相机菜单中开启，大多默认关闭。加载器只需刷写一次。请先阅读其中关于恢复原厂固件的警告。"
+    "zh": "固定的一套存储卡文件，功能在相机菜单中开启，大多默认关闭。加载器只需刷入一次。请先阅读其中关于恢复原厂固件的警告。"
    }
   },
   {
@@ -83,7 +83,7 @@
    "url": "https://github.com/WonderLantern/wonder-lantern-z7",
    "note": {
     "en": "WonderLantern's own build for the Z 7, version 2.1. One fixed set of card files and a loader that is flashed once. The project says its features were checked on a Z 7.",
-    "zh": "WonderLantern 自己的 Z 7 版本 2.1。固定的一套存储卡文件，加载器只需刷写一次。项目说明其功能已在 Z 7 上验证。"
+    "zh": "WonderLantern 自己为 Z 7 制作的版本，版本号 2.1。固定的一套存储卡文件，加载器只需刷入一次。据项目说明，其功能已在 Z 7 上检查过。"
    }
   },
   {
@@ -93,7 +93,7 @@
    "url": "https://github.com/xioi/z6iifw_patch",
    "note": {
     "en": "Makes one card file. The features are chosen with switches in its build script, there is no picker. The loader is flashed once. The project says its 4K RAW video is untested.",
-    "zh": "生成一个存储卡文件。功能通过构建脚本的开关选择，没有选择界面。加载器只需刷写一次。项目说明 4K RAW 视频尚未测试。"
+    "zh": "生成一个存储卡文件。功能通过构建脚本中的开关选择，没有选择界面。加载器只需刷入一次。据项目说明，4K RAW 视频尚未测试。"
    }
   },
   {
@@ -113,7 +113,7 @@
    "url": "https://github.com/XinmiaoZhao/NikonFirmwarePatch",
    "note": {
     "en": "Its script lets you choose from four groups of features and makes a whole firmware file, not card files. Every change means flashing again.",
-    "zh": "脚本可从四组功能中选择，生成完整的固件文件，而不是存储卡文件。每次更改都要重新刷写。"
+    "zh": "脚本可从四组功能中选择，生成完整的固件文件，而不是存储卡文件。每次更改都要重新刷入。"
    }
   },
   {
@@ -143,7 +143,7 @@
    "url": "https://github.com/QHXWL/zf-mods",
    "note": {
     "en": "Has its own Mac and Windows program with groups of features to choose from. It changes the camera's firmware over USB or with a whole firmware file, not with card files. The newest version (0.5.7) had not run on a camera yet.",
-    "zh": "自带 Mac 和 Windows 程序，可按组选择功能。通过 USB 或完整固件文件修改相机固件，而不是存储卡文件。最新版本（0.5.7）当时尚未在相机上运行过。"
+    "zh": "自带 Mac 和 Windows 程序，可按组选择功能。通过 USB 或完整固件文件修改相机固件，而不是存储卡文件。最新版本（0.5.7）尚未在相机上运行过。"
    }
   },
   {
@@ -163,7 +163,7 @@
    "url": "https://github.com/PuzzleFF/zfc-patchkit",
    "note": {
     "en": "Fixed sets of changes, one per build. Makes a firmware file for the camera menu, not card files.",
-    "zh": "几套固定的修改，每次只能选一套。生成从相机菜单刷写的固件文件，而不是存储卡文件。"
+    "zh": "几套固定的修改，每次只能选一套。生成从相机菜单刷入的固件文件，而不是存储卡文件。"
    }
   },
   {
@@ -173,7 +173,7 @@
    "url": "https://github.com/lapendom/wonder-lantern-z50",
    "note": {
     "en": "Early port of the Z 30 project by one person. Its script lets you choose features and makes a card file; the loader is flashed once. Three features are reported as working on a camera, others were only checked on a computer.",
-    "zh": "一人维护的 Z 30 项目早期移植版。脚本可以自选功能，生成存储卡文件，加载器只需刷写一次。标明三项功能可在相机上使用，其他只在电脑上检查过。"
+    "zh": "一人维护的 Z 30 项目早期移植版。脚本可以自选功能，生成存储卡文件，加载器只需刷入一次。标明三项功能可在相机上使用，其他只在电脑上检查过。"
    }
   }
  ]

@@ -37,7 +37,7 @@ jobs:
       - name: Collect the page
         run: |
           mkdir -p _site
-          cp -r index.html style.css app.js text.js core packs LICENSE NOTICE _site/
+          cp -r index.html style.css app.js text.js guide.js core fonts packs LICENSE NOTICE _site/
           home="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
           mkdir _site/one-file
           for id in $(jq -r '.packs[].id' packs/index.json); do

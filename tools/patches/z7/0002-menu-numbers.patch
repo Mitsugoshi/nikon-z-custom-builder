@@ -1,0 +1,69 @@
+SPDX-License-Identifier: MIT
+For tylermcm/nikon-z7-extensions 510c6a56f134f5fe7e524d4eed0c5f38fc2696b0, after 0001-optional-features.patch.
+The numbers of the module's Custom Settings close up when a row above is left out, as the rows themselves already do.
+With no switch the module stays byte-identical.
+- f8 Auto ISO double-press, f9 Custom AF-ON function, f10 Sub-selector navigation: Nikon's own images for f8 to f10,
+  plain and changed, all three already used by the project. The first row that is in is f8.
+- d19, d20 photo zebras: code texts, d18 and d19 without d18 Composition reference.
+- No change needed: a14, d9 and d13 to d17 are always in, a15 always follows a14, a16 needs a15, d18 follows d17.
+- Row places, key actions, the pressed look and Reset custom settings use computed row numbers or Nikon's ids, never the codes.
+
+diff --git a/z7-native-modules/plugins/af_on_function_menu.h b/z7-native-modules/plugins/af_on_function_menu.h
+--- a/z7-native-modules/plugins/af_on_function_menu.h
++++ b/z7-native-modules/plugins/af_on_function_menu.h
+@@ -23,8 +23,8 @@
+ #define AFO_GROUP_ID 0x1979u   /* f7's control id: group lookups resolve to f */
+ #define AFO_NEXT_ID 0x1a69u    /* g1 */
+ #define AFO_COLOR 0x22u        /* group f's code color (Nikon's code table 0x10658F00) */
+-#define AFO_CODE 0x76fu        /* "f9" */
+-#define AFO_CODE_SET 0x7b1u    /* "*f9": differs from the OFF default */
++#define AFO_CODE SLV_F_CODE(SLV_ISO_ROWS)               /* "f9" (0x76F), "f8" without the f8 row */
++#define AFO_CODE_SET SLV_F_CODE_CHANGED(SLV_ISO_ROWS)   /* "*f9" (0x7B1): differs from the OFF default */
+ static const uint16_t afo_values[AFO_CHOICES] = { 0xd1u, 0x44u, 0x1329u };   /* OFF, AF-C, center */
+ static uint32_t afo_events[SLV_EVENTS][4], afo_label_widget, afo_dirty;
+ volatile uint32_t z7_afo_steps;
+diff --git a/z7-native-modules/plugins/native_display_menu.h b/z7-native-modules/plugins/native_display_menu.h
+--- a/z7-native-modules/plugins/native_display_menu.h
++++ b/z7-native-modules/plugins/native_display_menu.h
+@@ -82,7 +82,11 @@
+  * marks a changed Custom Setting ("*d13" is image 0xED2). */
+ static const char *const ndm_codes[NDM_ROWS] = {"*d14", "*d15", "*d16", "*d17"
+ #ifdef Z7_PHOTO_HIGHLIGHTS
+-    ,"*d19", "*d20"  /* d18 is reserved for Composition reference. */
++#ifdef Z7_COMP_REF_ROW
++    ,"*d19", "*d20"  /* after d18 Composition reference (comp_ref_menu.h) */
++#else
++    ,"*d18", "*d19"
++#endif
+ #endif
+ };
+ static const char *ndm_code_text(uint32_t k)
+diff --git a/z7-native-modules/plugins/starlight_menu.h b/z7-native-modules/plugins/starlight_menu.h
+--- a/z7-native-modules/plugins/starlight_menu.h
++++ b/z7-native-modules/plugins/starlight_menu.h
+@@ -76,6 +76,11 @@
+ #ifdef Z7_AF_ON_FUNCTION
+ #define AFO_INDEX (SLV_F8_INDEX + SLV_ISO_ROWS)
+ #endif
++/* Their codes close up as well: Nikon's images "f8", "f9", "f10" are 0x76E,
++ * 0x76F, 0x770 and "*f8", "*f9", "*f10" are 0x7B0, 0x7B1, 0x7B2. `above` is the
++ * number of module rows between f7 and the row. */
++#define SLV_F_CODE(above) (0x76eu + (above))
++#define SLV_F_CODE_CHANGED(above) (0x7b0u + (above))
+ #define SLV_SLOT 48u
+ #define SLV_GROUP_ID 0x1a67u   /* d8's control id: group lookups resolve to d */
+ #define SLV_EVENTS 40u
+diff --git a/z7-native-modules/plugins/subselector_nav_menu.h b/z7-native-modules/plugins/subselector_nav_menu.h
+--- a/z7-native-modules/plugins/subselector_nav_menu.h
++++ b/z7-native-modules/plugins/subselector_nav_menu.h
+@@ -29,8 +29,8 @@
+ #define SSN_GROUP_ID 0x1979u    /* f7's control id: group lookups resolve to f */
+ #define SSN_NEXT_ID 0x1a69u     /* g1 */
+ #define SSN_COLOR 0x22u         /* group f's code color (Nikon's code table 0x10658F00) */
+-#define SSN_CODE 0x770u         /* "f10" */
+-#define SSN_CODE_ON 0x7b2u      /* "*f10": ON differs from the OFF default */
++#define SSN_CODE SLV_F_CODE(SLV_ISO_ROWS + SLV_AFO_ROWS)              /* "f10" (0x770); f9 or f8 without the rows above */
++#define SSN_CODE_ON SLV_F_CODE_CHANGED(SLV_ISO_ROWS + SLV_AFO_ROWS)   /* "*f10" (0x7B2): ON differs from the OFF default */
+ static uint32_t ssn_events[SLV_EVENTS][4], ssn_label_widget, ssn_dirty;
+ volatile uint32_t z7_ssn_toggles;
+ static const char ssn_label[] = "Sub-selector navigation";

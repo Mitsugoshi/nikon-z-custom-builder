@@ -9,7 +9,8 @@ FOLDER       copy of the sources and finished modules. A second run goes on wher
 ZIG          Zig 0.15.2 (python package "ziglang"), the compiler the project uses.
 
 The card module of the Z 7 is one C file made of layers, so the page cannot link it. The patches in tools/patches/z7 give
-each optional feature a switch. With nothing left out the module must be the project's own file (OFFICIAL).
+each optional feature a switch and let the numbers of the Custom Settings close up when a row is left out. With nothing
+left out the module must be the project's own file (OFFICIAL).
 """
 import argparse, gzip, hashlib, itertools, json, os, shutil, struct, subprocess, sys, zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -28,11 +29,11 @@ DEFINES = ['Z7_GRID_2X2', 'Z7_BATTERY_RED', 'Z7_HISTOGRAM_CLEAR']   # as tools/b
 BLOB = f'https://github.com/{PROJECT}/blob/{COMMIT}/'
 
 ONE_FILE = {'en': 'Built into the base of the card module, which the other features stand on. It stays off until you switch it on in the camera.',
-            'zh': '属于存储卡模块的基础部分，其他功能都建立在它之上。在相机里打开之前它不起作用。'}
+            'zh': '此功能属于存储卡模块的基础部分，其他功能都要以这一部分为基础。在相机中开启之前，它一直处于关闭状态。'}
 SHOWN = {'en': 'Part of the custom shooting display that the other display settings use. The screens look like Nikon\'s until you change them.',
          'zh': '属于自定义拍摄画面，其他显示设定要用到它。在您更改之前，画面与尼康原厂相同。'}
 CLICK = {'en': 'The start-up splash and pixel shift use its sound engine. Without a sound file on the card nothing plays.',
-         'zh': '开机画面和像素位移要用到它的声音部分。存储卡上没有声音文件时不会发声。'}
+         'zh': '开机画面和像素变化拍摄要用到它的声音播放部分。存储卡上没有声音文件时不会发声。'}
 UPSIDE = {'en': 'Its code also tells trap focus and the screenshots about each new photo. It only changes photos taken with the camera upside down.',
           'zh': '陷阱对焦和屏幕截图也靠这部分代码得知有新照片。它只改动相机倒置时拍摄的照片。'}
 
@@ -68,19 +69,31 @@ TOGETHER = [
     ['z7_iso_double_press', 'z7_subselector_nav'],   # other button shortcuts: f8 and f10
     ['z7_screenshot', 'z7_splash'],                  # both only act when their own file is on the card
 ]
+# Custom Settings in menu order. after n: a row of its own behind Nikon's item n of the stock list, item n: inside Nikon's item n.
+# Number of an own row = n + the own rows of its group up to and with it, of Nikon's item n = n + the own rows before it.
+MENU = [{'feature': i, 'group': g, how: n} for i, g, how, n in (
+    ('z7_trap_focus', 'a', 'after', 13), ('z7_wide_af_detect', 'a', 'after', 13), ('z7_subject_track', 'a', 'after', 13),   # a14 to a16
+    ('z7_starlight', 'd', 'after', 8), ('z7_grids', 'd', 'item', 9),   # d9, d10
+    ('z7_focal_display', 'd', 'after', 11), ('z7_horizon', 'd', 'after', 11), ('z7_histogram', 'd', 'after', 11),   # d13 to d15
+    ('z7_battery', 'd', 'after', 11), ('z7_disp', 'd', 'after', 11), ('z7_comp_ref', 'd', 'after', 11),   # d16 to d18
+    ('z7_photo_zebras', 'd', 'after', 11), ('z7_photo_zebras', 'd', 'after', 11),   # d19, d20
+    ('z7_af_area_roles', 'f', 'item', 2),   # f2
+    ('z7_iso_double_press', 'f', 'after', 7), ('z7_af_on_function', 'f', 'after', 7), ('z7_subselector_nav', 'f', 'after', 7))]   # f8 to f10
+MENU_ITEMS = {'a': 13, 'd': 11, 'f': 7}   # how many items Nikon has in these groups
 HOST = {
-    'needs': 'C 3.80 card module host (API 44). Photo zebras: the host of 13 December 2026 (API 72)',
+    'needs': {'en': 'C 3.80 card module host (API 44). Photo zebras: the host of 13 December 2026 (API 72)',
+              'zh': 'C 3.80 存储卡模块宿主（API 44）。照片斑马纹需要 2026 年 12 月 13 日的宿主（API 72）。'},
     'guide': BLOB + 'README.md#how-to',
     'text': {
         'en': 'The module needs the project\'s card module host in the camera firmware: once, C 3.80 only. The project gives out no firmware. '
               'You build the host from your own official Nikon update, and a failed update can make the camera unusable; no emergency recovery is known. '
               'Without photo zebras the display host (API 44) is enough. With photo zebras the whole module only starts on the host of 13 December 2026 (API 72). '
-              'Leave that host alone for now: the author runs it on one camera, but his review and installation notes still say "do not flash", '
+              'Leave that host alone for now: the author runs it on one camera, but their review and installation notes still say "do not flash", '
               'and the zebra stripes do not appear yet. This page never asks you to flash anything.',
-        'zh': '模块需要相机固件里有该项目的存储卡模块加载程序（只需安装一次，仅限 C 3.80）。该项目不提供任何固件，'
-              '加载程序须由您用自己的尼康官方升级文件生成；刷写失败可能使相机无法使用，目前没有已知的应急恢复方法。'
-              '不含照片斑马纹时，显示版加载程序（API 44）即可。含照片斑马纹时，整个模块只能在 2026 年 12 月 13 日的加载程序（API 72）上启动。'
-              '目前请不要安装后者：作者只在一台相机上运行它，他的审查和安装说明仍写着“不要刷写”，而且斑马纹还不能显示。本页面不会要求您刷写任何东西。'}}
+        'zh': '模块需要相机中已安装该项目的宿主固件，只需安装一次，仅限 C 3.80。该项目不提供任何固件，宿主固件须由您用自己的尼康官方升级文件生成。'
+              '刷入失败可能使相机无法使用，目前没有已知的应急恢复方法。不含照片斑马纹时，显示版宿主（API 44）即可。含照片斑马纹时，'
+              '整个模块只能在 2026 年 12 月 13 日的宿主（API 72）上启动。目前请不要安装 API 72 宿主：作者只在一台相机上运行它，'
+              '其审查和安装说明仍写着「不要刷入」，而且斑马纹还不能显示。本页绝不会要求您刷入任何东西。'}}
 INSTALL = {
     'en': ['Use this only on an original Nikon Z 7 with firmware C 3.80 that already has the project\'s module host. Not for the Z 7II or the Z 6, and not for a Z 7 with the paid RAW video upgrade.',
            'Switch the camera off, wait until the card light is out, take the card out and copy your photos and the old Z7APP.BIN to the computer.',
@@ -88,11 +101,11 @@ INSTALL = {
            'If you use them, put your own files next to it: SHUTTER1.WAV, Z7REF1.RFG, Z7SPLASH.RFG, Z7SHOT.ON.',
            'Put the card in and switch the camera on. The new settings are in Nikon\'s own menus and nearly all start off. The shutter sound plays as soon as its sound file is on the card.',
            'Take Z7APP.BIN off the card before every Nikon firmware update. To go back, delete it or put the old one back.'],
-    'zh': ['仅用于已装有该项目模块加载程序、固件为 C 3.80 的初代尼康 Z 7。不适用于 Z 7II、Z 6，也不适用于做过付费 RAW 视频升级的 Z 7。',
+    'zh': ['仅用于已安装该项目宿主固件、固件版本为 C 3.80 的初代尼康 Z 7。不适用于 Z 7II、Z 6，也不适用于做过付费 RAW 视频升级的 Z 7。',
            '关闭相机，等存储卡指示灯熄灭后取出存储卡，把照片和旧的 Z7APP.BIN 复制到电脑。',
            '把 Z7APP.BIN 复制到存储卡根目录（与 DCIM 并列），然后安全弹出存储卡。',
-           '如果需要，把您自己的文件放在旁边：SHUTTER1.WAV、Z7REF1.RFG、Z7SPLASH.RFG、Z7SHOT.ON。',
-           '装回存储卡并开机。新设定在尼康自己的菜单里，几乎都默认关闭。存储卡上一有声音文件，快门声就会播放。',
+           '如果要用到以下自备文件，请一并放在存储卡根目录：SHUTTER1.WAV、Z7REF1.RFG、Z7SPLASH.RFG、Z7SHOT.ON。',
+           '装回存储卡并开机。新设定位于尼康原厂菜单中，几乎都默认关闭。只要存储卡上有声音文件，快门声就会播放。',
            '每次升级尼康固件之前，先从存储卡删除 Z7APP.BIN。要恢复原状，删除它或换回旧文件即可。']}
 SWITCH = {f[0]: f[1] for f in FEATURES if isinstance(f[1], str)}   # feature id -> -DZ7_NO_...
 NEEDS = {f[0]: f[3].get('needs', []) for f in FEATURES}
@@ -209,8 +222,9 @@ def main():
         'format': 1, 'id': PACK.name, 'camera': 'Nikon Z 7', 'firmware': 'C 3.80', 'kind': 'prebuilt',
         'source': {'name': PROJECT, 'url': f'https://github.com/{PROJECT}/tree/{COMMIT}', 'version': VERSION, 'commit': COMMIT,
                    'licence': 'MIT', 'author': 'tylermcm'},
-        'host': HOST, 'install': INSTALL, 'features': features, 'together': TOGETHER, 'conflicts': [], 'start': 'Z7APP.BIN',
-        'card': [{'name': 'LICENCES.TXT', 'file': 'files/LICENCES.TXT', 'info': True}],
+        'host': HOST, 'install': INSTALL, 'features': features, 'menu': MENU, 'menuItems': MENU_ITEMS,
+        'together': TOGETHER, 'conflicts': [], 'start': 'Z7APP.BIN',
+        'card': [{'name': 'LICENCES.TXT', 'file': 'files/LICENCES.TXT', 'sha256': sha((PACK / 'files/LICENCES.TXT').read_bytes()), 'info': True}],
         'prebuilt': {'name': 'Z7APP.BIN', 'switches': list(SWITCH), 'files': files}}
     (PACK / 'pack.json').write_text(dump(pack), encoding='utf-8')
     total = sum(f.stat().st_size for f in PACK.rglob('*') if f.is_file())
@@ -223,16 +237,16 @@ def licences(tree):
 
 Compiled from {PROJECT}, commit {COMMIT},
 https://github.com/{PROJECT}
-Changes: only switches that leave features out (tools/patches/z7 of the custom builder). With nothing left out the
-file is byte-identical to the project's own build. It holds no Nikon code or firmware.
+Changes: only switches that leave features out, and menu numbers that close up then (tools/patches/z7 of the custom
+builder). With nothing left out the file is byte-identical to the project's own build. It holds no Nikon code or firmware.
 Not an official release of Nikon, tylermcm, JKWTCN or WonderLantern. No warranty. Read the project's risk notice:
 {BLOB}RISK_NOTICE.md
 
 Everything in the file is under the MIT licence:
 - Copyright (c) 2026 JKWTCN (JKWTCN/z7ii-extensions: module format, custom DISP pages, histogram and battery drawing,
   photo highlights, designs of pixel shift, composition reference and more)
-- Copyright (c) 2026 WonderLantern (WonderLantern/wonder-lantern-z7: a15, d13, f8, f9, f10, Type A horizon, compact
-  histogram, red battery)
+- Copyright (c) 2026 WonderLantern (WonderLantern/wonder-lantern-z7: Wide-area AF detection, Focal length display,
+  Auto ISO double-press, Custom AF-ON function, Sub-selector navigation, Type A horizon, compact histogram, red battery)
 - Copyright (c) 2026 Nikon Z7 Extensions contributors, formerly WonderLanternZ7 contributors
 Details: {BLOB}CREDITS.md
          {BLOB}z7-native-modules/NOTICE.md

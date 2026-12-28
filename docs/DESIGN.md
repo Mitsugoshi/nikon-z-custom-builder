@@ -1,13 +1,13 @@
 # Design
 
-A static web page. The person picks a camera, sees every feature with a description, unticks what they do not want, presses
+A static web page. The person picks a camera, sees every feature with a description, switches off what they do not want, presses
 **Build** and gets the files for the memory card. Nothing to install, no login, no server, and it works on a phone.
 
 No compiler runs in the page. For each release of a camera project, a script compiles the sources once into a **pack**.
 The page only joins the ready-made parts ("link" packs) or picks the matching ready-made file ("prebuilt" packs).
 
 Rules
-- Everything is ticked by default. All ticked = the project's own full build, unchanged.
+- Everything is on by default. All on = the project's own full build, unchanged.
 - The page never asks for, contains or sends Nikon firmware. It makes card files only and links to each project's own
   guide for the one-time camera host.
 - The files of one build belong together. The page always gives all of them, plus licences, SHA256SUMS and BUILD.TXT.
@@ -24,16 +24,48 @@ Rules
     core/card.js                       writes to a chosen folder: backup, write, read back
     core/worker.js                     runs core/build.js away from the page
     text.js                            all wording of the page, English and Chinese
+    guide.js                           which camera buttons a feature uses, which lists are steps (read from the guides by hand)
+    fonts/                             the typeface of the page and its licence
     packs/index.json                   cameras and packs shown on the page
     packs/<id>/pack.json               manifest (below)
     packs/<id>/texts.json              names, descriptions, guides, pictures
     packs/<id>/objects.bin.gz          link packs: all object files, one after the other
     packs/<id>/variants/*.bin.gz       prebuilt packs
     packs/<id>/files/*                 files copied to the card as they are
-    packs/<id>/official/*.gz           the project's release files, used when everything is ticked
+    packs/<id>/official/*.gz           the project's release files, used when everything is on
     tools/                             scripts that make packs and texts
     tests/                             node --test, plus Python checks against ld.lld
     .github/workflows/                 publish the page; look for new releases and propose new packs
+
+## The page
+One page, drawn by app.js from the pack. The parts are the same at every width; style.css puts them in their places, and `place()` in
+app.js moves the few that need another parent (search, notice, details, files).
+
+    from 1180 px    the bar at the left, the list, and at the right one thing at a time: the camera, the open feature or the files
+    from 960 px     the bar and the list; details open below their row, the files stand at the end
+    below           one column; the bar is a block above the list, and the search stays at the top while the list scrolls
+
+- The bar (`#side`) holds the groups with their counts, "All on" and "All off", the link and the list "Left out" (`#left`, folded with its
+  title). A group shows its total only, or "12 of 14" when something is left out. A press on a group or on a left-out feature goes there.
+  The group in view is marked. During a search the groups stay where they are and show their hits; one without hits cannot be pressed.
+- The search looks in names, menu places and texts of both languages, all words must be in the feature. When a hit is only in the text,
+  the row says so. Down and Enter lead from the search into the list.
+- "All on" never switches anything off. It names what stays off because it cannot be combined, or because it is off at the start. "All on",
+  "All off" and every change that takes other features along can be undone; the note stands where the button is.
+- The head of the list names the camera. The table of cameras is folded once one is chosen or remembered, "Change camera" opens it.
+  Below 1180 px host, version and licence are folded under the title, so that the search is in the first view.
+- Every feature has one ON/OFF switch (`onOff()`, `role="switch"`): in the last column of its row, and beside the title when it is open
+  at the right. ON and OFF differ in the word and in how light the cell is. The accent colour is not used for the column, because
+  most of the list is on. A feature that is always in shows a plain "ON" with "always in". Both words stand in boxes of one size.
+- One switch at the top right (`#lang`) changes the language: EN, 中文 and a thumb under the one in use. Nothing is lost by it: `draw()` writes
+  the words again and keeps the open feature, the search, the selection, the finished files, the messages and the place in the page.
+- The files of the last build are kept. They come back when the selection is the same again.
+- Menu numbers follow the selection (`core/menu.js`). The guides' own words keep the numbers of the full build; when one of them is another
+  in this selection, a note above the text says which (`numbers()`, `moved()`).
+- Accent colour: only for what can be pressed or is picked. Titles and headings have the normal text colour.
+- The notice "Unofficial, not from Nikon ..." stands in the foot beside Build, always in sight; on a narrow screen it is at the top.
+- Keys: Up and Down move through the names (and open them on a wide screen) or through the switches, Space and Enter switch, a second
+  Enter on a name goes to its text, Escape comes back. The keys of the browser are left alone.
 
 ## packs/index.json
     { "format": 1,
@@ -52,19 +84,22 @@ Rules
                       "settings": ["X.CFG"], "ownFiles": ["Y.WAV"] | absent, "default": false | absent } ],
       "together": [["z72_a", "z72_b", "z72_c"]],
       "conflicts": [["z72_a", "z72_b"]],
+      "menu": [ {"feature": "z72_c", "group": "d", "after": 14}, {"feature": "z72_grid", "group": "d", "item": 12} ],
+      "menuItems": {"d": 14},
       "start": "Z72APP.BIN",
-      "card": [ { "name": "Z72APP.BIN", "file": "files/Z72APP.BIN", "when": ["z72_flexible_color"] | absent } ],
+      "card": [ { "name": "Z72APP.BIN", "file": "files/Z72APP.BIN", "sha256": "...",
+                  "when": ["z72_flexible_color"] | absent } ],
       "official": { "Z72MAIN.BIN": { "file": "official/Z72MAIN.BIN.gz", "sha256": "..." } },
       "link": { ... } | absent, "prebuilt": { ... } | absent }
 
-`features` keeps the project's own order. `needs` lists direct needs only. `together` groups are ticked and unticked as one.
+`features` keeps the project's own order. `needs` lists direct needs only. `together` groups are switched on and off as one.
 `fixed` features are always in. `default: false` is only for a feature that would stop the others from working.
 `card` files with `when` are added if one of the named features is in. `info: true` marks files that are not for the camera
 (licences, notes): they go into the folder CUSTOM-BUILDER-INFO on the card and in the ZIP, together with BUILD.TXT and
 SHA256SUMS. `optional: true` marks files the camera also works without (sample sounds): they are in the ZIP and in
 "Save to card", but "Save files" does not start a download for them, and they never replace a file that is already on the card.
 `start` is the file the camera looks for. "Save to card" removes it first and writes it last, so a half-written card starts nothing.
-Every `sha256` is that of the unpacked file. A pack without `official` builds the full selection like any other.
+Every `sha256` is that of the unpacked file; a file without one is not used. A pack without `official` builds the full selection like any other.
 `ownFiles` are files the feature reads from the card and the person has to make; `settings` are written by the camera.
 `source.released` says that the `official` files are those the project itself gives out. Without it the page only calls them the
 full build of this version. `official` is what the normal selection gives. Leave it out if a `default: false` feature is in the project's release file.
@@ -105,12 +140,16 @@ limit: leaving features out only makes them fewer.
                     "about": { "en": [ {"k": "p" | "li" | "h", "t": "text"} ], "zh": [...] },
                     "warnings": { "en": ["..."], "zh": ["..."] },
                     "state": "camera" | "partly" | "offline" | "unknown", "stateNote": {"en","zh"},
-                    "where": {"en","zh"} | absent, "zhBy": "builder" | absent,
+                    "where": {"en","zh"} | absent, "zhBy": "builder" | absent, "translated": ["about.zh"] | absent,
                     "guide": "https://github.com/...", "guideZh": "https://github.com/..." | absent,
-                    "images": [ {"url": "https://raw.githubusercontent.com/...", "alt": "..."} ] } } }
-Texts are taken from the project at the pinned commit. A missing text is left out, never invented.
-`where` names the place in the camera's menu. `zhBy: "builder"`: the Chinese summary is a short translation made here, not a text
-of the project. `guide` opens the English part of a guide in two languages, `guideZh` the Chinese part. At most 4 `images`.
+                    "images": [ {"url": "https://raw.githubusercontent.com/...", "alt": {"en","zh"}} ] } } }
+The page needs this file: without it there is no list, because the warnings are in it. A pack without texts has empty `groups` and `features`.
+Texts are taken from the project at the pinned commit. A missing text is left out, never invented. What a project has in one language
+only is translated in `tools/translations.json` (`{"zh": {English: Chinese}, "en": {Chinese: English}}`); `translated` names those parts.
+A sentence that changes in a new release loses its translation and is listed until it gets a new one.
+`where` names the place in the camera's menu. A number in Custom Settings is written as `{z72_c}`, or `{z72_c:2}` for the second row of
+a feature, because it depends on the selection (see Menu numbers). A part in `[ ]` is shown only when its number exists.
+`zhBy: "builder"`: the Chinese summary is a short translation made here, not a text of the project. `guide` opens the English part of a guide in two languages, `guideZh` the Chinese part. At most 4 `images`.
 For a feature with `default: false` the first warning is shown as the reason.
 
 `tools/make_texts.py` makes this file from the project's own documents. A map in `tools/feature_map/` points at the texts (a second
@@ -118,7 +157,16 @@ For a feature with `default: false` the first warning is shown as the reason.
 descriptions and labels in front of a quote. The script stops without writing when the README tables have another shape, lists every
 text it no longer finds as LOST (exit code 1 with `--strict`), and puts features it does not know into the group "new".
 
+## Menu numbers
+Rows of the module in the camera's Custom Settings (a13, d17 ...) close up when a feature is left out, as in the camera's own menus. So
+the page and BUILD.TXT work the numbers out from the selection. `menu` lists the rows in the order of the camera's list: `after` = a
+row of its own behind Nikon's item number `after` of that group, `item` = settings inside Nikon's own item. `menuItems` is how many
+items Nikon has in a group. Number of an own row = `after` + the included own rows up to and with it; number of a Nikon item = its
+number + the included own rows before it. The Z 7II module works this out itself when it starts (`menu_placement.c`), the Z 7 module when
+it is compiled. The guides of the projects use the numbers of the full build.
+
 ## core
+    menu.js     codes(pack, picked) -> Map(id -> ["d17"]); place(where, codes) -> text; shifted(pack, picked) -> Nikon's items that move
     link.js     linkImage(image, objects, picked:Set, {marker}) -> Uint8Array  // image = pack.link.images[name], picked = resolved ids
                     objects = [Uint8Array], the parts of the unpacked objects.bin in index order
                     marker = {text, encodings, value}: pack.link.marker plus the build id; ignored by images without it

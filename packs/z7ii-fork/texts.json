@@ -66,8 +66,8 @@
    "state": "unknown",
    "stateNote": {},
    "where": {
-    "en": "Custom Settings f13",
-    "zh": "自定义设定 f13"
+    "en": "Custom Settings {z72_iso_double_click}",
+    "zh": "自定义设定 {z72_iso_double_click}"
    },
    "images": []
   },
@@ -129,7 +129,8 @@
    },
    "state": "camera",
    "stateNote": {
-    "en": "A 1920 × 1080, 60p camera test on November 15, 2026 recorded 38:52."
+    "en": "A 1920 × 1080, 60p camera test on November 15, 2026 recorded 38:52.",
+    "zh": "2026-11-15 的实机测试中，以 1920 × 1080、60p 录制了 38:52。"
    },
    "where": {
     "en": "Works by itself, no menu item",
@@ -139,12 +140,21 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-movie-duration-standby.jpg",
-     "alt": "Extended countdown in movie standby"
+     "alt": {
+      "en": "Extended countdown in movie standby",
+      "zh": "视频待机时延长后的倒计时"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-movie-duration-recording.jpg",
-     "alt": "Extended countdown while recording"
+     "alt": {
+      "en": "Extended countdown while recording",
+      "zh": "录制时延长后的倒计时"
+     }
     }
+   ],
+   "translated": [
+    "stateNote.zh"
    ]
   },
   "z72_movie_rotation": {
@@ -254,11 +264,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-raw-icon-standby.jpg",
-     "alt": "White RAW icon during movie standby"
+     "alt": {
+      "en": "White RAW icon during movie standby",
+      "zh": "视频待机时的白色 RAW 图标"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-raw-icon-recording.jpg",
-     "alt": "Red RAW icon during recording"
+     "alt": {
+      "en": "Red RAW icon during recording",
+      "zh": "录制时的红色 RAW 图标"
+     }
     }
    ]
   },
@@ -410,7 +426,7 @@
    "state": "camera",
    "stateNote": {
     "en": "Video and audio from a 2058×1372, 25p sample were verified on a Z 7 II.",
-    "zh": "已在 Z 7 II 实机验证 29.97p 和 50p 影片的画面与声音。"
+    "zh": "已在 Z 7 II 上确认 2058×1372、25p 样片的画面和声音正常。"
    },
    "where": {
     "en": "Movie Shooting Menu, Frame size/frame rate",
@@ -421,19 +437,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-open-gate/frame-size-1372p-25.png",
-     "alt": "1372P 25 in the frame size list"
+     "alt": {
+      "en": "1372P 25 in the frame size list",
+      "zh": "画面尺寸／帧频列表中的 1372P 25"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-open-gate/frame-size-1372p-30-50.png",
-     "alt": "1372P 30 and 1372P 50 in the frame size list"
+     "alt": {
+      "en": "1372P 30 and 1372P 50 in the frame size list",
+      "zh": "画面尺寸／帧频列表中的 1372P 30 和 1372P 50"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-open-gate/live-view.jpg",
-     "alt": "Movie standby with OG 25 at the top right"
+     "alt": {
+      "en": "Movie standby with OG 25 at the top right",
+      "zh": "视频待机画面，右上角显示 OG 25"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-open-gate/recording.jpg",
-     "alt": "Recording in Open Gate"
+     "alt": {
+      "en": "Recording in Open Gate",
+      "zh": "正在以 Open Gate 录制"
+     }
     }
    ]
   },
@@ -631,7 +659,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-rotate-inverted.png",
-     "alt": "Rotate inverted in the Playback Menu (Chinese menu)"
+     "alt": {
+      "en": "Rotate inverted in the Playback Menu (Chinese menu)",
+      "zh": "播放菜单中的「旋转至倒置方向」"
+     }
     }
    ]
   },
@@ -723,11 +754,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/burst-playback/grid.png",
-     "alt": "Nine-image grid: the burst shows a stack icon and its count, 006"
+     "alt": {
+      "en": "Nine-image grid: the burst shows a stack icon and its count, 006",
+      "zh": "九宫格缩略图：连拍组显示叠片图标和张数 006"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/burst-playback/delete-unprotected.png",
-     "alt": "Delete the unprotected shots of a burst: delete 5, keep 1"
+     "alt": {
+      "en": "Delete the unprotected shots of a burst: delete 5, keep 1",
+      "zh": "删除连拍组内未保护的照片：删除 5 张，保留 1 张"
+     }
     }
    ]
   },
@@ -820,11 +857,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/filtered-playback/playback-menu-en.jpeg",
-     "alt": "Filtered playback criteria entry in the Playback Menu"
+     "alt": {
+      "en": "Filtered playback criteria entry in the Playback Menu",
+      "zh": "播放菜单中的「筛选的播放条件」入口"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/filtered-playback/criteria-en.jpeg",
-     "alt": "Filtered playback criteria"
+     "alt": {
+      "en": "Filtered playback criteria",
+      "zh": "筛选的播放条件"
+     }
     }
    ]
   },
@@ -917,15 +960,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-portrait-live-view.jpg",
-     "alt": "Portrait live view with histogram and virtual horizon"
+     "alt": {
+      "en": "Portrait live view with histogram and virtual horizon",
+      "zh": "竖拍取景画面，显示直方图和水平仪"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-portrait-i-menu.png",
-     "alt": "4×3 i menu in portrait orientation"
+     "alt": {
+      "en": "4×3 i menu in portrait orientation",
+      "zh": "竖拍时的 4×3 i 菜单"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-portrait-video.jpg",
-     "alt": "Portrait movie display with upright audio meters"
+     "alt": {
+      "en": "Portrait movie display with upright audio meters",
+      "zh": "视频竖拍画面，音频电平条已转正"
+     }
     }
    ]
   },
@@ -985,15 +1037,18 @@
     "zh": "SD 卡根目录 CUSTOMPC 版已于 2026-11-27 通过 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Photo i menu, Set Picture Control",
-    "zh": "照片 i 菜单，设定优化校准"
+    "en": "Photo i menu, Set Picture Control; Photo Shooting Menu, 3D LUT",
+    "zh": "照片 i 菜单，设定优化校准；照片拍摄菜单，3D LUT"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/flexible-color.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/flexible-color.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-flexible-color-b-slot-live-view.png",
-     "alt": "Live view with preset slot B-13 shown at the top"
+     "alt": {
+      "en": "Live view with preset slot B-13 shown at the top",
+      "zh": "取景画面，顶部显示预设插槽 B-13"
+     }
     }
    ]
   },
@@ -1091,15 +1146,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/film-simulation/shooting-menu.png",
-     "alt": "Film simulation in the Photo Shooting Menu (Chinese menu)"
+     "alt": {
+      "en": "Film simulation in the Photo Shooting Menu (Chinese menu)",
+      "zh": "照片拍摄菜单中的「胶片模拟」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/film-simulation/settings.png",
-     "alt": "Film grain switch, strength, coarseness and mid-tone bias (Chinese menu)"
+     "alt": {
+      "en": "Film grain switch, strength, coarseness and mid-tone bias (Chinese menu)",
+      "zh": "胶片颗粒开关、强度、粗细和中间调偏向"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/film-simulation/grain-processing.png",
-     "alt": "Film simulation notice after a shot"
+     "alt": {
+      "en": "Film simulation notice after a shot",
+      "zh": "拍摄后的胶片模拟提示"
+     }
     }
    ]
   },
@@ -1177,15 +1241,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/soft-glow/shooting-menu.png",
-     "alt": "Soft glow in the Photo Shooting Menu (Chinese menu)"
+     "alt": {
+      "en": "Soft glow in the Photo Shooting Menu (Chinese menu)",
+      "zh": "照片拍摄菜单中的「柔光」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/soft-glow/mode.png",
-     "alt": "Off, Black mist and White mist (Chinese menu)"
+     "alt": {
+      "en": "Off, Black mist and White mist (Chinese menu)",
+      "zh": "关闭、黑柔、白柔"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/soft-glow/strength.png",
-     "alt": "Weak, Medium and Strong (Chinese menu)"
+     "alt": {
+      "en": "Weak, Medium and Strong (Chinese menu)",
+      "zh": "弱、中、强"
+     }
     }
    ]
   },
@@ -1234,7 +1307,7 @@
    "state": "camera",
    "stateNote": {
     "en": "In a Z 7 II test at Standard, all 12 frames in a burst at about 5 fps received skin softening.",
-    "zh": "Z 7 II 实拍中，标准档以约 5 张／秒连拍 12 张。"
+    "zh": "Z 7 II 实拍中，标准档以约 5 张／秒连拍 12 张，主 E6 处理 5 张，副 E6 处理 7 张，全部生效。"
    },
    "where": {
     "en": "Photo Shooting Menu",
@@ -1291,15 +1364,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-starlight-view-dark-preview.png",
-     "alt": "Dark live-view image, Starlight view off"
+     "alt": {
+      "en": "Dark live-view image, Starlight view off",
+      "zh": "偏暗的取景画面，星光视图关闭"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-starlight-view-brightened-preview.png",
-     "alt": "The same scene with Starlight view on"
+     "alt": {
+      "en": "The same scene with Starlight view on",
+      "zh": "同一场景，星光视图开启"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-starlight-view-menu.png",
-     "alt": "Starlight view in the Photo Shooting Menu (Chinese menu)"
+     "alt": {
+      "en": "Starlight view in the Photo Shooting Menu (Chinese menu)",
+      "zh": "照片拍摄菜单中的「星光视图」"
+     }
     }
    ]
   },
@@ -1357,7 +1439,8 @@
    },
    "state": "camera",
    "stateNote": {
-    "en": "The six in-camera merge formats were verified on a Z 7II running C 1.70."
+    "en": "The six in-camera merge formats were verified on a Z 7II running C 1.70.",
+    "zh": "六种机内合成格式已在运行 C 1.70 的 Z 7II 上实机验证。"
    },
    "where": {
     "en": "Photo Shooting Menu, Pixel shift shooting, In-camera merge",
@@ -1367,16 +1450,28 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/pixel-shift/camera-merge-groups.jpg",
-     "alt": "Choosing a series from six thumbnails"
+     "alt": {
+      "en": "Choosing a series from six thumbnails",
+      "zh": "从六张缩略图中选择照片组"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/pixel-shift/v0440-output-formats.png",
-     "alt": "Six output formats"
+     "alt": {
+      "en": "Six output formats",
+      "zh": "六种输出格式"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/pixel-shift/camera-merge-saved.jpg",
-     "alt": "Merge saved to the memory card (Chinese menu)"
+     "alt": {
+      "en": "Merge saved to the memory card (Chinese menu)",
+      "zh": "合成结果已保存到存储卡"
+     }
     }
+   ],
+   "translated": [
+    "stateNote.zh"
    ]
   },
   "z72_release_mode": {
@@ -1566,7 +1661,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/pixel-shift/camera-pixel-shift-menu.jpg",
-     "alt": "Pixel shift shooting: mode, shot count, delay, interval, calibration, in-camera merge (Chinese menu)"
+     "alt": {
+      "en": "Pixel shift shooting: mode, shot count, delay, interval, calibration, in-camera merge (Chinese menu)",
+      "zh": "像素变化拍摄：模式、拍摄张数、延迟、拍摄间隔、校准、机内合成"
+     }
     }
    ]
   },
@@ -1654,14 +1752,17 @@
     "zh": "已通过 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings d3",
-    "zh": "自定义设定 d3"
+    "en": "Custom Settings {z72_pre_capture}",
+    "zh": "自定义设定 {z72_pre_capture}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/jpeg-pre-capture.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-jpeg-pre-capture-sequence.png",
-     "alt": "Contact sheet of one pre-capture burst"
+     "alt": {
+      "en": "Contact sheet of one pre-capture burst",
+      "zh": "一次预拍摄连拍的缩略图一览"
+     }
     }
    ]
   },
@@ -1727,27 +1828,39 @@
     "zh": "已在 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings d18",
-    "zh": "自定义设定 d18"
+    "en": "Custom Settings {z72_custom_disp}",
+    "zh": "自定义设定 {z72_custom_disp}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/custom-disp.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/custom-disp.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0250.png",
-     "alt": "Photo monitor, Display 1: preview with battery percentage, highlights and histogram"
+     "alt": {
+      "en": "Photo monitor, Display 1: preview with battery percentage, highlights and histogram",
+      "zh": "照片后屏「显示 1」：预览中有电量百分比、加亮显示和直方图"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0251.png",
-     "alt": "Photo monitor: list of items to show or hide"
+     "alt": {
+      "en": "Photo monitor: list of items to show or hide",
+      "zh": "照片后屏：可显示或隐藏的组件列表"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0249.png",
-     "alt": "Choice of monitor or viewfinder"
+     "alt": {
+      "en": "Choice of monitor or viewfinder",
+      "zh": "选择后屏或取景器"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0252.png",
-     "alt": "Photo viewfinder, Display 1"
+     "alt": {
+      "en": "Photo viewfinder, Display 1",
+      "zh": "照片取景器「显示 1」"
+     }
     }
    ]
   },
@@ -1805,23 +1918,32 @@
     "zh": "已在 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings d19",
-    "zh": "自定义设定 d19"
+    "en": "Custom Settings {z72_custom_movie_disp}",
+    "zh": "自定义设定 {z72_custom_movie_disp}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/custom-disp.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/custom-disp.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0256.png",
-     "alt": "Movie monitor, Display 1: preview and page list"
+     "alt": {
+      "en": "Movie monitor, Display 1: preview and page list",
+      "zh": "视频后屏「显示 1」：预览和页面列表"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0257.png",
-     "alt": "Movie monitor: list of items to show or hide"
+     "alt": {
+      "en": "Movie monitor: list of items to show or hide",
+      "zh": "视频后屏：可显示或隐藏的组件列表"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0258.png",
-     "alt": "Movie viewfinder, Display 1"
+     "alt": {
+      "en": "Movie viewfinder, Display 1",
+      "zh": "视频取景器「显示 1」"
+     }
     }
    ]
   },
@@ -1871,14 +1993,17 @@
     "zh": "开关已通过 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings d18 (photo) and d19 (movie), Custom DISP",
-    "zh": "自定义设定 d18（照片）和 d19（视频），自定义 DISP"
+    "en": "Custom Settings {z72_custom_disp} (photo)[ and {z72_custom_movie_disp} (movie)], Custom DISP",
+    "zh": "自定义设定 {z72_custom_disp}（照片）[和 {z72_custom_movie_disp}（视频）]，自定义 DISP"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/custom-disp.md#simple-exposure-comp-display",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-disp/Z72S0234.png",
-     "alt": "Rear monitor in live view with exposure compensation 0.0 between aperture and ISO"
+     "alt": {
+      "en": "Rear monitor in live view with exposure compensation 0.0 between aperture and ISO",
+      "zh": "后屏取景画面，曝光补偿 0.0 显示在光圈与 ISO 之间"
+     }
     }
    ]
   },
@@ -1948,7 +2073,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/lcd-hold/playback-and-menus.png",
-     "alt": "Keep playback on LCD in the Setup Menu, OFF (Chinese menu)"
+     "alt": {
+      "en": "Keep playback on LCD in the Setup Menu, OFF (Chinese menu)",
+      "zh": "设定菜单中的「播放时保持 LCD 显示」，设为 OFF"
+     }
     }
    ]
   },
@@ -2018,7 +2146,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/lcd-hold/playback-and-menus.png",
-     "alt": "Keep menus on LCD, just below Keep playback on LCD in the Setup Menu (Chinese menu)"
+     "alt": {
+      "en": "Keep menus on LCD, just below Keep playback on LCD in the Setup Menu (Chinese menu)",
+      "zh": "设定菜单中的「菜单中保持 LCD 显示」，位于「播放时保持 LCD 显示」正下方"
+     }
     }
    ]
   },
@@ -2096,18 +2227,24 @@
     "zh": "照片加亮显示已在 Z 7II 的 LCD 和电子取景器上通过实机验证。"
    },
    "where": {
-    "en": "Custom Settings d16",
-    "zh": "自定义设定 d16"
+    "en": "Custom Settings {z72_photo_highlights}",
+    "zh": "自定义设定 {z72_photo_highlights}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/photo-highlights.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-photo-highlights-live-view.jpg",
-     "alt": "Photo live view with highlight stripes, framing grid, histogram and virtual horizon"
+     "alt": {
+      "en": "Photo live view with highlight stripes, framing grid, histogram and virtual horizon",
+      "zh": "照片取景画面，显示加亮斑马纹、取景网格、直方图和水平仪"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-photo-highlights-settings-en.jpg",
-     "alt": "English display pattern and highlight threshold settings"
+     "alt": {
+      "en": "English display pattern and highlight threshold settings",
+      "zh": "英文菜单中的显示图案和加亮阈值设置"
+     }
     }
    ]
   },
@@ -2161,14 +2298,17 @@
     "zh": "已通过 FTZ II 转接 500mm f/5.6 的 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings d18 (photo) and d19 (movie), Custom DISP",
-    "zh": "自定义设定 d18（照片）和 d19（视频），自定义 DISP"
+    "en": "Custom Settings {z72_custom_disp} (photo)[ and {z72_custom_movie_disp} (movie)], Custom DISP",
+    "zh": "自定义设定 {z72_custom_disp}（照片）[和 {z72_custom_movie_disp}（视频）]，自定义 DISP"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/focal-length.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-focal-length-hardware-2026-11-13.png",
-     "alt": "Focal length shown at the left of live view"
+     "alt": {
+      "en": "Focal length shown at the left of live view",
+      "zh": "焦距显示在取景画面左侧"
+     }
     }
    ]
   },
@@ -2222,11 +2362,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-focus-distance-landscape.png",
-     "alt": "Distance in meters above the focus scale"
+     "alt": {
+      "en": "Distance in meters above the focus scale",
+      "zh": "对焦距离条上方显示距离，单位为米"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-focus-distance-portrait.png",
-     "alt": "The same readout in portrait orientation"
+     "alt": {
+      "en": "The same readout in portrait orientation",
+      "zh": "竖拍时的对焦距离显示"
+     }
     }
    ]
   },
@@ -2264,22 +2410,31 @@
     "zh": "测试者已实机确认组合版的 2×2 显示和五项菜单顺序。"
    },
    "where": {
-    "en": "Custom Settings d13",
-    "zh": "自定义设定 d13"
+    "en": "Custom Settings {z72_framing_grid}",
+    "zh": "自定义设定 {z72_framing_grid}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/framing-grid.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-grid-five-option-menu-hardware-2026-11-10.jpg",
-     "alt": "Off, 2×2, 3×3, 4×4 and Golden ratio in d12"
+     "alt": {
+      "en": "Off, 2×2, 3×3, 4×4 and Golden ratio in d12",
+      "zh": "d12 的选项：关闭、2×2、3×3、4×4 和黄金分割"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-grid-2x2-hardware-2026-11-10.jpg",
-     "alt": "2×2 grid"
+     "alt": {
+      "en": "2×2 grid",
+      "zh": "2×2 网格"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-grid-golden-hardware-2026-11-10.jpg",
-     "alt": "Golden ratio grid"
+     "alt": {
+      "en": "Golden ratio grid",
+      "zh": "黄金分割网格"
+     }
     }
    ]
   },
@@ -2325,18 +2480,24 @@
     "zh": "2026-11-10，测试者确认照片模式下的后屏和电子取景器均可同显。"
    },
    "where": {
-    "en": "Custom Settings d18 (photo) and d19 (movie), Custom DISP",
-    "zh": "自定义设定 d18（照片）和 d19（视频），自定义 DISP"
+    "en": "Custom Settings {z72_custom_disp} (photo)[ and {z72_custom_movie_disp} (movie)], Custom DISP",
+    "zh": "自定义设定 {z72_custom_disp}（照片）[和 {z72_custom_movie_disp}（视频）]，自定义 DISP"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/histogram-horizon.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-exposure-waveform.png",
-     "alt": "Luma waveform in movie live view"
+     "alt": {
+      "en": "Luma waveform in movie live view",
+      "zh": "视频取景画面中的亮度波形图"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-histogram-horizon-hardware-2026-11-10.jpg",
-     "alt": "Histogram and virtual horizon together on the monitor"
+     "alt": {
+      "en": "Histogram and virtual horizon together on the monitor",
+      "zh": "后屏同时显示直方图和水平仪"
+     }
     }
    ]
   },
@@ -2406,23 +2567,32 @@
     "zh": "2026-12-09，用户确认三种样式通过 Z 7II 实机验收。"
    },
    "where": {
-    "en": "Custom Settings d18 (photo) and d19 (movie), Custom DISP",
-    "zh": "自定义设定 d18（照片）和 d19（视频），自定义 DISP"
+    "en": "Custom Settings {z72_custom_disp} (photo)[ and {z72_custom_movie_disp} (movie)], Custom DISP",
+    "zh": "自定义设定 {z72_custom_disp}（照片）[和 {z72_custom_movie_disp}（视频）]，自定义 DISP"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/virtual-horizon.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/virtual-horizon.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/virtual-horizon-type-a.jpg",
-     "alt": "Type A, long lines in the center"
+     "alt": {
+      "en": "Type A, long lines in the center",
+      "zh": "Type A，长线位于中央"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/virtual-horizon-type-b.jpg",
-     "alt": "Type B, scales at the edges"
+     "alt": {
+      "en": "Type B, scales at the edges",
+      "zh": "Type B，标尺位于边缘"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/virtual-horizon-type-c.jpg",
-     "alt": "Type C, the camera's own horizon"
+     "alt": {
+      "en": "Type C, the camera's own horizon",
+      "zh": "Type C，相机原厂水平仪"
+     }
     }
    ]
   },
@@ -2454,7 +2624,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/host-firmware-version.jpg",
-     "alt": "Version page with module version and host firmware revision (older version)"
+     "alt": {
+      "en": "Version page with module version and host firmware revision (older version)",
+      "zh": "版本页面，显示模块版本和宿主固件版本（旧版本的画面）"
+     }
     }
    ]
   },
@@ -2520,15 +2693,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-screen-capture-fn1.png",
-     "alt": "Fn1 assigned to Screen capture in f2 (Chinese menu)"
+     "alt": {
+      "en": "Fn1 assigned to Screen capture in f2 (Chinese menu)",
+      "zh": "f2 中 Fn1 已分配为「屏幕截图」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-screen-capture-setup.jpg",
-     "alt": "Screen capture in the Setup Menu (Chinese menu)"
+     "alt": {
+      "en": "Screen capture in the Setup Menu (Chinese menu)",
+      "zh": "设定菜单中的「屏幕截图」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-screen-capture-formats.jpg",
-     "alt": "Choice of JPEG and BMP (Chinese menu)"
+     "alt": {
+      "en": "Choice of JPEG and BMP (Chinese menu)",
+      "zh": "JPEG 和 BMP 选项"
+     }
     }
    ]
   },
@@ -2586,7 +2768,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/host-firmware-version.jpg",
-     "alt": "Camera menu showing the SD module version and host firmware revision"
+     "alt": {
+      "en": "Camera menu showing the SD module version and host firmware revision",
+      "zh": "相机菜单显示 SD 模块版本和宿主固件版本"
+     }
     }
    ]
   },
@@ -2756,8 +2941,8 @@
     "zh": "电子测距的前焦／后焦提示、合焦绿框和非 CPU 镜头陷阱对焦已通过 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings a13",
-    "zh": "自定义设定 a13"
+    "en": "Custom Settings {z72_trap_focus}",
+    "zh": "自定义设定 {z72_trap_focus}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/trap-focus.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/trap-focus.md",
@@ -2833,19 +3018,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/non-cpu-focus-assist/focus-nearer.png",
-     "alt": "Sharpness bar with arrow in live view"
+     "alt": {
+      "en": "Sharpness bar with arrow in live view",
+      "zh": "取景画面中带箭头的清晰度条"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/non-cpu-focus-assist/nikon-direction.png",
-     "alt": "Sharpness bar and direction hint N"
+     "alt": {
+      "en": "Sharpness bar and direction hint N",
+      "zh": "清晰度条和旋向提示 N"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/non-cpu-focus-assist/direction-menu.png",
-     "alt": "Focus assist menu (Chinese menu)"
+     "alt": {
+      "en": "Focus assist menu (Chinese menu)",
+      "zh": "合焦辅助菜单"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/non-cpu-focus-assist/electronic-rangefinder-on.png",
-     "alt": "Electronic rangefinder switched on (Chinese menu)"
+     "alt": {
+      "en": "Electronic rangefinder switched on (Chinese menu)",
+      "zh": "「电子测距」已开启"
+     }
     }
    ]
   },
@@ -2911,19 +3108,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/afc-focus-feedback.png",
-     "alt": "AF-C with a green focus point in live view"
+     "alt": {
+      "en": "AF-C with a green focus point in live view",
+      "zh": "AF-C 取景画面，对焦框显示为绿色"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-focus-beep-options.png",
-     "alt": "Focus beep in Beep options, set to ALL (Chinese menu)"
+     "alt": {
+      "en": "Focus beep in Beep options, set to ALL (Chinese menu)",
+      "zh": "「蜂鸣音选项」中的「对焦提示音」，设为 ALL"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-focus-beep-modes.png",
-     "alt": "AF-S only, AF-C only or all (Chinese menu)"
+     "alt": {
+      "en": "AF-S only, AF-C only or all (Chinese menu)",
+      "zh": "仅 AF-S、仅 AF-C 或全部"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-afc-beep-once.png",
-     "alt": "AF-C beep once in Beep options, ON (Chinese menu)"
+     "alt": {
+      "en": "AF-C beep once in Beep options, ON (Chinese menu)",
+      "zh": "「蜂鸣音选项」中的「AF-C 仅响一次」，设为 ON"
+     }
     }
    ]
   },
@@ -2989,27 +3198,40 @@
    },
    "state": "camera",
    "stateNote": {
-    "zh": "2026-12-24，R7 通过 Z 7 II 实机验证。"
+    "zh": "2026-12-24，R7 通过 Z 7 II 实机验证。",
+    "en": "R7 passed the test on a Z 7 II on December 24, 2026."
    },
    "where": {
-    "en": "Photo and Movie Shooting Menu, Wide-area subject switching",
-    "zh": "照片和视频拍摄菜单，宽区域主体切换"
+    "en": "Photo Shooting Menu, Wide-area subject switching",
+    "zh": "照片拍摄菜单，宽区域主体切换"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/subject-af-multiple-boxes.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/subject-af-multiple-boxes.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/subject-af-multiple-boxes/wide-area-candidates.png",
-     "alt": "Wide-area AF: box of the current subject and gray boxes of the others"
+     "alt": {
+      "en": "Wide-area AF: box of the current subject and gray boxes of the others",
+      "zh": "宽区域 AF：当前主体的识别框和其他主体的灰框"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/subject-af-multiple-boxes/auto-area-candidates.png",
-     "alt": "Auto-area AF with several subjects"
+     "alt": {
+      "en": "Auto-area AF with several subjects",
+      "zh": "自动区域 AF，画面中有多个主体"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/subject-af-multiple-boxes/wide-area-switch-off.png",
-     "alt": "Wide-area subject switching in the Photo Shooting Menu (Chinese menu)"
+     "alt": {
+      "en": "Wide-area subject switching in the Photo Shooting Menu (Chinese menu)",
+      "zh": "照片拍摄菜单中的「宽区域主体切换」"
+     }
     }
+   ],
+   "translated": [
+    "stateNote.en"
    ]
   },
   "z72_af_area_shortcut": {
@@ -3110,14 +3332,14 @@
      "Turning the camera off during a hold may leave the temporary area selected."
     ],
     "zh": [
-     "AF 区域模式和循环切换： 此功能只切换区域，不启动自动对焦；把 AF-ON 改为此功能后，该键不再执行原来的 AF-ON 动作。",
+     "AF 区域模式和循环切换：此功能只切换区域，不启动自动对焦；把 AF-ON 改为此功能后，该键不再执行原来的 AF-ON 动作。",
      "按住时关闭相机，可能会保留临时区域。"
     ]
    },
    "state": "partly",
    "stateNote": {
     "en": "Cycle AF-area mode was verified on a Nikon Z 7 II. Use another AF area and focus while a button is held, then return on release. Not tested on a camera yet.",
-    "zh": "循环切换功能已在 Z 7 II 实机验证。按住按键时使用另一个 AF 区域并对焦，松开后恢复。尚未经过实机验证。"
+    "zh": "循环切换功能已在 Z 7 II 实机验证。按住按键时使用另一个 AF 区域并对焦：尚未经过实机验证。"
    },
    "where": {
     "en": "Custom Settings f2 (photo) and g2 (movie)",
@@ -3127,19 +3349,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/af-area-shortcut/cycle-assignment-fn2.png",
-     "alt": "Fn2 assigned to Cycle AF-area mode (Chinese menu)"
+     "alt": {
+      "en": "Fn2 assigned to Cycle AF-area mode (Chinese menu)",
+      "zh": "Fn2 已分配为「循环切换 AF 区域模式」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/af-area-shortcut/cycle-area-checklist.png",
-     "alt": "Checklist of the areas in the cycle (Chinese menu)"
+     "alt": {
+      "en": "Checklist of the areas in the cycle (Chinese menu)",
+      "zh": "循环切换的 AF 区域勾选列表"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-af-area-shortcut-overview-en.jpg",
-     "alt": "f2 overview with a fixed area on Fn1"
+     "alt": {
+      "en": "f2 overview with a fixed area on Fn1",
+      "zh": "f2 总览，Fn1 已分配固定区域"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-af-area-shortcut-areas-en.jpg",
-     "alt": "Choice of the fixed AF area"
+     "alt": {
+      "en": "Choice of the fixed AF area",
+      "zh": "选择固定的 AF 区域"
+     }
     }
    ]
   },
@@ -3196,7 +3430,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-f2-af-mode-toggle-zh-cn.png",
-     "alt": "Fn2 set to toggle AF-S/AF-C (Chinese menu)"
+     "alt": {
+      "en": "Fn2 set to toggle AF-S/AF-C (Chinese menu)",
+      "zh": "Fn2 已设为「切换 AF-S/AF-C」"
+     }
     }
    ]
   },
@@ -3270,15 +3507,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-f2-controls-overview-zh-cn.png",
-     "alt": "f2 overview with the release mode button selected (Chinese menu)"
+     "alt": {
+      "en": "f2 overview with the release mode button selected (Chinese menu)",
+      "zh": "f2 总览，选中释放模式按钮"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-f2-controls-ok-zh-cn.png",
-     "alt": "f2 overview with the OK button selected (Chinese menu)"
+     "alt": {
+      "en": "f2 overview with the OK button selected (Chinese menu)",
+      "zh": "f2 总览，选中 OK 按钮"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-f2-controls-assignment-zh-cn.png",
-     "alt": "Assignment page of the release mode button (Chinese menu)"
+     "alt": {
+      "en": "Assignment page of the release mode button (Chinese menu)",
+      "zh": "释放模式按钮的分配页"
+     }
     }
    ]
   },
@@ -3356,23 +3602,32 @@
     "zh": "已通过 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Custom Settings g2 (movie)",
-    "zh": "自定义设定 g2（视频）"
+    "en": "Custom Settings g2 (movie); Movie Shooting Menu, Wide-area subject switching",
+    "zh": "自定义设定 g2（视频）；视频拍摄菜单，宽区域主体切换"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/g2-custom-controls.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/g2-custom-controls.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-af/g2-fn1-screenshot.png",
-     "alt": "g2 overview, front of the camera with Fn1 marked (Chinese menu)"
+     "alt": {
+      "en": "g2 overview, front of the camera with Fn1 marked (Chinese menu)",
+      "zh": "g2 总览，机身正面图中标出 Fn1"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-af/g2-playback-button.png",
-     "alt": "g2 overview, back of the camera with the playback button marked (Chinese menu)"
+     "alt": {
+      "en": "g2 overview, back of the camera with the playback button marked (Chinese menu)",
+      "zh": "g2 总览，机身背面图中标出播放按钮"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/movie-af/g2-fn2-focus-cycle.png",
-     "alt": "Cycle focus mode assigned to Fn2 (Chinese menu)"
+     "alt": {
+      "en": "Cycle focus mode assigned to Fn2 (Chinese menu)",
+      "zh": "Fn2 已分配为「循环切换对焦模式」"
+     }
     }
    ]
   },
@@ -3504,19 +3759,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/viewfinder-area/ratio-menu-v0420.png",
-     "alt": "List of framing ratios (Chinese menu)"
+     "alt": {
+      "en": "List of framing ratios (Chinese menu)",
+      "zh": "取景画幅列表"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/viewfinder-area/crop-settings.png",
-     "alt": "Viewfinder area and Image crop (Chinese menu)"
+     "alt": {
+      "en": "Viewfinder area and Image crop (Chinese menu)",
+      "zh": "「取景区域」和「图片裁切」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/viewfinder-area/2-1.png",
-     "alt": "2:1 framing mask in live view"
+     "alt": {
+      "en": "2:1 framing mask in live view",
+      "zh": "取景画面中的 2:1 取景遮幅"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/viewfinder-area/65-24-xpan.png",
-     "alt": "65:24 XPAN framing mask in live view"
+     "alt": {
+      "en": "65:24 XPAN framing mask in live view",
+      "zh": "取景画面中的 65:24 XPAN 取景遮幅"
+     }
     }
    ]
   },
@@ -3751,19 +4018,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/date-stamp/stamp-style.png",
-     "alt": "Choice of the stamp style (Chinese menu)"
+     "alt": {
+      "en": "Choice of the stamp style (Chinese menu)",
+      "zh": "选择水印样式"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/date-stamp/edit-stamp.png",
-     "alt": "Size, position, margin and color (Chinese menu)"
+     "alt": {
+      "en": "Size, position, margin and color (Chinese menu)",
+      "zh": "大小、位置、边距和颜色"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/date-stamp/sample-orange-date.jpg",
-     "alt": "Sample photo with an orange date"
+     "alt": {
+      "en": "Sample photo with an orange date",
+      "zh": "带橙色日期的样张"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/date-stamp/sample-white-date-time-1.jpg",
-     "alt": "Sample photo with white date and time"
+     "alt": {
+      "en": "Sample photo with white date and time",
+      "zh": "带白色日期和时间的样张"
+     }
     }
    ]
   },
@@ -3825,19 +4104,25 @@
     "zh": "浏览器编辑上传、机内缩略图和取景叠加已通过实机验证。"
    },
    "where": {
-    "en": "Custom Settings d17",
-    "zh": "自定义设定 d17"
+    "en": "Custom Settings {z72_composition_reference}",
+    "zh": "自定义设定 {z72_composition_reference}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/composition-reference.md#english",
    "guideZh": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/composition-reference.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-composition-reference-thumbnails.jpg",
-     "alt": "Choosing a reference image from six slots"
+     "alt": {
+      "en": "Choosing a reference image from six slots",
+      "zh": "从六个槽位中选择参考图"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-composition-reference-live-view.jpg",
-     "alt": "Reference image over live view"
+     "alt": {
+      "en": "Reference image over live view",
+      "zh": "参考图叠加在取景画面上"
+     }
     }
    ]
   },
@@ -4023,11 +4308,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-ftp-thumbnail-selection.jpg",
-     "alt": "Picking photos to upload from six thumbnails"
+     "alt": {
+      "en": "Picking photos to upload from six thumbnails",
+      "zh": "从六张缩略图中选择要上传的照片"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-ftp-4mib-transfer-status.jpg",
-     "alt": "Upload status page"
+     "alt": {
+      "en": "Upload status page",
+      "zh": "上传时的「传输状态」页面"
+     }
     }
    ]
   },
@@ -4101,15 +4392,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/android-transfer/camera-search.png",
-     "alt": "Camera searching for nearby devices"
+     "alt": {
+      "en": "Camera searching for nearby devices",
+      "zh": "相机正在查找附近设备"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/android-transfer/camera-select.png",
-     "alt": "Camera showing the device it found"
+     "alt": {
+      "en": "Camera showing the device it found",
+      "zh": "相机显示找到的设备"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/android-transfer/camera-sent.png",
-     "alt": "Camera reporting that the photo was sent"
+     "alt": {
+      "en": "Camera reporting that the photo was sent",
+      "zh": "相机提示照片已发送"
+     }
     }
    ]
   },
@@ -4181,15 +4481,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-browser-gallery-cfexpress.png",
-     "alt": "Gallery with thumbnails and filters in a browser"
+     "alt": {
+      "en": "Gallery with thumbnails and filters in a browser",
+      "zh": "浏览器中的相册，带缩略图和筛选条件"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-browser-gallery-mobile.jpg",
-     "alt": "Gallery on a phone"
+     "alt": {
+      "en": "Gallery on a phone",
+      "zh": "手机上的相册"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-browser-gallery-preview.png",
-     "alt": "Full-frame preview with download buttons"
+     "alt": {
+      "en": "Full-frame preview with download buttons",
+      "zh": "整幅照片预览和下载按钮"
+     }
     }
    ]
   },
@@ -4263,11 +4572,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/subject-tracking/i-menu-en.jpeg",
-     "alt": "Subject tracking in the i menu"
+     "alt": {
+      "en": "Subject tracking in the i menu",
+      "zh": "i 菜单中的「主体跟踪」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/subject-tracking/live-view-en.jpeg",
-     "alt": "Targeting reticle in live view"
+     "alt": {
+      "en": "Targeting reticle in live view",
+      "zh": "取景画面中的瞄准框"
+     }
     }
    ]
   },
@@ -4305,8 +4620,8 @@
     "zh": "菜单、设置保存和匹配回退已通过离线检查。"
    },
    "where": {
-    "en": "Custom Settings a14",
-    "zh": "自定义设定 a14"
+    "en": "Custom Settings {z72_tracking_reacquire}",
+    "zh": "自定义设定 {z72_tracking_reacquire}"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/focus-improvements.md#reacquire-after-occlusion",
    "images": []
@@ -4361,11 +4676,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/enhanced-face-detection-z72s0030.png",
-     "alt": "Eye box on a face in live view"
+     "alt": {
+      "en": "Eye box on a face in live view",
+      "zh": "取景画面中，识别框标出人脸上的眼睛"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/enhanced-face-detection-z72s0031.png",
-     "alt": "Face box in live view"
+     "alt": {
+      "en": "Face box in live view",
+      "zh": "取景画面中，识别框标出人脸"
+     }
     }
    ]
   },
@@ -4572,19 +4893,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-wide-area-af/presets-en.jpeg",
-     "alt": "Presets C1 and C2"
+     "alt": {
+      "en": "Presets C1 and C2",
+      "zh": "预设 C1 和 C2"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-wide-area-af/focus-area-size-en.jpeg",
-     "alt": "Setting the size of the focus area"
+     "alt": {
+      "en": "Setting the size of the focus area",
+      "zh": "设置对焦区域大小"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-wide-area-af/i-menu-picker-en.jpeg",
-     "alt": "C1 in the i menu"
+     "alt": {
+      "en": "C1 in the i menu",
+      "zh": "i 菜单中的 C1"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/custom-wide-area-af/c1-live-view.jpeg",
-     "alt": "C1 frame in live view"
+     "alt": {
+      "en": "C1 frame in live view",
+      "zh": "取景画面中的 C1 对焦区域框"
+     }
     }
    ]
   },
@@ -4654,15 +4987,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/bird-af/z72s0032.png",
-     "alt": "Yellow box near the bird's head in wide-area AF"
+     "alt": {
+      "en": "Yellow box near the bird's head in wide-area AF",
+      "zh": "宽区域 AF 下，黄色识别框出现在鸟头附近"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/bird-af/z72s0034.png",
-     "alt": "Box on a bird's head among branches in auto-area AF"
+     "alt": {
+      "en": "Box on a bird's head among branches in auto-area AF",
+      "zh": "自动区域 AF 下，识别框出现在枝叶间的鸟头上"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/bird-af/z72s0035.png",
-     "alt": "Yellow box on a bird by a boat in wide-area AF"
+     "alt": {
+      "en": "Yellow box on a bird by a boat in wide-area AF",
+      "zh": "宽区域 AF 下，黄色识别框出现在船边的鸟身上"
+     }
     }
    ]
   },
@@ -4716,19 +5058,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/aircraft-af/i-menu.jpg",
-     "alt": "Wide-area AF (aircraft) in the i menu (Chinese menu)"
+     "alt": {
+      "en": "Wide-area AF (aircraft) in the i menu (Chinese menu)",
+      "zh": "i 菜单中的「宽区域 AF（飞机）」"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/aircraft-af/transport-aircraft.jpg",
-     "alt": "Box on a transport aircraft"
+     "alt": {
+      "en": "Box on a transport aircraft",
+      "zh": "识别框标出运输机"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/aircraft-af/passenger-jet.jpg",
-     "alt": "Box on a passenger jet"
+     "alt": {
+      "en": "Box on a passenger jet",
+      "zh": "识别框标出客机"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/aircraft-af/distant-aircraft-formation.jpg",
-     "alt": "Distant aircraft in formation"
+     "alt": {
+      "en": "Distant aircraft in formation",
+      "zh": "远处的飞机编队"
+     }
     }
    ]
   },
@@ -4782,19 +5136,31 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/vehicle-af/gt-race-side.jpg",
-     "alt": "Box on a race car from the side"
+     "alt": {
+      "en": "Box on a race car from the side",
+      "zh": "识别框标出从侧面拍摄的赛车"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/vehicle-af/gt-race-front.jpg",
-     "alt": "Box on a race car from the front"
+     "alt": {
+      "en": "Box on a race car from the front",
+      "zh": "识别框标出从正面拍摄的赛车"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/vehicle-af/formula-pack-front.jpg",
-     "alt": "Formula cars in a group"
+     "alt": {
+      "en": "Formula cars in a group",
+      "zh": "成群的方程式赛车"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/vehicle-af/partly-obscured-race-car.jpg",
-     "alt": "Partly covered race car"
+     "alt": {
+      "en": "Partly covered race car",
+      "zh": "部分被遮挡的赛车"
+     }
     }
    ]
   },
@@ -4872,7 +5238,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/usb-external-af/camera-i-menu.jpg",
-     "alt": "Auto-area AF (external) in the i menu (Chinese menu)"
+     "alt": {
+      "en": "Auto-area AF (external) in the i menu (Chinese menu)",
+      "zh": "i 菜单中的「自动区域 AF（外接）」"
+     }
     }
    ]
   },
@@ -4942,22 +5311,31 @@
     "zh": "照片取景的电池框内显示 89%，框旁保留原厂 A 标记。"
    },
    "where": {
-    "en": "Custom Settings d18 (photo) and d19 (movie), Custom DISP",
-    "zh": "自定义设定 d18（照片）和 d19（视频），自定义 DISP"
+    "en": "Custom Settings {z72_custom_disp} (photo)[ and {z72_custom_movie_disp} (movie)], Custom DISP",
+    "zh": "自定义设定 {z72_custom_disp}（照片）[和 {z72_custom_movie_disp}（视频）]，自定义 DISP"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/battery-percent.md",
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-battery-percentage-live-view.png",
-     "alt": "Battery percentage in photo live view"
+     "alt": {
+      "en": "Battery percentage in photo live view",
+      "zh": "照片取景画面中的电量百分比"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-battery-percentage-movie-recording.jpg",
-     "alt": "Battery percentage while recording"
+     "alt": {
+      "en": "Battery percentage while recording",
+      "zh": "录制时的电量百分比"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-battery-grip-live-view.jpg",
-     "alt": "Battery A of the grip at 89%"
+     "alt": {
+      "en": "Battery A of the grip at 89%",
+      "zh": "手柄 A 槽电池，电量 89%"
+     }
     }
    ]
   },
@@ -4996,10 +5374,6 @@
       "t": "满电时后屏显示 100%，肩屏显示 99。"
      },
      {
-      "k": "p",
-      "t": "/ Both battery display switches are enabled in the camera’s Setup Menu."
-     },
-     {
       "k": "li",
       "t": "显示 1 到 99，满电也显示 99。数字使用原厂曝光补偿的两位数位置，中间的空隙是小数点的位置。"
      },
@@ -5022,6 +5396,10 @@
      {
       "k": "li",
       "t": "安装电池手柄时，显示当前供电电池的电量。使用 AC 适配器供电时不显示数字。"
+     },
+     {
+      "k": "p",
+      "t": "作者此前用基于 v0.39.4 的测试模块在 Z 7 II 上核对了开关、取景、菜单、回放、视频、曝光补偿及 ISO 键。"
      }
     ]
    },
@@ -5047,11 +5425,17 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-control-panel-battery-camera.png",
-     "alt": "Battery percentage on the top display"
+     "alt": {
+      "en": "Battery percentage on the top display",
+      "zh": "肩屏上的电量百分比"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/z7ii-control-panel-battery-menu-en.png",
-     "alt": "Control panel battery % in the Setup Menu"
+     "alt": {
+      "en": "Control panel battery % in the Setup Menu",
+      "zh": "设定菜单中的「控制面板电量显示」"
+     }
     }
    ]
   },
@@ -5104,18 +5488,25 @@
     "en": [
      "Setup and Photo items are not part of Reset custom settings."
     ],
-    "zh": []
+    "zh": [
+     "「重设自定义设定」不包括设定菜单和照片拍摄菜单中的项目。"
+    ]
    },
    "state": "offline",
    "stateNote": {
-    "en": "These are software checks; physical reset completion and failure-page behavior remain camera validation items."
+    "en": "These are software checks; physical reset completion and failure-page behavior remain camera validation items.",
+    "zh": "以上只是软件检查；重设能否在相机上完成，以及失败页面的表现，仍待实机验证。"
    },
    "where": {
     "en": "Custom Settings, Reset custom settings",
     "zh": "自定义设定，重设自定义设定"
    },
    "guide": "https://github.com/tylermcm/z7ii-extensions/blob/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/native-menu-options-port.md",
-   "images": []
+   "images": [],
+   "translated": [
+    "stateNote.zh",
+    "warnings.zh"
+   ]
   },
   "z72_self_timer_lamp": {
    "group": "photo",
@@ -5286,7 +5677,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/auto-capture-live-view.jpg",
-     "alt": "Live view with Auto capture on, status icon A above the i button"
+     "alt": {
+      "en": "Live view with Auto capture on, status icon A above the i button",
+      "zh": "自动拍摄开启时的取景画面，i 按钮上方显示状态图标 A"
+     }
     }
    ]
   },
@@ -5307,7 +5701,12 @@
       "t": "With Fill photo lens brand enabled, the worker fills standard Exif LensMake (0xa433) when it is missing or blank."
      }
     ],
-    "zh": []
+    "zh": [
+     {
+      "k": "p",
+      "t": "启用「补写照片镜头品牌」后，如果标准 Exif 字段 LensMake（0xa433）缺失或为空，后台任务会补写该字段。"
+     }
+    ]
    },
    "warnings": {
     "en": [
@@ -5315,11 +5714,16 @@
      "Keep the option off by default and for irreplaceable shots; the desktop route (ExifTool on a copy) has no such risk.",
      "A NEF rewritten afterwards is larger, so deleting the whole burst from the thumbnail grid can answer \"Cannot verify burst photos\" and delete nothing."
     ],
-    "zh": []
+    "zh": [
+     "与尼康工坊（NX Studio）的兼容性未知。",
+     "此选项平时请保持关闭，拍摄无法重拍的照片时也不要开启；在电脑上处理（用 ExifTool 处理副本）没有这种风险。",
+     "事后改写的 NEF 会变大，因此从缩略图网格删除整组连拍时，相机可能提示「无法确认组内照片」，并且一张也不删除。"
+    ]
    },
    "state": "offline",
    "stateNote": {
-    "en": "Tested on the desktop, in the camera glue harness and in the emulator."
+    "en": "Tested on the desktop, in the camera glue harness and in the emulator.",
+    "zh": "已在电脑上测试，也用相机接口代码的测试程序和模拟器测试过。"
    },
    "where": {
     "en": "Photo Shooting Menu",
@@ -5329,8 +5733,16 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/lens-exif/fill-photo-lens-brand.png",
-     "alt": "Fill photo lens brand in the Photo Shooting Menu (Chinese menu)"
+     "alt": {
+      "en": "Fill photo lens brand in the Photo Shooting Menu (Chinese menu)",
+      "zh": "照片拍摄菜单中的「补写照片镜头品牌」"
+     }
     }
+   ],
+   "translated": [
+    "stateNote.zh",
+    "about.zh",
+    "warnings.zh"
    ]
   },
   "z72_menu_scroll": {
@@ -5399,7 +5811,10 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/menu-scroll/elegant-animation-on.png",
-     "alt": "Elegant animation in the Setup Menu (Chinese menu)"
+     "alt": {
+      "en": "Elegant animation in the Setup Menu (Chinese menu)",
+      "zh": "设定菜单中的「优雅动画」"
+     }
     }
    ]
   },
@@ -5469,15 +5884,24 @@
    "images": [
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/photo-af-area/dynamic-s-points.png",
-     "alt": "Dynamic-area S: eight dots close to the focus point"
+     "alt": {
+      "en": "Dynamic-area S: eight dots close to the focus point",
+      "zh": "动态区域 S：八个点靠近对焦点"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/photo-af-area/dynamic-m.png",
-     "alt": "Dynamic-area M: eight dots farther out"
+     "alt": {
+      "en": "Dynamic-area M: eight dots farther out",
+      "zh": "动态区域 M：八个点离对焦点更远"
+     }
     },
     {
      "url": "https://raw.githubusercontent.com/tylermcm/z7ii-extensions/e9dbcbb134779f6cd41474003f52121ef2a9bf7c/docs/images/photo-af-area/single-point-areas.png",
-     "alt": "Single-point, dynamic S and M, and Wide-area S in the i menu (Chinese menu)"
+     "alt": {
+      "en": "Single-point, dynamic S and M, and Wide-area S in the i menu (Chinese menu)",
+      "zh": "i 菜单中的单点、动态区域 S、动态区域 M 和宽区域 S"
+     }
     }
    ]
   }

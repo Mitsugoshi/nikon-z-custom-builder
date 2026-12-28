@@ -25,4 +25,6 @@ packs/z7-tylermcm     tylermcm/nikon-z7-extensions, module sources MIT, Copyrigh
                       compiled for this page.
 
 The names, descriptions, warnings and pictures of the features come from the documentation of these projects at the named
-commit and are under the same licences. Pictures are not copied; the page loads them from GitHub when "More" is opened.
+commit and are under the same licences. Pictures are not copied; the page loads them from GitHub when a feature is opened.
+
+fonts/                TeX Gyre Heros, reduced to Latin letters, GUST Font License; see fonts/LICENCE.txt

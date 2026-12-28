@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from urllib.parse import quote
 
 from z7ii import rules
 from z7ii.compile import Compiler, capture, check_switches, choices, decisive, load
@@ -33,12 +34,15 @@ CARD = [("Z72APP.BIN", None, False), ("Z72SLV.BIN", None, False), ("Z72NPCAL.BIN
         *((name, None, True) for name in ("README.md", "LICENSE", "LICENSE-BearSSL.txt", "LICENSE-Menu-Font.txt", "NOTICE"))]
 # settings files that settings_of() cannot find, and files a person puts on the card
 SETTINGS = {"z72_pixel_shift": ["PC04DEV.CFG", "PC08DEV.CFG", "PC16DEV.CFG", "PC32DEV.CFG"], "z72_burst_playback": ["BURST.IDX"]}
+# Rows in Custom Settings: labels of the camera's own rows that extra rows stand behind, and features inside a row of the camera.
+CUSTOM_ROWS = {"0x26c": ("d", 2)}
+INSIDE = {"z72_framing_grid": ("d", 12)}
 OWN_FILES = {"z72_flexible_color": ["CUSTOMPC/*.NP3", "LUT/*.LUT", "LUT/*.Y3D"], "z72_date_stamp": ["STAMPSTY.TXT"],
              "z72_composition_reference": [f"Z72REF{i}.RFG" for i in range(1, 7)]}
 HOST = {"en": "The camera needs the project's host firmware 1.70-r5 once. If Setup Menu > Custom firmware version shows it, you "
               "are ready. If not, follow the project's guide first. This page cannot make the host.",
-        "zh": "相机需要先安装一次项目的 1.70-r5 宿主固件。「设定菜单 → 自定义固件版本」显示该版本时可直接继续，否则请先按项目指南安装。"
-              "本页面不能生成宿主固件。"}
+        "zh": "相机需要先安装该项目的 1.70-r5 宿主固件，只需安装一次。「设定菜单 → 自定义固件版本」显示该版本时可直接继续，否则请先按项目指南安装。"
+              "本页不能生成宿主固件。"}
 INSTALL = {
     "en": ["Wait until the camera has finished writing, turn it off and take the battery out.",
            "Back up the files with the same names on the card. Keep the folder EXTENSIONS (or Z72EXT): your settings are in it.",
@@ -49,7 +53,7 @@ INSTALL = {
     "zh": ["等待相机写卡结束，关机并取出电池。",
            "备份卡上的同名文件。保留 EXTENSIONS（或 Z72EXT）文件夹，设置保存在其中。",
            "将本次生成的全部文件复制到同一张卡的根目录。两张卡都有 Z72APP.BIN 时，相机优先从 SD 卡加载。",
-           "装回卡和电池，开机后打开「设定菜单 → 自定义固件版本」。自定义版本会显示 custom 和版本编号。从 SD 卡加载时，菜单最多可能需要 10 秒才出现。",
+           "装回卡和电池，开机后打开「设定菜单 → 自定义固件版本」。自选功能的版本会显示 custom 和生成编号。从 SD 卡加载时，菜单最多可能需要 10 秒才出现。",
            "要恢复原样，请再次取出电池，放回旧文件，或删除以 Z72 开头的 BIN 文件。"]}
 
 
@@ -201,6 +205,23 @@ def check_rules(images, spec, parsed):
         raise SystemExit("The rules do not fit this tree:\n  " + "\n  ".join(sorted(problems)))
 
 
+def menu_rows(tree, features):
+    """Rows of the module in the camera's Custom Settings, in list order, and how many rows the camera has in each group (docs/DESIGN.md)."""
+    source, rows, items = tree / "extensions/sdk/menu/menu_placement.c", [], {}
+    if source.is_file():
+        text = source.read_text("utf-8-sig")
+        bounds = re.search(r"groups\[3\]=\{\{(\d+),(\d+)\},\{(\d+),(\d+)\},\{(\d+),(\d+)\}\};", text)
+        items = {g: int(bounds[2 * i + 2]) - int(bounds[2 * i + 1]) for i, g in enumerate("adf")}
+        for name, host, anchor, order in re.findall(r"^\s*P\((\w+),([A-Z]+),(\w+),(\d+)\)", text, re.M):
+            if host not in ("A", "D", "F"):
+                continue
+            group = host.lower()
+            after = items[group] if anchor == "Z72_ANCHOR_END" else 0 if anchor == "0" else CUSTOM_ROWS[anchor][1]
+            rows.append((group, after, int(order), features.index(f"z72_{name}"), {"feature": f"z72_{name}", "group": group, "after": after}))
+    rows += [(group, item - .5, 0, 0, {"feature": f, "group": group, "item": item}) for f, (group, item) in INSIDE.items() if f in features]
+    return [r[-1] for r in sorted(rows, key=lambda r: r[:4])], items
+
+
 def settings_of(tree, sources):
     found = set()
     for source in sources:
@@ -290,7 +311,7 @@ def main():
         if when and not set(when) & set(spec.features):
             continue
         shutil.copyfile(args.card_set / name, out / "files" / name)
-        card.append({"name": name, "file": f"files/{name}", **({"when": when} if when else {}), **({"info": True} if info else {}),
+        card.append({"name": name, "file": f"files/{name}", "sha256": hashlib.sha256((args.card_set / name).read_bytes()).hexdigest(), **({"when": when} if when else {}), **({"info": True} if info else {}),
                      **({"optional": True} if name.endswith(".WAV") else {})})
     for name in images:
         official[name] = {"file": f"official/{name}.gz",
@@ -315,6 +336,7 @@ def main():
     for image in images.values():
         del image["registry"]
     url = f"https://github.com/{args.project}"
+    menu, items = menu_rows(args.tree, spec.features)
     features = [{"id": f, "needs": spec.needs[f], "size": size[f], **({"fixed": spec.fixed[f]} if f in spec.fixed else {}),
                  "settings": sorted(settings_of(tree, scripts.FEATURES[f]) | set(SETTINGS.get(f, []))),
                  **({"ownFiles": OWN_FILES[f]} if f in OWN_FILES else {})} for f in spec.features]
@@ -322,12 +344,14 @@ def main():
         "format": 1, "id": args.id, "camera": "Nikon Z 7II", "firmware": "C 1.70", "kind": "link",
         "source": {"name": args.project, "url": url, "version": version, "commit": args.commit, "licence": "MIT",
                    "author": args.project.split("/")[0], **({"released": True} if released else {})},
-        "host": {"needs": "1.70-r5", "guide": f"{url}/blob/{args.commit}/docs/quick-start.md", "text": HOST},
+        "host": {"needs": "1.70-r5", "guide": f"{url}/blob/{args.commit}/docs/quick-start.md#install-the-host-firmware",
+                 "guideZh": f"{url}/blob/{args.commit}/docs/quick-start.md#{quote('刷入宿主固件')}", "text": HOST},
         "install": INSTALL, "features": features, "together": spec.together, "conflicts": [],
+        "menu": menu, "menuItems": items,
         "start": "Z72APP.BIN", "card": card, "official": official,
         "link": {"objects": "objects.bin.gz", "sha256": digest, "index": index,
                  "marker": {"text": MARKER, "encodings": ["ascii", "utf16le"]}, "images": images}}
-    lines = [f'"{k}": {dump(v, 4 if k == "link" else 1 if k in ("features", "card", "official") else 0)}' for k, v in pack.items()]
+    lines = [f'"{k}": {dump(v, 4 if k == "link" else 1 if k in ("features", "menu", "card", "official") else 0)}' for k, v in pack.items()]
     (out / "pack.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", "utf-8")
     json.loads((out / "pack.json").read_text("utf-8"))
     print(f"{args.id} {version}: {len(spec.features)} features, {len(objects)} objects, {position} bytes, "

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // The whole page in a real browser, with the made-up packs from tests/fixtures. Needs Playwright with Chromium:
 //   npm install --no-save playwright && npx playwright install chromium
-import test, { after, before } from 'node:test';
+import test, { after, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -18,15 +18,18 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 let playwright;
 try { playwright = createRequire(import.meta.url)('playwright'); } catch { if (process.env.NEED_BROWSER) throw new Error('Playwright is missing'); }
 const skip = playwright ? false : 'Playwright is not installed';
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
 let server, base, browser, tmp, broken = new Set(), packs = 'tests/fixtures';
+let instead = {}, slow = null;   // answers in place of files: {path: [type, body]}; a promise that packs wait for
 
 before(async () => {
   if (skip) return;
   tmp = mkdtempSync(join(tmpdir(), 'page-'));
-  server = createServer((q, a) => {
+  server = createServer(async (q, a) => {
     const path = new URL(q.url, 'http://x').pathname.slice(1) || 'index.html';
+    if (path.startsWith('packs/')) await slow;
     try {
+      if (instead[path]) return a.writeHead(200, { 'content-type': instead[path][0] }).end(instead[path][1]);
       if (broken.has(path) || path.includes('..')) throw 0;
       const data = readFileSync(join(root, path.startsWith('packs/') ? packs : '', path));
       a.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream' }).end(data);
@@ -36,6 +39,7 @@ before(async () => {
   base = `http://127.0.0.1:${server.address().port}/`;
   browser = await playwright.chromium.launch();
 });
+beforeEach(() => { broken.clear(); instead = {}; slow = null; packs = 'tests/fixtures'; });   // one test that fails must not spoil the next ones
 after(async () => { await browser?.close(); server?.close(); if (tmp) rmSync(tmp, { recursive: true }); });
 
 // Opens a page and collects errors and requests to other hosts. "goto" may be a file: address.
@@ -53,50 +57,64 @@ async function visit(path, options = {}, prepare) {
   await page.goto(/^file:/.test(path) ? path : base + path);
   return page;
 }
-const box = (page, name) => page.getByRole('checkbox', { name, exact: true });
-const pick = async (page, name) => { await page.getByRole('radio', { name }).check(); await page.locator('#work').waitFor(); };
+const flip = (page, name) => page.locator('#features > .group > ul > .feature > .switch').and(page.getByRole('switch', { name, exact: true }));   // the one in the list
+const more = (page, name) => page.getByRole('button', { name: `More about ${name}` });
+const pick = async (page, name) => {
+  if (await page.locator('#choice').isHidden()) await page.locator('#change').click();
+  await page.getByRole('radio', { name }).click();
+  await opened(page);
+};
+const opened = page => page.locator('.feature').first().waitFor();
 const text = (page, id) => page.locator(id).innerText();
-async function done(page) { await page.locator('#done').waitFor({ timeout: 15000 }); return text(page, '.id .mono'); }
+async function done(page) { await page.locator('#done').waitFor({ timeout: 15000 }); return (await page.locator('.id .mono').allInnerTexts())[0]; }   // the project's own files have no build id
 async function download(page, act) {
   const [d] = await Promise.all([page.waitForEvent('download'), act()]);
   return { name: d.suggestedFilename(), data: readFileSync(await d.path()) };
 }
+const focused = (page, id) => page.locator(id).first().evaluate(e => e === document.activeElement);
+const chinese = page => page.getByRole('switch', { name: '中文 (Chinese)', exact: true });
+const pc = { viewport: { width: 1440, height: 900 } };
+// Runs with the packs of the site in place of the made-up ones.
+const site = { skip: skip || !existsSync(join(root, 'packs/index.json')) };
+async function onSite(go) { packs = ''; try { await go(); } finally { packs = 'tests/fixtures'; } }
 async function finish(page) {
   assert.deepEqual(page.problems, []);
   assert.doesNotMatch(await page.locator('body').innerText(), /\b(false|undefined|null|NaN)\b|\[object/);
   await page.context().close();
 }
 
-test('choose a camera, untick, build, save', { skip }, async () => {
+test('choose a camera, switch off, build, save', { skip }, async () => {
   const page = await visit('');
   await pick(page, /Demo One/);
   assert.equal(await text(page, '#count'), '6 of 7 features');
-  assert.equal(await box(page, 'Day').isChecked(), false);
-  assert.match(await page.locator('.feature', { hasText: 'Day for the demo' }).innerText(), /Not ticked at the start\. It replaces Night\./);
-  assert.ok(await box(page, 'Clock').isDisabled());
+  assert.equal(await flip(page, 'Day').isChecked(), false);
+  assert.match(await page.locator('.feature', { hasText: 'Day for the demo' }).innerText(), /Off at the start\. It replaces Night\./);
+  assert.ok(await flip(page, 'Clock').isDisabled());
   assert.match(await page.locator('.feature', { hasText: 'Clock for the demo' }).innerText(), /Always included\. The other parts read the time/);
+  assert.match(await text(page, '#hint'), /Everything except Day is on at the start/);
   assert.match(await text(page, '#result'), /own release files, unchanged/);
 
-  await box(page, 'Grid').uncheck();
-  assert.equal(await box(page, 'Zoom').isChecked(), false);
-  assert.match(await text(page, '.note'), /Also unticked:\s*Zoom: needs Grid/);
+  await flip(page, 'Grid').uncheck();
+  assert.equal(await flip(page, 'Zoom').isChecked(), false);
+  assert.match(await text(page, '.note'), /Also switched off:\s*Zoom: needs Grid/);
   assert.equal(await text(page, '#count'), '4 of 7 features');
   assert.equal(new URL(page.url()).hash, '#demo-link=demo_grid.demo_zoom');
   await page.getByRole('button', { name: 'Undo' }).click();
   assert.equal(await text(page, '#count'), '6 of 7 features');
-  await box(page, 'Grid').uncheck();
-  await box(page, 'Zoom').check();
-  assert.match(await text(page, '.note'), /Also ticked:\s*Grid: needed by Zoom/);
-  await box(page, 'Blue').uncheck();
+  await flip(page, 'Grid').uncheck();
+  await flip(page, 'Zoom').check();
+  assert.match(await text(page, '.note'), /Also switched on:\s*Grid: needed by Zoom/);
+  await flip(page, 'Blue').uncheck();
   assert.match(await text(page, '.note'), /Red: belongs together with Blue/);
-  await box(page, 'Day').check();
+  await flip(page, 'Day').check();
   assert.match(await text(page, '.note'), /Night: cannot be combined with Day/);
-  assert.equal(await box(page, 'Night').isChecked(), false);
+  assert.equal(await flip(page, 'Night').isChecked(), false);
 
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   const id = await done(page);
   assert.match(id, /^[0-9a-f]{8}$/);
   assert.match(await text(page, '#result'), /Your own selection, 4 of 7 features/);
+  assert.match(await text(page, '#result'), /Left out:? *\s*Red, Blue, Night/);
   assert.match(await text(page, '#result'), /assigned to a camera button/);
   assert.match(await text(page, '#result'), /take the battery out/);
   assert.equal(await page.getByRole('button', { name: 'Save to card' }).count(), 1, 'Chromium can write to folders');
@@ -112,25 +130,25 @@ test('choose a camera, untick, build, save', { skip }, async () => {
   assert.equal(z.name, `demo-link-${id}.zip`);
   assert.ok(z.data.includes('CUSTOM-BUILDER-INFO/BUILD.TXT') && z.data.includes('CUSTOM-BUILDER-INFO/LICENCE.TXT') && z.data.includes(`${base}#demo-link=`));
 
-  await box(page, 'Blue').check();
+  await flip(page, 'Blue').check();
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   await done(page);
   assert.match(await text(page, '#result'), /Extras, only if you want them[\s\S]*RED\.WAV\s+10 B, into the folder SOUNDS/);
-  await box(page, 'Blue').uncheck();   // an old result must not stay next to a new selection
+  await flip(page, 'Blue').uncheck();   // an old result must not stay next to a new selection
   assert.match(await text(page, '#result'), /selection has changed/);
   await page.reload();
-  await page.locator('#work').waitFor();
-  assert.equal(await box(page, 'Night').isChecked(), false);
+  await opened(page);
+  assert.equal(await flip(page, 'Night').isChecked(), false);
   assert.deepEqual(page.outside, []);
   await finish(page);
 });
 
 test('groups, search, all and none', { skip }, async () => {
   const page = await visit('#demo-link');
-  await page.locator('#work').waitFor();
-  await page.getByRole('button', { name: 'Select none in Display' }).click();
+  await opened(page);
+  await page.getByRole('button', { name: 'All off: Display' }).click();
   assert.equal(await text(page, '#count'), '4 of 7 features');
-  await page.getByRole('button', { name: 'Select all in Display' }).click();
+  await page.getByRole('button', { name: 'All on: Display' }).click();
   assert.equal(await text(page, '#count'), '6 of 7 features');
   await page.locator('#none').click();
   assert.equal(await text(page, '#count'), '1 of 7 features');
@@ -146,12 +164,11 @@ test('groups, search, all and none', { skip }, async () => {
 
 test('pictures are only loaded after "More", and vanish when they fail', { skip }, async () => {
   const page = await visit('#demo-link');
-  await page.locator('#work').waitFor();
+  await opened(page);
   await page.waitForTimeout(300);
   assert.deepEqual(page.outside, []);
-  const more = page.getByRole('button', { name: 'More about Grid' });
-  await more.press('Enter');
-  assert.equal(await more.getAttribute('aria-expanded'), 'true');
+  await more(page, 'Grid').press('Enter');
+  assert.equal(await more(page, 'Grid').getAttribute('aria-expanded'), 'true');
   await page.locator('.more img').waitFor();
   assert.equal(page.outside.length, 1);
   assert.ok(page.outside[0].startsWith('https://raw.githubusercontent.com/'));
@@ -161,29 +178,310 @@ test('pictures are only loaded after "More", and vanish when they fail', { skip 
   await finish(page);
 });
 
+test('ON and OFF by mouse and keyboard, in the list and beside the title', { skip }, async () => {
+  const page = await visit('#demo-link', { viewport: { width: 1440, height: 900 } });
+  await opened(page);
+  assert.equal(await page.locator('input[type=checkbox]').count(), 0);
+  const grid = flip(page, 'Grid'), zoom = flip(page, 'Zoom'), clock = flip(page, 'Clock');
+  assert.deepEqual([await grid.innerText(), await flip(page, 'Day').innerText()], ['ON', 'OFF']);
+  assert.match(await clock.innerText(), /^ON\s+always in$/);
+  assert.ok(await clock.isDisabled() && await clock.isChecked());
+  const fill = l => l.locator('span:visible').evaluate(e => getComputedStyle(e).backgroundColor), none = 'rgba(0, 0, 0, 0)';
+  assert.ok(await fill(clock) === none && await fill(grid) !== none, 'does not look as if it could be pressed');
+  assert.notEqual(await fill(grid), await fill(flip(page, 'Day')));
+  const widths = await page.locator('.feature > .switch').evaluateAll(l => l.map(e => { const r = e.getBoundingClientRect(); return `${r.left} ${r.width}`; }));
+  assert.equal(new Set(widths).size, 1, 'one column');
+
+  await zoom.click();
+  assert.equal(await zoom.innerText(), 'OFF');
+  assert.equal(await page.locator('#view-feature').isVisible(), false, 'the switch does not open the feature');
+  await zoom.press('Space');
+  assert.equal(await zoom.getAttribute('aria-checked'), 'true');
+  await zoom.press('Enter');
+  assert.equal(await zoom.getAttribute('aria-checked'), 'false');
+  await zoom.press('ArrowUp');
+  assert.ok(await grid.evaluate(e => e === document.activeElement));
+  await grid.press('ArrowDown'); await page.keyboard.press('ArrowDown');   // over Clock, which cannot be switched
+  assert.ok(await flip(page, 'Red').evaluate(e => e === document.activeElement));
+
+  // equal boxes, each on the line of its name, and the whole cell can be pressed
+  const boxes = await page.locator('.feature').evaluateAll(l => l.map(e => {
+    const s = [...e.querySelectorAll('.switch > span')].find(x => x.offsetWidth).getBoundingClientRect(), n = e.querySelector('.name span').getBoundingClientRect(), cell = e.querySelector('.switch').getBoundingClientRect(), row = e.getBoundingClientRect();
+    return [Math.round(s.width), Math.round(s.height), Math.abs((s.top + s.bottom) / 2 - (n.top + 10)) <= 1, cell.height >= row.height - 1];
+  }));
+  assert.deepEqual([...new Set(boxes.map(String))], [String([72, 30, true, true])]);
+
+  await more(page, 'Zoom').click();   // the name opens and changes nothing
+  const big = page.locator('#view-feature .switch');
+  assert.equal(await big.getAttribute('aria-checked'), 'false');
+  assert.equal(await big.getAttribute('aria-label'), 'Zoom');
+  assert.equal(await big.innerText(), 'ON\nOFF');
+  const blue = await page.locator('#build').evaluate(e => getComputedStyle(e).backgroundColor), halves = () => big.locator('span').evaluateAll(l => l.map(e => getComputedStyle(e).backgroundColor));
+  assert.ok(!(await halves()).includes(blue), 'only ON is light');
+  await big.click();
+  assert.deepEqual([await big.getAttribute('aria-checked'), await zoom.innerText(), await text(page, '#count')], ['true', 'ON', '6 of 7 features']);
+  assert.equal((await halves())[0], blue);
+  await big.press('Enter'); await big.press('Space'); await big.press('Enter');
+  assert.deepEqual([await big.getAttribute('aria-checked'), await zoom.innerText(), await text(page, '#count')], ['false', 'OFF', '5 of 7 features']);
+  await grid.click();
+  await more(page, 'Zoom').press('ArrowDown');
+  assert.equal(await text(page, '#view-feature h3'), 'Clock', 'the arrow keys open the next feature');
+  assert.ok(await page.locator('#view-feature .switch').isDisabled());
+  await page.keyboard.press('Enter');
+  assert.ok(await page.locator('#view-feature h3').evaluate(e => e === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.ok(await more(page, 'Clock').evaluate(e => e === document.activeElement));
+  await finish(page);
+});
+
+test('PC: the bar at the left with counts, jumps and what is left out; the search over the list', { skip }, async () => {
+  const page = await visit('#demo-link', { viewport: { width: 1440, height: 420 } });
+  await opened(page);
+  const bar = page.locator('#side'), go = n => page.locator('#jump button', { hasText: n }), where = l => l.evaluate(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom].map(Math.round); });
+  const count = async n => (await go(n).innerText()).replace(/\s+/g, ' ');
+  assert.deepEqual([await count('Display'), await count('Colours')], ['Display 3', 'Colours 3 of 4']);
+  assert.match(await text(page, '#left'), /^Left out\s+1\s+Day\s*$/);
+  await flip(page, 'Grid').click();
+  assert.deepEqual([await count('Display'), await text(page, '#left .n')], ['Display 1 of 3', '3']);
+  assert.deepEqual(await page.locator('#left li').allInnerTexts(), ['Grid', 'Zoom', 'Day']);
+
+  const sticks = async () => {
+    const [left, , top, bottom] = await where(bar), find = await where(page.locator('#search')), list = await where(page.locator('#features')), note = await where(page.locator('#unofficial'));
+    assert.ok(left === 0 && top <= 52 && bottom >= 420 - 60, `the bar stays: ${top} ${bottom}`);
+    assert.ok(find[2] >= 0 && find[3] <= 52 && find[0] === list[0] && find[1] === list[1], `the search is over the list: ${find} ${list}`);
+    assert.ok(note[2] >= 0 && note[3] <= 420, 'the notice is in sight');
+  };
+  await sticks();
+  await go('Colours').click();
+  assert.equal(await go('Colours').getAttribute('aria-current'), 'true');
+  assert.equal(await page.locator('#jump [aria-current]').count(), 1);
+  const head = await where(page.getByRole('heading', { name: /^Colours/ }));
+  assert.ok(head[2] > 52 && head[3] < 360, `the group is in sight: ${head}`);
+  await sticks();
+  await page.mouse.move(600, 250); await page.mouse.wheel(0, -5000);
+  await page.waitForFunction(() => document.querySelector('#jump button').hasAttribute('aria-current'));
+
+  await page.locator('#left li button', { hasText: 'Day' }).click();
+  assert.equal(await text(page, '#view-feature h3'), 'Day');
+  assert.ok(await more(page, 'Day').evaluate(e => e === document.activeElement));
+  const day = await where(more(page, 'Day'));
+  assert.ok(day[2] > 85 && day[3] < 360, `the feature is in sight: ${day}`);
+  await page.locator('#search').fill('grid');
+  assert.deepEqual([await go('Colours').isDisabled(), await page.locator('#all').isVisible()], [true, false]);
+  await page.locator('#left li button', { hasText: 'Day' }).click();   // also when the search hides it
+  assert.equal(await page.locator('#search').inputValue(), '');
+  assert.ok(await more(page, 'Day').isVisible());
+  await page.locator('#all').click();
+  await flip(page, 'Day').click();
+  assert.deepEqual(await page.locator('#left li').allInnerTexts(), ['Night']);
+
+  await page.locator('#copy').click();
+  await page.locator('#copy-note', { hasText: /Link copied|#demo-link=demo_night\.\+demo_day/ }).waitFor();
+  await finish(page);
+});
+
+test('the table of cameras is folded once one is chosen', { skip }, async () => {
+  const page = await visit('', { viewport: { width: 1440, height: 900 } });
+  assert.equal(await text(page, '#model'), 'Choose your camera');
+  assert.deepEqual([await page.locator('#side').isVisible(), await page.locator('#search').isVisible(), await page.locator('#unofficial').isVisible()], [false, false, true]);
+  await page.getByText('Demo One').click();
+  await opened(page);
+  assert.equal(await page.locator('#choice').isVisible(), false);
+  const change = page.getByRole('button', { name: 'Change camera' });
+  assert.equal(await change.getAttribute('aria-expanded'), 'false');
+  await change.press('Enter');
+  await page.locator('#cameras input:checked').press('ArrowDown');   // the arrow keys pass over cameras, so it stays open
+  await page.waitForFunction(() => /Two/.test(document.querySelector('#model').textContent));
+  await opened(page);
+  assert.ok(await page.locator('#choice').isVisible());
+  await change.press('Enter');
+  assert.equal(await page.locator('#choice').isVisible(), false);
+  await finish(page);
+});
+
+for (const width of [768, 360]) test(`${width} px: the search stays at the top, the bar is a block above the list`, { skip }, async () => {
+  const page = await visit('#demo-link=demo_grid', { viewport: { width, height: 740 } });
+  await opened(page);
+  const top = l => l.evaluate(e => e.getBoundingClientRect().top);
+  for (const id of ['#all', '#none', '#jump button', '#copy', '#left-fold']) assert.ok(await page.locator(id).first().isVisible(), id);
+  assert.ok(await top(page.locator('#side')) < await top(page.locator('#list')));
+  await page.locator('#jump button', { hasText: 'Colours' }).click();
+  assert.ok(await top(page.locator('#search')) < 20);
+  const head = await top(page.getByRole('heading', { name: /^Colours/ }));
+  assert.ok(head > 60 && head < 400, `the group is below the search: ${head}`);
+  await page.locator('#left-fold').click();
+  await page.locator('#left li button', { hasText: 'Zoom' }).click();
+  assert.equal(await more(page, 'Zoom').getAttribute('aria-expanded'), 'true');
+  const zoom = await top(more(page, 'Zoom'));
+  assert.ok(zoom > 60 && zoom < 600, `the feature is in sight: ${zoom}`);
+  await page.locator('#search').fill('red');
+  assert.equal(await page.locator('.feature:visible').count(), 1);
+  const hit = await top(more(page, 'Red'));
+  assert.ok(hit > 60 && hit < 600, `the hit is in sight: ${hit}`);
+  await finish(page);
+});
+
 test('links: unknown ids, unknown camera, Chinese', { skip }, async () => {
   let page = await visit('#demo-link=demo_grid.demo_gone', { locale: 'zh-CN' });
-  await page.locator('#work').waitFor();
+  await opened(page);
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-Hans');
   const note = await text(page, '#msg-top');
   assert.ok(note.includes('demo_gone') && note.includes('已忽略') && note.includes('放大'));
-  assert.equal(await box(page, '网格').isChecked(), false);
-  await page.getByRole('button', { name: 'English' }).click();
+  assert.equal(await flip(page, '网格').isChecked(), false);
+  await chinese(page).click();
   assert.match(await text(page, '#msg-top'), /ignored: demo_gone/);
-  assert.equal(await box(page, 'Grid').isChecked(), false);
+  assert.equal(await flip(page, 'Grid').isChecked(), false);
   await finish(page);
   page = await visit('#other-camera=a.b');
   await page.getByText('“other-camera”').waitFor();
+  const at = id => page.locator(id).evaluate(e => e.getBoundingClientRect().top);
+  assert.ok(await at('#model') < await at('#cover-note') && await at('#cover-note') < await at('#cameras'), 'above the cameras');
+  await page.waitForFunction(() => /does not have/.test(document.querySelector('#live').textContent));
+  await pick(page, /Demo One/);
+  assert.equal(await text(page, '#cover-note'), '');
+  await page.evaluate(() => { location.hash = '#gone-camera=demo_grid'; });   // the same link in a page that is already open
+  await page.getByText('“gone-camera”').waitFor();
+  assert.ok(await page.locator('#cameras').isVisible());
+  assert.equal(new URL(page.url()).hash, '#demo-link=', 'the address names the camera that is shown');
+  await finish(page);
+});
+
+test('the language button: one switch, nothing is lost', { skip }, async () => {
+  const page = await visit('#demo-link=demo_grid', pc), lang = chinese(page);
+  await opened(page);
+  assert.equal(await page.locator('.bar button').count(), 1);
+  assert.deepEqual([await lang.innerText(), await lang.getAttribute('aria-checked')], ['EN\n中文', 'false']);
+  await more(page, 'Red').click();
+  await page.locator('#build').click();
+  const id = await done(page);
+  await page.locator('#search').fill('re');
+  const count = await page.locator('.feature:visible').count();
+  for (const press of [() => lang.locator('span').first().click(), () => lang.press('Space'), () => lang.press('Enter')]) {   // also a press on the word that is true
+    const was = await lang.getAttribute('aria-checked');
+    await press();
+    const now = await lang.getAttribute('aria-checked');
+    assert.notEqual(now, was);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), now === 'true' ? 'zh-Hans' : 'en');
+  }
+  assert.equal(await lang.getAttribute('aria-checked'), 'true');
+  assert.equal(await text(page, '.id .mono'), id);
+  assert.deepEqual([await page.locator('#search').inputValue(), new URL(page.url()).hash], ['re', '#demo-link=demo_grid.demo_zoom']);
+  assert.ok(await page.locator('.feature:visible').count() === count && count > 0);
+  await page.locator('[data-view=feature]').click();
+  assert.equal(await text(page, '#view-feature h3'), '红色');
+  const thumb = () => page.locator('#lang').evaluate(e => { const s = getComputedStyle(e, '::after'); return [s.backgroundColor, new DOMMatrix(s.transform).e > 20, s.transitionDuration]; });
+  assert.deepEqual(await thumb(), [await page.locator('#view-feature .switch span').first().evaluate(e => getComputedStyle(e).backgroundColor), true, '0s'], 'the blue of ON, at the right, no movement when that is not wanted');
+  await finish(page);
+});
+
+test('a camera that does not load: its name stands there, trying again works', { skip }, async () => {
+  const page = await visit('#demo-link', pc);
+  await opened(page);
+  let go;
+  slow = new Promise(r => { go = r; });
+  await page.locator('#change').click();
+  await page.locator('#cameras').getByText('Demo Two').click();
+  await page.getByText('Loading').waitFor();
+  assert.deepEqual([await text(page, '#model'), await page.locator('#change').isVisible()], ['Demo\u00a0Two', true]);
+  broken.add('packs/demo-ready/texts.json');   // without the texts there are no warnings, so there is no list either
+  go(); slow = null;
+  await page.getByText('could not be loaded').waitFor();
+  assert.deepEqual([await text(page, '#model'), await page.locator('#cameras').isVisible(), await page.locator('.feature:visible').count()], ['Demo\u00a0Two', true, 0]);
+  assert.ok(await page.locator('#cameras input').nth(1).isChecked());
+  broken.clear();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.locator('#features', { hasText: 'two_sound' }).waitFor();
+  assert.equal(await page.getByText('could not be loaded').count(), 0);
+  await finish(page);
+});
+
+test('search: hits are counted, every group stays in the bar, the keys lead to the list', { skip }, async () => {
+  const page = await visit('#demo-link', pc), find = page.locator('#search');
+  await opened(page);
+  const bar = () => page.locator('#jump button').evaluateAll(l => l.map(e => [e.querySelector('.n').textContent, e.disabled, e.getBoundingClientRect().top]));
+  const before = await bar(), copy = await page.locator('#copy').evaluate(e => e.getBoundingClientRect().top);
+  await find.fill('lines');   // only in the text of Grid
+  const after = await bar();
+  assert.deepEqual(after.map(x => x.slice(0, 2)), [['1', false], ['0', true]]);
+  assert.deepEqual(after.map(x => x[2]), before.map(x => x[2]));
+  assert.equal(await page.locator('#copy').evaluate(e => e.getBoundingClientRect().top), copy);
+  assert.deepEqual([await text(page, '#found'), await text(page, '.group:visible h3 .n')], ['1 feature found', '1 found']);
+  assert.match(await page.locator('.feature:visible .info').innerText(), /\(found in the text\)$/);
+  await page.waitForFunction(() => document.querySelector('#live').textContent === '1 feature found');
+  await find.fill('网格');
+  assert.match(await page.locator('.feature:visible .info').innerText(), /\(found in the Chinese text\)$/);
+  for (const words of ['grid menu', 'MENU\u00a0 GRID', 'camera gri']) {
+    await find.fill(words);
+    assert.equal(await page.locator('.feature:visible').count(), 1, words);
+    assert.ok(await more(page, 'Grid').isVisible());
+  }
+  assert.equal(await page.locator('.hit:visible').count(), 0, 'the words are in the row');
+  await find.fill('demo');
+  for (const key of ['ArrowDown', 'Enter']) {
+    await find.press(key);
+    assert.ok(await more(page, 'Grid').evaluate(e => e === document.activeElement), key);
+  }
+  await find.fill('');
+  assert.equal(await page.locator('#found').isVisible(), false);
+  await page.reload();
+  await opened(page);
+  await page.keyboard.press('Tab');
+  assert.ok(await focused(page, '#skip'));
+  await page.keyboard.press('Enter');
+  assert.ok(await more(page, 'Grid').evaluate(e => e === document.activeElement));
+  await finish(page);
+});
+
+test('All on never switches anything off; every change can be undone and is announced', { skip }, async () => {
+  const page = await visit('#demo-link', pc);
+  await opened(page);
+  const says = t => page.waitForFunction(t => document.querySelector('#live').textContent.includes(t), t);
+  const undo = page.getByRole('button', { name: 'Undo' });
+  await flip(page, 'Day').click();   // takes Night out
+  await page.locator('#all').click();
+  assert.deepEqual([await flip(page, 'Day').isChecked(), await flip(page, 'Night').isChecked()], [true, false]);
+  assert.match(await text(page, '#side .note'), /^Everything is on except Night\. Use the ON\/OFF/);
+  assert.equal(await undo.count(), 0, 'nothing has changed');
+  await page.locator('#none').click();
+  assert.match(await text(page, '#side .note'), /^Everything is off except what is always in\./);
+  await says('1 of 7 features');
+  await undo.press('Enter');
+  assert.deepEqual([await flip(page, 'Day').isChecked(), await text(page, '#count')], [true, '6 of 7 features']);
+  assert.ok(await focused(page, '#none'), 'the focus is back');
+  await says('6 of 7 features');
+
+  await page.getByRole('button', { name: 'All off: Colours' }).click();
+  assert.match(await text(page, '.group .note'), /^This group is off\.\s+Undo$/);
+  await undo.press('Enter');
+  assert.ok(await page.getByRole('button', { name: 'All off: Colours' }).evaluate(e => e === document.activeElement));
+  await page.getByRole('button', { name: 'All off: Display' }).click();
+  await page.getByRole('button', { name: 'All on: Display' }).click();
+  assert.match(await text(page, '.group .note'), /^This group is on\.\s+Undo$/);
+  await flip(page, 'Grid').click();
+  await says('Zoom: needs Grid');
+  await undo.press('Enter');
+  assert.ok(await flip(page, 'Grid').evaluate(e => e === document.activeElement));
+  await says('6 of 7 features');
+  await flip(page, 'Zoom').click();   // no message, but it is still announced
+  await says('5 of 7 features');
   await finish(page);
 });
 
 test('missing files are reported, trying again works', { skip }, async () => {
   const page = await visit('#demo-ready=two_sound');
-  await page.locator('#work').waitFor();
+  await opened(page);
   broken.add('packs/demo-ready/variants/01.bin.gz');
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   await page.getByText('could not be loaded').waitFor();
+  assert.ok(await focused(page, '#result button'), 'the focus is on "Try again"');
+  await chinese(page).click();
+  await page.getByText('无法载入').waitFor();
+  await chinese(page).click();
   broken.clear();
+  instead['packs/demo-ready/variants/01.bin.gz'] = ['text/html', '<html>please log in</html>'];   // a proxy or the network of a hotel
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.getByText('could not be loaded').waitFor();
+  instead = {};
   await page.getByRole('button', { name: 'Try again' }).click();
   await done(page);
   const f = await download(page, () => page.getByRole('button', { name: 'Save DEMOAPP.BIN' }).click());
@@ -193,16 +491,64 @@ test('missing files are reported, trying again works', { skip }, async () => {
 
 test('works without a worker', { skip }, async () => {
   const page = await visit('#demo-link=demo_grid', {}, () => { delete globalThis.showDirectoryPicker; globalThis.Worker = class { constructor() { setTimeout(() => this.onerror({ preventDefault() {} })); } terminate() {} }; });
-  await page.locator('#work').waitFor();
+  await opened(page);
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   assert.match(await done(page), /^[0-9a-f]{8}$/);
   assert.equal(await page.getByRole('button', { name: 'Save to card' }).count(), 0);
+  await page.locator('#result summary').click();
+  assert.doesNotMatch(await text(page, '#result'), /Save to card/);
+  await finish(page);
+});
+
+test('the view of the files: what is said fits the selection', { skip }, async () => {
+  let go;
+  const page = await visit('#demo-link=+demo_day', pc), build = page.locator('#build');
+  await opened(page);
+  assert.match(await text(page, '#size'), /^together about 9 KB$/);
+  assert.match(await page.locator('#result').textContent(), /Day: It replaces Night\./, 'why it was off, before the build');
+  slow = new Promise(r => { go = r; });
+  await build.click();
+  assert.deepEqual([await build.innerText(), await build.isDisabled()], ['Building …', true]);
+  await chinese(page).click();
+  assert.match(await build.innerText() + await text(page, '.steps'), /正在生成……[^]*载入部件/);
+  await chinese(page).click();
+  go(); slow = null;
+  await done(page);
+  assert.match(await text(page, '#size'), /^files \d/);
+  assert.match(await text(page, '#result'), /probably not been on a camera yet\.\s+Day: It replaces Night\.\s+Save to card/);
+  const id = await text(page, '.id .mono');
+  await flip(page, 'Red').click();
+  assert.match(await text(page, '#result'), /selection has changed/);
+  await flip(page, 'Red').click();   // the same selection again, so the files are there again
+  assert.equal(await text(page, '.id .mono'), id);
+  assert.equal(await build.innerText(), 'Build again');
+
+  await page.locator('#none').click();
+  await page.locator('[data-view=files]').click();
+  await build.click();
+  await done(page);
+  assert.match(await text(page, '.id'), /Left out:? *\s*Grid, Zoom, Red, Blue and 2 more, listed at the left/);
+  await flip(page, 'Day').click();
+  await page.locator('#all').click();
+  await flip(page, 'Night').click();   // everything on: the files of the release, which hold no build id
+  await build.click();
+  await page.locator('#done').waitFor();
+  assert.match(await text(page, '.id'), /release files, unchanged\s+Version:? *\s*v1\.0\s+Left out:? *\s*Day$/);
+  await page.locator('#change').click();
+  await page.locator('#cameras').getByText('Demo Two').click();
+  await page.locator('#features', { hasText: 'two_sound' }).waitFor();
+  assert.equal(await text(page, '#size'), 'files 700 B', 'known before the build');
+  await flip(page, 'two_sound').click();
+  await build.click();
+  await done(page);
+  assert.match(await text(page, '#result'), /in BUILD\.TXT[^]*A name like/);
+  assert.doesNotMatch(await text(page, '#result'), /several downloads/);
   await finish(page);
 });
 
 test('save to card: backup, write, compare', { skip }, async () => {
   const page = await visit('#demo-link=demo_grid', {}, () => { globalThis.showDirectoryPicker = () => navigator.storage.getDirectory(); });
-  await page.locator('#work').waitFor();
+  await opened(page);
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   await done(page);
   await page.getByRole('button', { name: 'Save to card' }).click();
@@ -213,7 +559,20 @@ test('save to card: backup, write, compare', { skip }, async () => {
     const w = await (await d.getFileHandle('DEMOMAIN.BIN', { create: true })).createWritable();
     await w.write('old'); await w.close();
   });
-  await page.getByRole('button', { name: 'Choose another folder' }).click();
+  assert.ok(await focused(page, '#card-slot .note'), 'the focus is on the question');
+  await chinese(page).click();
+  await page.getByRole('button', { name: '选择其他文件夹' }).waitFor();
+  await flip(page, '网格').click();   // the question belongs to files that are not shown any more
+  assert.equal(await page.locator('#card-slot').isVisible(), false);
+  await page.getByRole('button', { name: '撤销' }).or(flip(page, '放大')).first().click();
+  await page.evaluate(() => { location.hash = '#demo-link=demo_grid'; });
+  await page.locator('#result', { hasText: '存储卡文件会显示在这里' }).waitFor();
+  await chinese(page).click();
+  await page.getByRole('button', { name: 'Build', exact: true }).click();
+  await done(page);
+  await page.getByRole('button', { name: 'Save to card' }).click();
+  await page.getByText('all files are correct').waitFor();
+  assert.ok(await focused(page, '#card-slot .note'));
   await page.getByText('all files are correct').waitFor();
   assert.ok(await page.locator('#to-card').isEnabled() && await page.locator('#build').isEnabled());
   await page.locator('#result summary').click();   // the licences can be reached without the ZIP
@@ -243,7 +602,7 @@ test('save to card: a change of language or selection meanwhile loses nothing', 
       return slow.call(this);
     };
   });
-  await page.locator('#work').waitFor();
+  await opened(page);
   await page.evaluate(async () => {
     const d = await navigator.storage.getDirectory();
     await d.getDirectoryHandle('DCIM', { create: true });
@@ -255,8 +614,8 @@ test('save to card: a change of language or selection meanwhile loses nothing', 
   assert.ok(await page.locator('#to-card').isDisabled() && await page.locator('#build').isDisabled());
   await page.getByText(/no space.*The old files are in the folder CUSTOM-BUILDER-BACKUP/s).waitFor();
   await page.getByRole('button', { name: 'Try again' }).click();
-  await page.getByRole('button', { name: '中文' }).click();
-  await page.locator('#features input:enabled').first().click();
+  await chinese(page).click();
+  await page.locator('#features .switch:enabled').first().click();
   await page.getByText('所有文件均正确').waitFor();
   assert.match(await text(page, '#result'), /选择已更改/);
   const left = await page.evaluate(async () => { const out = []; for await (const n of (await navigator.storage.getDirectory()).keys()) out.push(n); return out; });
@@ -267,14 +626,14 @@ test('save to card: a change of language or selection meanwhile loses nothing', 
 test('360 px: nothing sticks out, targets are large enough, text is large enough', { skip }, async () => {
   for (const [hash, locale] of [['#demo-link=demo_grid', 'en-GB'], ['#demo-link=demo_grid', 'zh-CN']]) {
     const page = await visit(hash, { locale });
-    await page.locator('#work').waitFor();
-    await page.locator('.foot button').first().click();
+    await opened(page);
+    await page.locator('.feature .name').first().click();
     await page.locator('#build').click();
     await done(page);
     const bad = await page.evaluate(() => {
       const out = [], seen = e => e.checkVisibility() && !e.closest('.sr');
       if (document.documentElement.scrollWidth > innerWidth) out.push('page is wider than the screen');
-      for (const e of document.querySelectorAll('button, summary, .pick, .camera, input[type=search]')) {
+      for (const e of document.querySelectorAll('button, summary, .camera, input[type=search]')) {
         const r = e.getBoundingClientRect();
         if (seen(e) && (r.height < 43.9 || r.width < 43.9)) out.push(`${e.outerHTML.slice(0, 80)} ${r.width}x${r.height}`);
         if (seen(e) && (r.left < -0.5 || r.right > innerWidth + 0.5)) out.push(`sticks out: ${e.outerHTML.slice(0, 80)}`);
@@ -293,10 +652,11 @@ test('one-file version works from a file, without network', { skip }, async () =
   for (const noWorker of [false, true]) {
     const page = await visit(pathToFileURL(out).href, { offline: true }, noWorker ? () => { globalThis.Worker = class { constructor() { throw new Error('no worker'); } }; } : undefined);
     await pick(page, /Demo One/);
-    await page.getByRole('button', { name: 'More about Grid' }).click();
+    await more(page, 'Grid').click();
     assert.equal(await page.locator('.more img').count(), 0);
+    assert.match(await text(page, 'footer'), /pictures are only linked/);
     assert.equal(await page.locator('.more a[href^="https://raw."]').count(), 1);
-    await box(page, 'Grid').uncheck();
+    await flip(page, 'Grid').uncheck();
     await page.getByRole('button', { name: 'Build', exact: true }).click();
     const id = await done(page);
     const main = await download(page, () => page.getByRole('button', { name: 'Save DEMOMAIN.BIN' }).click());
@@ -316,7 +676,7 @@ test('published packs: a selection built in the page is the same as in Node', { 
       const pack = JSON.parse(readFileSync(join(root, path, 'pack.json'))), first = pack.features.find(f => !always(pack).has(f.id));
       const want = await build(pack, untick(pack, all(pack), first.id).picked, async p => new Uint8Array(readFileSync(join(root, path, p))));
       const page = await visit(`#${id}=${first.id}`);
-      await page.locator('#work').waitFor();
+      await opened(page);
       await page.evaluate(() => { let last = performance.now(); globalThis.gap = 0; setInterval(() => { const t = performance.now(); gap = Math.max(gap, t - last); last = t; }, 10); });
       await page.getByRole('button', { name: 'Build', exact: true }).click();
       assert.equal(await done(page), want.buildId);
@@ -330,3 +690,115 @@ test('published packs: a selection built in the page is the same as in Node', { 
     }
   } finally { packs = 'tests/fixtures'; }
 });
+
+test('published packs: the menu numbers are those of the selection', site, () => onSite(async () => {
+  const page = await visit('#z7ii-fork', pc);
+  await opened(page);
+  const menu = name => more(page, name).locator('xpath=..').locator('.where'), side = page.locator('#view-feature'), said = side.locator('.numbers');
+  assert.equal(await menu('Focal length display').locator('.brief').innerText(), 'Custom Settings d18, d19');
+  assert.deepEqual(await menu('Focal length display').locator('.brief b').allInnerTexts(), ['d18', 'd19']);
+  assert.equal(await menu('Focal length display').getAttribute('title'), 'Custom Settings d18 (photo) and d19 (movie), Custom DISP');
+  await more(page, 'Custom photo DISP').click();
+  assert.equal(await side.locator('.menu-place').innerText(), 'Custom Settings d18');
+  assert.equal(await said.innerText(), '');
+  await flip(page, 'Pre-capture').click();   // d3
+  assert.equal(await menu('Pre-capture').getAttribute('title'), 'Custom Settings');   // left out: no number
+  assert.equal(await menu('Framing grid').getAttribute('title'), 'Custom Settings d12');   // Nikon's own item, was d13
+  assert.equal(await menu('Trap focus').getAttribute('title'), 'Custom Settings a13');
+  assert.equal(await side.locator('.menu-place').innerText(), 'Custom Settings d17');
+  assert.match(await said.innerText(), /In your selection d18 is d17, d19 is d18\./);
+  await flip(page, 'Custom movie DISP').click();
+  assert.match(await said.innerText(), /In your selection d18 is d17, d19 is left out\./);   // also when its own number stays
+  assert.equal(await menu('Focal length display').getAttribute('title'), 'Custom Settings d17 (photo), Custom DISP');
+  await page.locator('#search').fill('d17');
+  assert.ok(await flip(page, 'Custom photo DISP').isVisible());
+  assert.ok(!await flip(page, 'Photo shooting highlights').isVisible());   // now d15
+  await chinese(page).click();
+  assert.match(await said.innerText(), /原 d18 变为 d17，原 d19 已关闭。/);
+  assert.equal(await page.locator('#result', { hasText: 'BUILD.TXT' }).count(), 1);
+  await finish(page);
+}));
+
+test('published packs: nothing on the page is in one language only', site, () => onSite(async () => {
+  const page = await visit('', { ...pc, locale: 'zh-CN' });   // a Chinese browser starts in Chinese
+  for (const { id } of JSON.parse(readFileSync(join(root, 'packs/index.json'))).packs) {
+    await page.goto(`about:blank`);
+    await page.goto(`${base}#${id}`);
+    await opened(page);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
+    for (const name of (await page.locator('.feature > .name').all()).filter((_, i) => i % 9 === 0)) {
+      await name.click();
+      assert.deepEqual(await page.locator('main [lang="en"]').allInnerTexts(), []);   // texts without a translation are marked so
+      const text = (await page.locator('#view-feature').innerText()).split('\n').filter(t => t.length > 60 && !/\p{Script=Han}/u.test(t));
+      assert.deepEqual(text, []);
+    }
+  }
+  await finish(page);
+}));
+
+test('published packs: Z 7 zebras need another camera host, and "All on" leaves them as they are', site, () => onSite(async () => {
+  const page = await visit('#z7-tylermcm=+z7_photo_zebras', pc), warning = /Photo highlights \(zebra stripes\): No stripes appear on the camera yet, and with zebras the whole module needs the camera host of 13 December 2026/;
+  await opened(page);
+  await page.locator('[data-view=files]').click();
+  assert.match(await text(page, '#result'), warning);
+  await page.locator('#all').click();
+  assert.equal(await text(page, '#count'), '22 of 22 features');
+  await page.locator('#build').click();
+  await done(page);
+  assert.match(await text(page, '#result'), warning);
+  await flip(page, 'Composition reference').click();
+  await more(page, 'Photo highlights (zebra stripes)').click();
+  assert.match(await page.locator('#view-feature .numbers').innerText(), /In your selection d19 is d18, d20 is d19\./);
+  await flip(page, 'Photo highlights (zebra stripes)').click();
+  assert.doesNotMatch(await text(page, '#result'), warning);
+  await page.locator('#all').click();
+  assert.match(await text(page, '#side .note'), /^Everything is on except Photo highlights/);
+  await finish(page);
+}));
+
+test('published packs: the first view with visible scrollbars, as on Windows', site, () => onSite(async () => {
+  const usual = browser;
+  browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  try {
+    for (const [width, height] of [[1024, 768], [1366, 768], [1700, 900], [1920, 1080]]) for (const locale of ['en-GB', 'zh-CN']) {
+      const page = await visit('#z7ii-upstream', { viewport: { width, height }, locale }), at = `${width} ${locale}`;
+      await opened(page);
+      await page.evaluate(() => document.fonts.ready);
+      const m = await page.evaluate(() => {
+        const box = e => e.getBoundingClientRect(), h = document.querySelector('#model'), words = document.createRange();
+        words.selectNodeContents(h);
+        return { bar: innerWidth - document.documentElement.clientWidth, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, lines: Math.round(box(h).height / parseFloat(getComputedStyle(h).lineHeight)),
+          gap: box(document.querySelector('#chosen .key')).left - box(words).right, first: box(document.querySelector('.feature')).bottom, dock: box(document.querySelector('#dock')).top };
+      });
+      assert.ok(m.bar > 10 && m.over === 0, at);
+      assert.ok(m.lines === 1 && m.gap >= 16, `${at}: the name of the camera: ${JSON.stringify(m)}`);
+      assert.ok(m.first < m.dock, `${at}: a feature is in the first view`);
+      await page.locator('#none').click();   // a long list of what is left out gets a scrollbar of its own
+      if (width >= 1180) await page.locator('.feature .name').first().click();
+      const right = sel => page.locator(sel).evaluateAll(l => [...new Set(l.filter(e => e.checkVisibility()).map(e => Math.round(e.getBoundingClientRect().right)))]);
+      assert.deepEqual(await right('#jump .n, #left .n, #none'), await right('#none'), `${at}: the counts stand at one edge`);
+      if (width >= 1180) assert.deepEqual(await right('#tabs, #view-feature .switch, #build, #lang'), await right('#build'), `${at}: the right column ends at one edge`);
+      else assert.equal((await right('#lang'))[0], (await right('.feature > .switch'))[0], at);
+      await page.locator('#change').click();
+      const out = await page.locator('.camera .about').evaluateAll(l => l.filter(e => e.getBoundingClientRect().right > e.closest('.camera').getBoundingClientRect().right + 0.5).length);
+      assert.equal(out, 0, `${at}: the table of cameras ends with its lines`);
+      await finish(page);
+    }
+  } finally { await browser.close(); browser = usual; }
+}));
+
+test('published packs: on a phone the search is in the first view, and what is folded can be opened', site, () => onSite(async () => {
+  for (const id of ['z7ii-upstream', 'z7ii-fork', 'z7-tylermcm']) {
+    const page = await visit(`#${id}`);
+    await opened(page);
+    const y = async s => page.locator(s).evaluate(e => e.getBoundingClientRect().bottom);
+    assert.ok(await y('#search') < 740 - 62, id);
+    assert.ok(await page.locator('#about-pack h3').isVisible() && !await page.getByText('Commit').isVisible());
+    await page.getByText('Host, version and licence').click();
+    assert.ok(await page.getByText('Commit').isVisible() && await page.locator('.about-note').isVisible());
+    assert.equal(await page.locator('#about-pack a', { hasText: 'NOTICE' }).count(), id === 'z7-tylermcm' ? 0 : 1);
+    await chinese(page).click();
+    assert.ok(await page.locator('.about-note').isVisible(), 'stays open');
+    await finish(page);
+  }
+}));

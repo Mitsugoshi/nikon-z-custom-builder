@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POLICY = ("default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; "
-          "img-src data:; base-uri 'none'; form-action 'none'")
+          "font-src data:; img-src data:; base-uri 'none'; form-action 'none'")
 BOOT = '''
 const NCB_DATA = new Map([...document.querySelectorAll('script[data-path]')].map(s => [s.dataset.path, s]));
 globalThis.NCB_SINGLE = {
@@ -100,9 +100,7 @@ def data(root, only):
     for p in index['packs']:
         pack = json.loads((root / p['path'] / 'pack.json').read_text('utf-8'))
         yield as_json(p['path'] + 'pack.json', pack)
-        texts = root / p['path'] / 'texts.json'
-        if texts.exists():
-            yield as_json(p['path'] + 'texts.json', json.loads(texts.read_text('utf-8')))
+        yield as_json(p['path'] + 'texts.json', json.loads((root / p['path'] / 'texts.json').read_text('utf-8')))
         for name in dict.fromkeys(pack_files(pack)):
             raw = (root / p['path'] / name).read_bytes()
             small = raw if raw[:2] == b'\x1f\x8b' else gzip.compress(raw, 9, mtime=0)   # the page looks at the data, not at the name
@@ -125,7 +123,9 @@ def make(root, home, only):
         if n != 1:
             sys.exit('index.html has changed, not found: ' + pattern)
     swap(r'(?<=http-equiv="Content-Security-Policy" content=")[^"]*', POLICY)
-    swap(r'<link rel="stylesheet"[^>]*>', '<style>\n' + (ROOT / 'style.css').read_text('utf-8') + '</style>')
+    style = re.sub(r'url\((fonts/[\w.-]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((ROOT / m[1]).read_bytes()).decode() + ')',
+                   (ROOT / 'style.css').read_text('utf-8'))
+    swap(r'<link rel="stylesheet"[^>]*>', '<style>\n' + style + '</style>')
     swap(r'<script type="module" src="app.js"></script>\n', '')
     scripts = [*data(root, only), script('\n'.join(core), id='ncb-core'), script('\n'.join(worker), id='ncb-worker', type='text/plain'),
                script(BOOT % json.dumps(home or None)), script('\n'.join(page))]

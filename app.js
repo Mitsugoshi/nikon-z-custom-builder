@@ -2,9 +2,11 @@
 // The page: camera -> features -> build -> save. All rules are in core/, all wording is in text.js.
 import { all, always, decode, encode, tick, untick, resolve } from './core/select.js';
 import { build } from './core/build.js';
+import { codes, place as fillIn } from './core/menu.js';
 import { looksLikeCard, newJob, saveToCard } from './core/card.js';
 import { zip } from './core/zip.js';
 import { TEXT } from './text.js';
+import { buttons, inOrder } from './guide.js';
 
 const single = globalThis.NCB_SINGLE;   // the one-file version (tools/make_single.py): { read, worker, home }
 const $ = id => document.getElementById(id);
@@ -16,9 +18,20 @@ const store = {   // may be blocked, for example in a page opened from a file
 let lang = store.get('lang') ?? (navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en');
 let T = TEXT[lang];
 let index = null, entry = null, pack = null, texts = {}, picked = new Set(), result = null, busy = false, turn = 0;
-let card = null;                           // the last "Save to card": { of: result, slot, busy, dir, job }
+let changed = false;                      // there were files, but the selection is another one now
+let kept = null;                           // the last files and their selection, { result, code }: they come back with it
+let failed = null, steps = null;           // the last build: its error, or its list of steps while it runs
+let card = null;                           // the last "Save to card": { of: result, pack, slot, busy, say, steps, dir, job }
 let query = '', notes = {};               // notes: messages shown at a place, {place: () => nodes}
+let coverNote = null;                      // the same for the place under the name of the camera
 const open = new Set(), rows = new Map(), groups = new Map();
+let asked = null;                          // the group just chosen in the bar
+
+// Wide: the bar with the groups, the list, and at the right one open feature, the camera or the files.
+// Barred: the bar and the list; details stand below their row, the files at the end.
+// Narrow: one column. The search stays at the top, the bar is a block above the list.
+const wide = matchMedia('(min-width: 1180px)'), barred = matchMedia('(min-width: 960px)');
+let view = 'camera';
 
 /* small helpers */
 function h(tag, props = {}, ...kids) {
@@ -32,13 +45,13 @@ function h(tag, props = {}, ...kids) {
   return fill(el, ...kids);
 }
 function fill(el, ...kids) {   // lists are opened up, null and false are left out
-  el.replaceChildren(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+  el.replaceChildren(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
   return el;
 }
 const say = v => typeof v === 'string' ? v : v?.[lang] ?? v?.en ?? v?.zh ?? '';
 const has = v => typeof v === 'string' ? !!v : !!(v && (v[lang]?.length || v.en?.length || v.zh?.length));
-// keeps AF-C, AF-S and AF-ON on one line
-const neat = t => t.replace(/\bAF-(?=[A-Z])/g, 'AF\u2011');
+// keeps AF-C, AF-ON, 1.70-r5, "i menu" and "15 KB" on one line
+const neat = t => t.replace(/\bAF-(?=[A-Z])/g, 'AF\u2011').replace(/(\d)-(?=r\d)/g, '$1\u2011').replace(/\bi (?=menu|button)/g, 'i\u00a0').replace(/(\d) (?=(?:KB|MB|MiB|s|MHz|GHz)\b)/g, '$1\u00a0');
 const lines = v => v?.[lang]?.length ? v[lang] : v?.en?.length ? v.en : v?.zh ?? [];
 // an element with a project text; marks the language when only the other one exists
 function p(tag, v, props = {}) {
@@ -47,20 +60,83 @@ function p(tag, v, props = {}) {
 }
 const title = id => say(texts.features?.[id]?.name) || id;
 const quote = lang => id => lang === 'zh' ? `「${title(id)}」` : title(id);
-const names = ids => ids.map(quote(lang)).join(lang === 'zh' ? '、' : ', ');
+const names = (ids, most = ids.length, more = T.more) => ids.slice(0, most).map(quote(lang)).join(lang === 'zh' ? '、' : ', ') + (ids.length > most ? more(ids.length - most) : '');
+// for the search: AF-ON, AF\u2011ON and "af on" are the same
+const flat = t => t.normalize('NFKC').toLowerCase().replace(/[\s\u2010\u2011-]+/g, ' ');
 const bytes = n => n < 1000 ? `${n} B` : n < 1e6 ? `${Math.round(n / 1000)} KB` : `${(n / 1e6).toFixed(n < 1e7 ? 2 : 1)} MB`;
 const link = (url, text, props = {}) => h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, text);
 const safe = (url, start = 'https://') => typeof url === 'string' && url.startsWith(start) ? url : null;
 const pageUrl = () => single ? single.home ?? '' : location.href.replace(/#.*/s, '');
 const announce = text => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = text; }, 50); };
 const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show = el => el.scrollIntoView({ behavior: quiet() ? 'auto' : 'smooth', block: 'start' });
+const show = (el, block = 'start') => el.scrollIntoView({ behavior: quiet() ? 'auto' : 'smooth', block });
+// for messages that take the place of the button that was pressed; a person who has gone elsewhere stays there
+const keepFocus = el => { if (!document.activeElement || document.activeElement === document.body) el?.focus({ preventScroll: true }); };
+
+/* places */
+const move = (el, into, before) => { if (el.parentNode !== into) into.insertBefore(el, before); };
+function place() {
+  const w = wide.matches, side = $('plate');
+  side.hidden = !w;
+  if (w) document.documentElement.style.setProperty('--bar', `${side.offsetWidth - side.clientWidth - 1}px`);   // the room its scrollbar takes
+  barred.matches ? move($('find'), $('head'), $('lang')) : move($('find'), $('work'), $('side'));
+  barred.matches ? move($('unofficial'), $('dock'), $('build')) : move($('unofficial'), $('cover').parentNode, $('cover'));
+  (w ? side : $('place-camera')).append($('view-camera'));
+  if (w) side.append($('view-feature'));
+  (w ? side : $('place-files')).append($('view-files'));
+  if (w && open.size > 1) for (const id of [...open].slice(0, -1)) rows.get(id)?.fold(false);
+  for (const id of open) put(id);
+  look(w && open.size && view === 'camera' ? 'feature' : view);
+}
+// the open panel of a feature belongs on the right side or below its row
+function put(id) {
+  const r = rows.get(id);
+  if (!r) return;
+  if (wide.matches) $('view-feature').replaceChildren(r.panel); else r.el.append(r.panel);
+}
+function look(name) {
+  if (name === 'feature' && !open.size) name = 'camera';
+  view = name;
+  const w = wide.matches;
+  for (const v of ['camera', 'feature', 'files']) $('view-' + v).hidden = w && v !== view;
+  $('view-files').hidden = w ? view !== 'files' : !pack;
+  for (const b of document.querySelectorAll('[data-view]')) {
+    b.setAttribute('aria-pressed', b.dataset.view === view);
+    b.disabled = b.dataset.view !== 'camera' && ($('work').hidden || (b.dataset.view === 'feature' && !open.size));
+  }
+  for (const [id, r] of rows) r.el.classList.toggle('shown', w && view === 'feature' && open.has(id));
+  const group = view === 'feature' && [...groups].find(([, g]) => g.ids.some(id => open.has(id)))?.[1];   // the running head
+  $('section').textContent = group ? group.name : '';
+  $('plate').scrollTop = 0;
+}
+
+/* the drawing of the camera */
+function letter(drawing, marked) {   // writes the names; "marked": only these buttons
+  for (const g of drawing.querySelectorAll('[data-part]')) {
+    g.classList.toggle('on', !!marked?.includes(g.dataset.part));
+    g.querySelector('text').textContent = T.part[g.dataset.part].replace(/\s*[(（].*/, '');
+  }
+  drawing.classList.toggle('marks', !!marked);
+  drawing.setAttribute('aria-label', marked ? T.buttons(partNames(marked)) : T.backCaption);
+  return drawing;
+}
+// the names of buttons in the order of the drawing: down the right side, then beside the screen, then above it
+const spot = k => { const t = $('back').querySelector(`[data-part="${k}"] text`); return (t.getAttribute('x') > 500 ? 0 : t.getAttribute('text-anchor') ? 1000 : 2000) + +t.getAttribute('y'); };
+const partNames = list => [...list].sort((a, b) => spot(a) - spot(b)).map(k => T.part[k]).join(lang === 'zh' ? '、' : ', ');
+function drawing(marked) {
+  const el = $('back').cloneNode(true);
+  el.removeAttribute('id');
+  // wide enough for the larger names on a phone; only "Movie record" stands above the camera
+  el.setAttribute('viewBox', marked.includes('rec') ? '-4 -30 772 432' : '-4 -4 772 406');
+  return letter(el, marked);
+}
 
 async function read(path, got) {
   if (single) return single.read(path);
   let r;
   try { r = await fetch(path, path.endsWith('.json') ? { cache: 'no-cache' } : {}); } catch { r = null; }
-  if (!r?.ok) throw Object.assign(new Error(path), { code: 'load', detail: path });
+  // a login page of a hotel or a proxy also comes with "ok"; no file of a pack is HTML
+  if (!r?.ok || /^text\/html\b/.test(r.headers.get('content-type'))) throw Object.assign(new Error(path), { code: 'load', detail: path });
   if (!got || !r.body) return new Uint8Array(await r.arrayBuffer());
   const parts = [], from = r.body.getReader();
   let n = 0;
@@ -76,46 +152,80 @@ const readJson = async path => JSON.parse(new TextDecoder().decode(await read(pa
 
 /* camera */
 function drawCameras() {
-  fill($('cameras'), ...index.packs.map(x => h('label', { class: 'camera' },
+  const here = $('cameras').contains(document.activeElement);
+  fill($('cameras'), ...index.packs.map(x => h('label', { class: 'camera camera-cols', onclick: e => { if (e.detail) unfold(false); } },   // not with the arrow keys, they pass over other cameras
     h('input', { type: 'radio', name: 'camera', value: x.id, checked: x.id === entry?.id, onchange: () => choose(x) }),
-    h('span', {}, h('b', {}, x.camera), h('span', { class: 'quiet' }, T.firmware(x.firmware))),
-    has(x.title) && p('span', x.title), has(x.note) && p('span', x.note, { class: 'quiet' }))));
+    h('b', {}, x.camera), h('span', { class: 'firmware' }, h('span', { class: 'sr' }, T.colFirmware + ' '), x.firmware),
+    has(x.title) && p('span', x.title, { class: 'project' }), has(x.note) && p('span', x.note, { class: 'about' }))));
+  if (here) $('cameras').querySelector(':checked')?.focus({ preventScroll: true });   // the arrow keys go on working
   const list = index.elsewhere ?? [];
   $('elsewhere').hidden = !list.length;
-  fill($('elsewhere').querySelector('ul'), ...list.map(x => h('li', {},
-    h('b', {}, x.camera), x.firmware ? ` · ${T.firmware(x.firmware)}` : '', h('br'),
-    safe(x.url) ? link(x.url, x.project) : x.project, has(x.note) && p('p', x.note, { class: 'quiet' }))));
+  $('elsewhere').querySelector('summary').textContent = `${T.other} (${list.length})`;
+  fill($('elsewhere').querySelector('ul'), ...list.map(x => h('li', { class: 'camera-cols' },
+    h('b', {}, x.camera), h('span', { class: 'firmware' }, x.firmware ?? ''),
+    h('span', { class: 'project' }, safe(x.url) ? link(x.url, x.project) : x.project), has(x.note) && p('span', x.note, { class: 'about' }))));
 }
 
+const model = x => x.camera.replace(/ (?=[^ ]+$)/, '\u00a0');   // "Z 7II" stays on one line
+
+// The head of the page. Once a camera is chosen, the table of cameras is folded and the list starts higher up.
+function drawChosen() {
+  $('model').textContent = entry ? model(entry) : T.step1;
+  fill($('chosen'), entry && h('ul', { class: 'facts' }, fact(T.colFirmware, entry.firmware), has(entry.title) && fact(T.colProject, p('span', entry.title))),
+    entry && has(entry.note) && p('p', entry.note, { class: 'quiet' }));
+  $('change').hidden = !entry;
+  document.body.classList.toggle('start', !entry);
+  fill($('cover-note'), coverNote?.());
+}
+function unfold(on) {
+  $('choice').hidden = !on;
+  $('change').setAttribute('aria-expanded', on);
+}
+
+// About the pack. Above the list there is only room for the part that has to be done first, the rest is folded there.
 function drawAbout() {
-  const s = pack.source, host = pack.host ?? {};
-  fill($('about-pack'),
-    h('div', { class: 'box' },
-      h('p', {}, `${T.from} `, safe(s.url) ? link(s.url, s.name) : s.name, ` · ${T.version} ${s.version} · ${T.licence} ${s.licence}`),
-      h('p', { class: 'quiet' }, `${T.commit} `, h('span', { class: 'mono' }, s.commit.slice(0, 7)))),
-    h('div', { class: 'box strong' },
-      h('h3', {}, T.hostTitle(brief(host.needs))), host.needs && !brief(host.needs) && h('p', {}, host.needs),
-      p('p', has(host.text) ? host.text : T.hostText),
-      safe(host.guide) && h('p', {}, link(host.guide, T.hostGuide))));
+  const s = pack.source, host = pack.host ?? {}, was = $('about-more')?.open;
+  const head = h('h3', {}, T.hostTitle(brief(say(host.needs)))), guide = hostGuide(host), more = guide && h('p', {}, guide);
+  const text = [has(host.needs) && !brief(say(host.needs)) && p('p', host.needs), p('p', has(host.text) ? host.text : T.hostText)];
+  const terms = (pack.card ?? []).some(c => c.info && c.name === 'NOTICE') && /^[\w.-]+\/[\w.-]+$/.test(s.name);
+  const facts = h('ul', { class: 'facts' }, fact(T.from, safe(s.url) ? link(s.url, s.name) : s.name), fact(T.version, s.version),
+    fact(T.commit, h('span', { class: 'mono' }, s.commit.slice(0, 7))),
+    fact(T.licence, s.licence, terms && [lang === 'zh' ? '，' : '; ', T.someData, ' ', link(`https://github.com/${s.name}/blob/${s.commit}/NOTICE`, 'NOTICE')]));
+  fill($('about-pack'), wide.matches ? [h('div', { class: 'host' }, head, text, more), facts]
+    : [h('div', { class: 'host' }, head, more), h('details', { id: 'about-more', open: was }, h('summary', {}, T.aboutMore),
+      has(entry.note) && p('p', entry.note, { class: 'about-note' }), text, facts)]);
 }
+const hostGuide = host => (lang === 'zh' && safe(host?.guideZh) || safe(host?.guide)) && link(lang === 'zh' && safe(host.guideZh) || host.guide, T.hostGuide);
+// one line of a table with a name in the margin and the value beside it
+const fact = (name, ...value) => h('li', {}, h('span', { class: 'key' }, name, h('span', { class: 'colon' }, T.colon.trim())), h('span', { class: 'gap' }, ' '), h('span', { class: 'value' }, ...value));
 
-const brief = v => v && v.length <= 20 ? v : '';   // a version fits into the heading, a sentence does not
+const brief = v => v && v.length <= 20 ? v.replaceAll('-', '\u2011') : '';   // a version fits into the heading, a sentence does not
 
 async function choose(x, code) {
   const my = ++turn;
   entry = x;
+  $('elsewhere').open = false;
   $('work').hidden = true;
-  fill($('about-pack'), h('p', { class: 'box' }, T.loading));
+  fill($('about-pack'));
+  coverNote = () => h('p', {}, T.loading);
+  drawCameras(); drawChosen();   // its name stands there at once, also when the files do not come
+  look('camera');
   let a, b;
-  try {
-    [a, b] = await Promise.all([readJson(x.path + 'pack.json'), readJson(x.path + 'texts.json').catch(() => ({}))]);
+  try {   // without the texts there would be no warnings either, so there is no list without them
+    [a, b] = await Promise.all([readJson(x.path + 'pack.json'), readJson(x.path + 'texts.json')]);
   } catch {
-    if (my === turn) fill($('about-pack'), failure(() => choose(x, code)));
+    if (my !== turn) return;
+    coverNote = () => failure(() => { unfold(false); choose(x, code); });
+    drawChosen();
+    unfold(true);
+    keepFocus($('cover-note').querySelector('button'));
     return;
   }
   if (my !== turn) return;
-  pack = a; texts = b; result = null; busy = false; notes = {}; query = ''; $('search').value = '';
+  pack = a; texts = b; result = kept = failed = coverNote = null; busy = false; changed = !!card?.busy; notes = {}; query = ''; $('search').value = '';
   open.clear();
+  $('view-feature').replaceChildren();
+  view = 'camera';
   const d = decode(pack, code ?? store.get('sel.' + pack.id) ?? '');
   picked = d.picked;
   if (code !== undefined && (d.unknown.length || d.also.length)) {
@@ -126,10 +236,20 @@ async function choose(x, code) {
   store.set('camera', pack.id);
   remember();
   draw();
-  if (notes.top) announce($('msg-top').textContent);
+  announce(`${$('msg-top').textContent} ${$('count').textContent}`);
 }
 
-const failure = again => h('div', { class: 'box strong', role: 'alert' }, h('p', {}, T.loadFail),
+// a link to a camera this page does not have
+function lost(id) {
+  coverNote = () => h('p', { class: 'box' }, T.linkPack(id.slice(0, 60)));
+  drawChosen();
+  unfold(true);
+  if (pack && !$('work').hidden) remember();   // the address names the camera that is shown
+  scrollTo(0, 0);
+  announce(T.linkPack(id.slice(0, 60)));
+}
+
+const failure = again => h('div', { class: 'box', role: 'alert' }, h('p', {}, T.loadFail),
   h('button', { type: 'button', onclick: again }, T.retry));
 
 function remember() {
@@ -144,157 +264,281 @@ function drawFeatures() {
   const list = [...(texts.groups ?? [])], known = new Set(list.map(g => g.id));
   const groupOf = f => known.has(texts.features?.[f.id]?.group) ? texts.features[f.id].group : '';
   if (pack.features.some(f => !groupOf(f))) list.push({ id: '', name: T.otherGroup });
-  fill($('features'), h('p', { class: 'empty', id: 'nohits', hidden: true }, T.noHits));
+  fill($('features'));
   fill($('jump'));
+  const off = pack.features.filter(f => f.default === false).map(f => f.id);
+  $('hint').textContent = T.hint(off.length ? names(off) : '');
   for (const g of list) {
     const inside = pack.features.filter(f => groupOf(f) === g.id);
     if (!inside.length) continue;
-    const count = h('span'), n = h('span', { class: 'n' }), name = say(g.name), slot = h('div', { class: 'slot' });
-    const buttons = [h('button', { type: 'button', class: 'plain', 'aria-label': T.groupAll(name), onclick: () => setGroup(g.id, true) }, T.all),
+    const count = h('span', { class: 'n' }), n = h('span', { class: 'n' }), name = say(g.name), slot = h('div', { class: 'slot' });
+    const buttons = inside.every(f => always(pack).has(f.id)) ? [] : [h('button', { type: 'button', class: 'plain', 'aria-label': T.groupAll(name), onclick: () => setGroup(g.id, true) }, T.all),
       h('button', { type: 'button', class: 'plain', 'aria-label': T.groupNone(name), onclick: () => setGroup(g.id, false) }, T.none)];
-    const el = h('section', { class: 'group' }, h('header', {}, h('h3', {}, name, count), buttons), slot, h('ul', {}, inside.map(row)));
-    const go = h('button', { type: 'button', onclick: () => show(el) }, name, ' ', n);
-    groups.set(g.id, { ids: inside.map(f => f.id), el, go, count, n, slot, buttons });
+    const el = h('section', { class: 'group' }, h('header', { class: 'feature-cols' }, h('h3', {}, h('span', {}, name), ' ', count), h('div', {}, buttons)), slot, h('ul', {}, inside.map(row)));
+    const go = h('button', { type: 'button', onclick: () => { asked = g.id; show(el); spy(); } }, h('span', {}, name), ' ', n);
+    groups.set(g.id, { name, ids: inside.map(f => f.id), el, go, count, n, slot, buttons });
     $('features').append(el);
     $('jump').append(go);
   }
 }
 
-function row(f) {
-  const x = texts.features?.[f.id] ?? {}, locked = always(pack).has(f.id), name = title(f.id);
-  const box = h('input', { type: 'checkbox', disabled: locked, 'aria-describedby': `i-${f.id}`, onchange: () => toggle(f.id, box.checked) });
+// ON or OFF. In the list it shows one word, beside the title of the open feature both.
+function onOff(id, props = {}) {
+  const locked = always(pack).has(id);
+  return h('button', { type: 'button', role: 'switch', class: 'switch', disabled: locked, 'aria-label': title(id), 'aria-checked': String(picked.has(id)), onclick: () => toggle(id), ...props },
+    h('span', {}, 'ON'), h('span', {}, 'OFF'), locked && h('small', {}, T.fixedShort));
+}
+
+// why a feature cannot be left out, or is off at the start
+function reason(f, x) {
   const why = [];
-  if (locked) {
+  if (always(pack).has(f.id)) {
     const user = pack.features.find(o => always(pack).has(o.id) && o.needs?.includes(f.id));
     why.push(T.fixed, f.fixed ? say(f.fixed) : user ? T.fixedFor(title(user.id)) : '');
   } else if (f.default === false) why.push(T.offByDefault, ...lines(x.warnings).slice(0, 1));
-  const panel = h('div', { class: 'more', id: `m-${f.id}`, hidden: true }), slot = h('div', { class: 'slot' });
-  const word = h('span', {}, T.more);
-  const more = h('button', { type: 'button', class: 'plain', 'aria-expanded': 'false', 'aria-controls': `m-${f.id}`, 'aria-label': T.moreAbout(name),
-    onclick: () => unfold(!open.has(f.id)) }, word, h('i', { class: 'chev', 'aria-hidden': 'true' }));
-  const unfold = on => {
+  return why.length > 0 && h('p', {}, h('b', {}, why[0]), lang === 'zh' ? '' : ' ', neat(why.slice(1).join(lang === 'zh' ? '' : ' ')));
+}
+
+function row(f) {
+  const x = texts.features?.[f.id] ?? {}, name = title(f.id), i = k => `${k}-${f.id}`;
+  const flip = onOff(f.id, { 'aria-describedby': `${i('i')} ${i('w')} ${i('t')}` });
+  const panel = h('div', { class: 'more', id: i('m'), hidden: true }), slot = h('div', { class: 'slot' });
+  const label = p('span', has(x.name) ? x.name : f.id);
+  const more = h('button', { type: 'button', class: 'name', 'aria-expanded': 'false', 'aria-controls': i('m'), 'aria-label': T.moreAbout(name), onclick: () => press() },
+    label, h('i', { class: 'chev', 'aria-hidden': 'true' }));
+  const fold = on => {
+    if (on && wide.matches) for (const id of [...open]) if (id !== f.id) rows.get(id)?.fold(false);
     on ? open.add(f.id) : open.delete(f.id);
     if (on && !panel.childNodes.length) panel.append(...details(f, x));   // pictures are only asked for now
     panel.hidden = !on;
     more.setAttribute('aria-expanded', on);
-    word.textContent = on ? T.less : T.more;
+    if (on) put(f.id); else if (wide.matches) panel.remove();
+  };
+  const press = () => {
+    if (!wide.matches) return fold(!open.has(f.id));
+    if (open.has(f.id) && view === 'feature') return panel.querySelector('h3').focus();   // a second press goes to the text
+    fold(true);
+    look('feature');
   };
   const state = ['camera', 'partly', 'offline'].includes(x.state) ? x.state : 'unknown';
-  const el = h('li', { class: 'feature' + (locked ? ' fixed' : '') },
-    h('label', { class: 'pick' }, box, has(x.name) ? p('span', x.name, { class: 'name' }) : h('span', { class: 'name' }, f.id)),
-    h('div', { class: 'info', id: `i-${f.id}` },
-      has(x.summary) && p('p', x.summary),
-      why.length > 0 && h('p', {}, h('b', {}, why[0]), ' ', neat(why.slice(1).join(' '))),
-      has(x.where) && h('p', { class: 'where' }, T.where, p('span', x.where))),
-    h('div', { class: 'foot' }, h('span', { class: `state is-${state}` }, h('i', { 'aria-hidden': 'true' }), T.state[state]), more),
-    slot, panel);
-  rows.set(f.id, { el, box, slot, find: [f.id, ...['name', 'summary', 'where'].flatMap(k => [x[k]?.en, x[k]?.zh]),
-    ...['en', 'zh'].flatMap(l => (x.about?.[l] ?? []).map(a => a.t))].filter(Boolean).join('\n').toLowerCase() });
-  if (open.has(f.id)) unfold(true);
+  const other = has(x.where) && !x.where[lang]?.length ? (lang === 'en' ? 'zh-Hans' : 'en') : undefined;
+  const hit = h('span', { class: 'hit', hidden: true }), summary = has(x.summary) && p('p', x.summary);
+  if (summary) summary.append(' ', hit);
+  const cell = h('span', { class: 'where', id: i('w') });
+  const el = h('li', { class: 'feature feature-cols', onclick: e => { if (wide.matches && !e.target.closest('button, a, .slot') && !String(getSelection())) press(); } },
+    more, flip,
+    cell,
+    h('span', { class: 'size num' }, f.size ? bytes(f.size) : ''),
+    h('span', { class: `test is-${state}`, id: i('t') }, h('span', { class: 'short', 'aria-hidden': 'true' }, T.test[state]), h('span', { class: 'long' }, T.state[state])),
+    h('div', { class: 'info', id: i('i') }, summary || h('p', {}, hit), reason(f, x)),
+    slot);
+  const all = l => [x.name?.[l], x.summary?.[l], ...(x.about?.[l] ?? []).map(a => a.t), ...(x.warnings?.[l] ?? [])];
+  const text = flat([...lines(x.about).map(a => a.t), ...lines(x.warnings)].join('\n'));
+  const both = flat([...all('en'), ...all('zh')].filter(Boolean).join('\n')), r = { el, flip, more, slot, panel, fold, hit };
+  r.where = of => {   // the numbers in Custom Settings depend on the selection
+    if (panel.childNodes.length) fill(panel.querySelector('.numbers'), numbers(x, of));
+    const now = where(x, of), at = say(now);
+    if (r.at === at) return;
+    r.at = at;
+    cell.title = at;
+    fill(cell, at && [h('span', { class: 'sr' }, T.where),
+      h('span', { class: 'full', lang: other }, menu(at)), h('span', { class: 'brief', lang: other, 'aria-hidden': 'true' }, menu(shorter(at)))]);
+    if (panel.childNodes.length) fill(panel.querySelector('.menu-place') ?? h('i'), menu(at));
+    r.seen = flat([f.id, name, say(x.summary), at].join('\n'));
+    r.text = `${r.seen} ${text}`;
+    r.find = [r.text, both, flat(Object.values(now).join('\n'))].join(' ');
+  };
+  rows.set(f.id, r);
+  if (open.has(f.id)) fold(true);
   return el;
 }
 
+// The place in the camera's menu with the numbers that Custom Settings has in this selection.
+const where = (x, of) => Object.fromEntries(Object.entries(typeof x.where === 'string' ? { en: x.where } : x.where ?? {}).map(([l, t]) => [l, fillIn(t, of)]));
+// Numbers (d18) are set off.
+const CODE = /\b([a-g]\d{1,2})\b/;
+const menu = t => neat(t).split(CODE).map((w, n) => n % 2 ? h('b', {}, w) : w);
+// For the narrow column: the first part of the way, without "Menu" (the head of the column says it). Of numbers only the numbers.
+function shorter(t) {
+  const head = t.replace(/[,，:：;；].*/s, ''), found = head.match(new RegExp(CODE, 'g'));
+  return found ? head.slice(0, head.search(CODE)) + found.join(lang === 'zh' ? '、' : ', ') : head.replace(/ Menu\b/g, '').replace(/菜单的 .*/, '菜单');
+}
+// The guides use the numbers of the full build. [["d18", "d17"], ["d19", undefined]]: the numbers that are others in this selection
+const moved = of => [...codes(pack, new Set(pack.features.map(f => f.id)))].flatMap(([id, list]) => list.map((code, n) => [code, of.get(id)?.[n]])).filter(([a, b]) => a !== b)
+  .sort(([a], [b]) => a[0].localeCompare(b[0]) || a.slice(1) - b.slice(1));
+// ... and those of them that a text speaks of. "as on the Z8 (d19)" is another camera.
+function numbers(x, of) {
+  const said = [say(x.summary), ...lines(x.about).map(a => a.t), ...lines(x.warnings), say(x.stateNote)].join('\n').match(/(?<!Z8 ?[(（])\b[a-g]\d{1,2}\b/g) ?? [];
+  const out = moved(of).filter(([code]) => said.includes(code));
+  return out.length > 0 && h('p', { class: 'box' }, T.numbers(out));
+}
+
+// The page about one feature.
 function details(f, x) {
   const out = [], about = lines(x.about), warn = lines(x.warnings);
   const other = about.length && about !== x.about?.[lang] ? (lang === 'en' ? 'zh-Hans' : 'en') : undefined;
-  if (has(x.stateNote)) out.push(p('p', x.stateNote, { class: 'quiet' }));
-  if (warn.length) out.push(h('div', { class: 'warn' }, h('h4', {}, T.warnings), h('ul', {}, warn.map(w => h('li', {}, neat(w))))));
-  let list = null;
-  for (const a of about) {
-    if (a.k === 'li') {
-      if (!list) out.push(list = h('ul', { lang: other }));
-      list.append(h('li', {}, neat(a.t)));
-    } else { list = null; out.push(h(a.k === 'h' ? 'h4' : 'p', { lang: other }, neat(a.t))); }
-  }
-  if (!about.length && !has(x.summary)) out.push(h('p', {}, T.noText));
+  out.push(h('div', { class: 'head' }, h('h3', { tabindex: -1 }, title(f.id)), onOff(f.id), has(x.summary) && p('p', x.summary), reason(f, x)));
+  const figure = (inside, words, props = {}) => h('figure', props, inside, h('figcaption', { 'data-fig': T.fig }, neat(words)));
   const shots = (x.images ?? []).filter(i => safe(i.url, 'https://raw.githubusercontent.com/'));
-  if (shots.length && single) {
-    out.push(h('div', {}, h('p', { class: 'quiet' }, T.pictures), h('ul', {}, shots.map((i, n) => h('li', {}, link(i.url, say(i.alt) || T.picture(n + 1)))))));
-  } else if (shots.length) {
-    const wrap = h('div', { class: 'shots' }, shots.map((i, n) => {
-      const fig = h('figure', {}, h('img', { src: i.url, alt: say(i.alt) || T.picture(n + 1), decoding: 'async', referrerpolicy: 'no-referrer',
-        onerror: () => { fig.remove(); if (!wrap.childNodes.length) wrap.remove(); } }), say(i.alt) ? h('figcaption', {}, say(i.alt)) : null);
-      return fig;
-    }));
-    out.push(wrap);
+  const pictures = single ? [] : shots.map((i, n) => {
+    const words = say(i.alt) || T.picture(n + 1);
+    const fig = figure(h('img', { src: i.url, alt: words, decoding: 'async', referrerpolicy: 'no-referrer', onerror: () => fig.remove() }), words, { lang: lang === 'zh' && typeof i.alt === 'string' ? 'en' : undefined });
+    return fig;
+  });
+  const used = buttons(f.id, x), back = used.length ? figure(drawing(used), T.buttons(partNames(used))) : null;
+  back?.classList.add('drawing');
+  if (pictures.length) out.push(pictures[0]);
+  if (warn.length) out.push(h('div', { class: 'warn' }, h('h4', {}, T.warnings), warn.length > 1 ? h('ul', {}, warn.map(w => h('li', {}, neat(w)))) : h('p', {}, neat(warn[0]))));
+  out.push(h('div', { class: 'numbers' }, numbers(x, codes(pack, picked))));
+  // a run of list items: steps, a table when every item reads "name: value", or a plain list
+  const run = [], steps = inOrder(f.id, other === 'zh-Hans' ? 'zh' : other ?? lang);
+  let left = steps;
+  const flush = () => {
+    if (!run.length) return;
+    const n = Math.min(left, run.length), first = run.slice(0, n), rest = run.slice(n), pair = /^([^:：.。]{1,34}(?:\([^)]*\))?)[:：] ?(.+)$/s;
+    left -= n;
+    if (first.length) out.push(h('ol', { class: 'inorder', lang: other }, first.map(t => h('li', {}, neat(t)))));
+    if (rest.length > 1 && rest.every(t => pair.test(t))) {
+      out.push(h('ul', { class: 'facts', lang: other }, rest.map(t => { const m = pair.exec(t); return fact(neat(m[1]), neat(m[2])); })));
+    } else if (rest.length) out.push(h('ul', { lang: other }, rest.map(t => h('li', {}, neat(t)))));
+    run.length = 0;
+  };
+  for (const a of about) {
+    if (a.k === 'li') { run.push(a.t); continue; }
+    flush();
+    out.push(h(a.k === 'h' ? 'h4' : 'p', { lang: other }, neat(a.t)));
   }
+  flush();
+  if (!about.length && !has(x.summary)) out.push(h('p', {}, T.noText));
+  if (back) pictures.length ? out.push(back) : out.splice(1, 0, back);   // without a picture the drawing comes first
+  out.push(...pictures.slice(1));
+  if (shots.length && single) out.push(h('div', {}, h('p', { class: 'quiet' }, T.pictures), h('ul', {}, shots.map((i, n) => h('li', {}, link(i.url, say(i.alt) || T.picture(n + 1)))))));
   const mates = (pack.together ?? []).filter(g => g.includes(f.id)).flat().filter(id => id !== f.id);
   const rivals = (pack.conflicts ?? []).filter(g => g.includes(f.id)).flat().filter(id => id !== f.id);
   const users = pack.features.filter(o => o.needs?.includes(f.id) && !mates.includes(o.id)).map(o => o.id);
-  const facts = [[T.needs, (f.needs ?? []).filter(id => !mates.includes(id))], [T.neededBy, users], [T.withs, mates], [T.rivals, rivals]]
-    .filter(([, ids]) => ids.length).map(([k, ids]) => k + T.colon + names([...new Set(ids)]));
-  if (f.settings?.length) facts.push(T.settings + T.colon + f.settings.join(', '));
-  if (f.ownFiles?.length) facts.push(T.ownFiles + T.colon + f.ownFiles.join(', '));
-  if (f.size) facts.push(T.fsize + T.colon + bytes(f.size));
-  if (facts.length) out.push(h('ul', { class: 'quiet' }, facts.map(t => h('li', {}, t))));
-  if (safe(x.guide)) out.push(h('p', {}, link(x.guide, T.guide)));
+  const state = ['camera', 'partly', 'offline'].includes(x.state) ? x.state : 'unknown';
+  const facts = [has(x.where) && fact(T.colMenu, h('span', { class: 'menu-place', lang: x.where[lang]?.length ? undefined : lang === 'en' ? 'zh-Hans' : 'en' }, menu(say(where(x, codes(pack, picked)))))),
+    fact(T.colTest, T.state[state] + (lang === 'zh' ? '。' : '. '), has(x.stateNote) && p('span', x.stateNote)),
+    f.size > 0 && fact(T.fsize, bytes(f.size)),
+    ...[[T.needs, (f.needs ?? []).filter(id => !mates.includes(id))], [T.neededBy, users], [T.withs, mates], [T.rivals, rivals]]
+      .filter(([, ids]) => ids.length).map(([k, ids]) => fact(k, names([...new Set(ids)]))),
+    f.settings?.length > 0 && fact(T.settings, f.settings.join(', ')),
+    f.ownFiles?.length > 0 && fact(T.ownFiles, f.ownFiles.join(', '))];
+  out.push(h('ul', { class: 'facts' }, facts));
+  if (safe(x.guide)) out.push(h('p', {}, link(lang === 'zh' && safe(x.guideZh) || x.guide, T.guide)));
   return out;
 }
 
 function paint() {
+  const out = leftOut(), of = codes(pack, picked), words = query.split(' '), every = t => words.every(w => t.includes(w));
   for (const [id, r] of rows) {
-    r.box.checked = picked.has(id);
+    for (const b of [r.flip, r.panel.querySelector('.switch')]) b?.setAttribute('aria-checked', picked.has(id));
     r.el.classList.toggle('off', !picked.has(id));
-    r.el.hidden = !!query && !r.find.includes(query);
+    r.where(of);
+    r.el.hidden = !every(r.find);
+    r.hit.hidden = !query || every(r.seen);
+    r.hit.textContent = r.hit.hidden ? '' : every(r.text) ? T.inText : T.inOther;
   }
-  let hits = false;
+  let hits = 0;
   for (const g of groups.values()) {
-    const n = g.ids.filter(id => picked.has(id)).length, seen = g.ids.some(id => !rows.get(id).el.hidden);
-    g.count.textContent = T.of(n, g.ids.length);
-    g.n.textContent = T.of(n, g.ids.length);
-    g.el.hidden = g.go.hidden = !seen;
+    const n = g.ids.filter(id => picked.has(id)).length, seen = g.ids.filter(id => !rows.get(id).el.hidden).length;
+    g.count.textContent = query ? T.found(seen) : T.of(n, g.ids.length);
+    g.n.textContent = query ? seen : n < g.ids.length ? T.of(n, g.ids.length) : n;   // only a group with something left out says more
+    g.go.classList.toggle('part', !query && n < g.ids.length);
+    g.go.disabled = g.el.hidden = !seen;   // in the bar every group stays at its place
     for (const b of g.buttons) b.hidden = !!query;   // they would also change rows that are hidden now
-    hits ||= seen;
+    hits += seen;
   }
   $('all').hidden = $('none').hidden = !!query;
-  $('nohits').hidden = hits;
+  $('found').hidden = !query;
+  $('found').textContent = !query ? '' : hits ? T.foundAll(hits) : T.noHits;
+  $('left').hidden = !out.length;
+  $('left').querySelector('.n').textContent = out.length;
+  fill($('left').querySelector('ul'), out.map(id => h('li', {}, h('button', { type: 'button', onclick: () => jump(id) }, title(id)))));
   $('count').textContent = T.count(picked.size, pack.features.length);
-  const size = pack.features.reduce((n, f) => n + (picked.has(f.id) ? f.size ?? 0 : 0), 0);
-  $('size').textContent = size ? T.size(bytes(size)) : '';
+  // the files when their size is known; before a build of parts it is only known for the features
+  const sum = list => list.reduce((n, x) => n + x, 0), ready = pack.prebuilt?.files[pack.prebuilt.switches.map(x => picked.has(x) ? '1' : '0').join('')]?.bytes;
+  const files = result ? sum(result.files.filter(f => !f.info && !f.optional).map(f => f.data.length)) : ready, size = sum(pack.features.map(f => picked.has(f.id) ? f.size ?? 0 : 0));
+  $('size').textContent = files ? T.sizeFiles(bytes(files)) : size ? T.size(bytes(size)) : '';
+  $('dock-model').textContent = T.on(entry.camera, entry.firmware);
   $('build').disabled = busy || !!card?.busy;
-  $('build').textContent = result ? T.again : T.build;
+  $('build').classList.toggle('main', !result);   // once the files are there, saving them is the next step
+  $('build').textContent = busy ? T.building : result ? T.again : T.build;
   fill($('msg-top'), ...note('top'));
+  fill($('msg-all'), ...note('all'));
+  fill($('copy-note'), notes.copy?.() ?? h('p', {}, T.copyNote));
   for (const [id, g] of groups) fill(g.slot, ...note('g:' + id));
   for (const [id, r] of rows) fill(r.slot, ...note(id));
 }
 const note = place => notes[place] ? [h('div', { class: 'note' }, notes[place]())] : [];
+const leftOut = () => [...groups.values()].flatMap(g => g.ids).filter(id => !picked.has(id));
 
-// Shows the new selection and says in place what else has changed.
-function change(next, place, { added = [], removed = [], why = {}, errors = [] } = {}) {
-  const before = picked;
+// goes to the row of a feature and opens it
+function jump(id) {
+  const r = rows.get(id);
+  if (r.el.hidden) { query = $('search').value = ''; paint(); }
+  r.fold(true);
+  look('feature');
+  show(r.more, 'center');
+  r.more.focus({ preventScroll: true });
+}
+
+// Shows the new selection and says in place what else has changed. "head": what has been done, for the buttons that change
+// many at once. "from": gives the button that was pressed, which gets the focus back after Undo.
+function change(next, place, { added = [], removed = [], why = {}, errors = [], head, from } = {}) {
+  const before = picked, code = encode(pack, before);
   picked = next;
   notes = {};
   const on = added.filter(a => a.how !== 'fixed' && !before.has(a.id)), off = removed.filter(id => before.has(id));
   const clash = errors.filter(e => e.conflict);
   if (clash.length) picked = before;
-  if (on.length || off.length || clash.length) {
-    notes[place] = () => clash.length ? [h('p', {}, T.cannot(clash.map(e => names(e.conflict)).join('; ')))] : [
+  const undo = encode(pack, picked) !== code && (() => { change(before, 'top'); from?.().focus(); });
+  if (on.length || off.length || clash.length || head) {
+    notes[place] = () => clash.length ? [h('p', {}, T.cannot(clash.map(e => names(e.conflict)).join(lang === 'zh' ? '；' : '; ')))] : [
+      head && h('p', {}, head()),
       off.length ? h('p', {}, T.alsoOff) : null,
-      off.length ? h('ul', {}, off.map(id => h('li', {}, title(id) + T.colon + reason(why[id])))) : null,
+      off.length ? h('ul', {}, off.map(id => h('li', {}, title(id) + T.colon + cause(why[id])))) : null,
       on.length ? h('p', {}, T.alsoOn) : null,
       on.length ? h('ul', {}, on.map(a => h('li', {}, title(a.id) + T.colon + (a.how === 'together' ? T.whyTogether : T.whyNeededBy)(title(a.because[0]))))) : null,
-      h('button', { type: 'button', class: 'plain', onclick: () => change(before, 'top') }, T.undo)];
+      undo && h('button', { type: 'button', class: 'plain', onclick: undo }, T.undo)];
   }
-  if (result || busy) { result = null; busy = false; turn++; drawResult(true); }
+  const now = encode(pack, picked);
+  if (now !== code) {
+    if (result) kept = { result, code };
+    if (result || busy || failed) { result = failed = null; busy = false; turn++; changed = true; }
+    if (kept?.code === now) { result = kept.result; changed = false; }   // back to the selection these files are for
+  }
+  drawResult();
   remember();
   paint();
-  if (notes[place]) announce([...document.querySelectorAll('.note p, .note li')].map(e => e.textContent).join(' ') + ' ' + $('count').textContent);
+  announce([...document.querySelectorAll('.note:not(#card-slot *) :is(p, li)')].map(e => e.textContent).join(' ') + ' ' + $('count').textContent);
 }
-const reason = w => !w ? T.whyFixed : w.how === 'together' ? T.whyTogether(title(w.because)) : w.how === 'conflict' ? T.whyConflict(title(w.because)) : T.whyNeeds(title(w.because));
+const cause = w => !w ? T.whyFixed : w.how === 'together' ? T.whyTogether(title(w.because)) : w.how === 'conflict' ? T.whyConflict(title(w.because)) : T.whyNeeds(title(w.because));
 
-function toggle(id, on) {
-  const r = on ? tick(pack, picked, id) : untick(pack, picked, id);
-  change(r.picked, id, r);
+function toggle(id) {
+  const r = picked.has(id) ? untick(pack, picked, id) : tick(pack, picked, id);
+  change(r.picked, id, { ...r, from: () => rows.get(id).flip });
+  if (wide.matches) rows.get(id).el.scrollIntoView({ block: 'nearest' });   // what else has changed is said there
 }
 
-function setGroup(id, on) {
-  const ids = groups.get(id).ids, start = all(pack);
+// "All on" and "All off", for a group or for everything. On never switches a feature off: what is off at the start, or cannot
+// be combined with something that is on, stays as it is and is named.
+function setMany(ids, on, place, from) {
+  const start = all(pack), fixed = ids.some(id => always(pack).has(id)), whole = place === 'all';
   let next = picked;
-  const sum = { added: [], removed: [], why: {}, errors: [] };
+  const sum = { added: [], removed: [], why: {}, from };
   if (on) {
-    const r = resolve(pack, new Set([...picked, ...ids.filter(x => start.has(x))]));
-    next = r.picked; sum.added = r.added; sum.errors = r.errors;
+    for (const x of ids) {
+      if (next.has(x) || !start.has(x)) continue;
+      const r = resolve(pack, new Set([...next, x]));
+      if (r.errors.length) continue;
+      next = r.picked;
+      sum.added.push(...r.added.filter(a => !ids.includes(a.id)));
+    }
+    const rest = ids.filter(x => !next.has(x));
+    sum.head = () => (whole ? T.allOn : T.groupOn)(names(rest));
   } else {
+    sum.head = () => (whole ? T.allOff : T.groupOff)(fixed);
     for (const x of ids) {
       const r = untick(pack, next, x);
       next = r.picked;
@@ -302,14 +546,15 @@ function setGroup(id, on) {
       Object.assign(sum.why, r.why);
     }
   }
-  change(next, 'g:' + id, sum);
+  change(next, place, sum);
 }
+const setGroup = (id, on) => setMany(groups.get(id).ids, on, 'g:' + id, () => groups.get(id).buttons[on ? 0 : 1]);
 
 async function copyLink() {
   const url = `${pageUrl()}#${pack.id}=${encode(pack, picked)}`;
   let ok = true;
   try { await navigator.clipboard.writeText(url); } catch { ok = false; }
-  notes = { top: () => [h('p', {}, ok ? T.copied : T.copyFail), ok ? null : h('p', { class: 'mono' }, url)] };
+  notes = { copy: () => [h('p', {}, ok ? T.copied : T.copyFail), ok ? null : h('p', { class: 'mono' }, url)] };
   paint();
   announce(ok ? T.copied : T.copyFail);
 }
@@ -321,7 +566,7 @@ function startWorker() {
 
 // Builds in a worker so that the page stays usable; without a working worker it builds here.
 function make(step, got) {
-  const options = { page: pageUrl(), names: Object.fromEntries(pack.features.map(f => [f.id, texts.features?.[f.id]?.name?.en ?? ''])) };
+  const options = { page: pageUrl(), lang, names: Object.fromEntries(pack.features.map(f => [f.id, title(f.id)])) };   // for BUILD.TXT
   const path = entry.path, load = x => read(path + x, got), my = pack, list = new Set(picked);
   const here = () => build(my, list, load, { ...options, step });
   let w;
@@ -357,34 +602,37 @@ function stepList(names) {
       bar.value = (at + done / total) / keys.length;
     },
     more(name, text) { items[keys.indexOf(name)][1].textContent = `${names[name]} · ${text}`; },
+    rename(now) { names = now; for (const [k, li] of items) li.textContent = names[k]; },   // the counter comes back with the next step
   };
 }
 
 async function run() {
   if (busy) return;
-  const my = ++turn, steps = stepList(T.steps);
-  busy = true; result = null; notes = {};
+  const my = ++turn, code = encode(pack, picked), list = steps = stepList(T.steps);
+  busy = true; result = kept = failed = null; changed = false; notes = {};
   paint();
-  fill($('result'), steps.el);
-  show($('h-build'));
+  fill($('result'), list.el);
+  look('files');
+  if (!wide.matches) show($('h-build'));
   announce(T.steps.load);
   try {
-    const r = await make((...a) => my === turn && steps.step(...a), n => my === turn && steps.more('load', bytes(n)));
+    const r = await make((...a) => my === turn && list.step(...a), n => my === turn && list.more('load', bytes(n)));
     if (my !== turn) return;
     busy = false;
     result = { ...r, count: picked.size, total: pack.features.length };
+    kept = { result, code };
     drawResult();
     paint();
-    $('done').focus({ preventScroll: true });
-    show($('h-build'));
-    announce(`${T.done}. ${T.idLabel} ${r.buildId}`);
+    if (view === 'files' || !wide.matches) $('done').focus({ preventScroll: true });
+    if (!wide.matches) show($('h-build'));
+    announce(`${T.done}. ${r.official ? `${T.version} ${pack.source.version}` : `${T.idLabel} ${r.buildId}`}`);
   } catch (e) {
     if (my !== turn) return;
     busy = false;
-    const words = T.err[e.code] ?? T.err.other;
-    fill($('result'), h('div', { class: 'box strong', role: 'alert' }, h('p', {}, words(e.detail || e.message)),
-      h('button', { type: 'button', onclick: run }, T.retry)));
+    failed = e;
+    drawResult();
     paint();
+    if (view === 'files' || !wide.matches) keepFocus($('result').querySelector('button'));
   }
 }
 
@@ -397,79 +645,108 @@ function save(name, data, type = 'application/octet-stream') {
   setTimeout(() => URL.revokeObjectURL(url), 120000);
 }
 
-function drawResult(changed) {
+function drawResult() {
   if (card?.busy) return;   // toCard() calls again when it is done
+  if (card) drawCard(card);
+  if (failed) {
+    fill($('result'), h('div', { class: 'box', role: 'alert' }, h('p', {}, (T.err[failed.code] ?? T.err.other)(failed.detail || failed.message)),
+      h('button', { type: 'button', onclick: run }, T.retry)));
+    return;
+  }
+  const own = encode(pack, picked) !== '', todo = say(pack.install), guide = hostGuide(pack.host);
+  const install = left => [h('h3', {}, T.install),
+    h('p', {}, T.hostTitle(brief(say(pack.host?.needs))) + (lang === 'zh' ? '。' : '. '), guide),
+    left && h('p', { class: 'box' }, T.buttonNote),
+    Array.isArray(todo) && h('ol', { class: 'inorder' }, todo.map(t => h('li', {}, t))),
+    moved(codes(pack, picked)) && h('p', { class: 'quiet' }, T.numbersMove)];
+  // what is off at the start has a reason, for example that it needs another camera host
+  const risky = pack.features.filter(f => f.default === false && picked.has(f.id)).map(f => [title(f.id), texts.features?.[f.id]?.warnings]).filter(([, w]) => lines(w).length)
+    .map(([name, w]) => h('p', { class: 'box' }, h('b', {}, name + T.colon), h('span', { lang: w[lang]?.length ? undefined : lang === 'en' ? 'zh-Hans' : 'en' }, neat(lines(w)[0]))));
   if (!result) {
-    const full = encode(pack, picked) === '' && pack.official && pack.kind === 'link';
-    fill($('result'), h('p', {}, changed ? T.changed : full ? T.readyAll(pack.source.released) : T.ready0), changed && card?.slot);
+    const full = !own && pack.official && pack.kind === 'link';
+    fill($('result'), h('p', {}, changed ? T.changed : full ? T.readyAll(pack.source.released) : T.ready0), changed && !card?.asks && card?.slot, risky, install(own));
     return;
   }
   const r = result, need = r.files.filter(f => !f.info && !f.optional), extra = r.files.filter(f => f.optional), info = r.files.filter(f => f.info);
-  if (card?.of !== r) card = { of: r, slot: h('div', { class: 'slot', id: 'card-slot' }) };
-  const canWrite = typeof globalThis.showDirectoryPicker === 'function';
+  if (card?.of !== r) card = { of: r, pack, slot: h('div', { class: 'slot', id: 'card-slot' }) };
+  const canWrite = typeof globalThis.showDirectoryPicker === 'function', out = leftOut();
   const each = async e => {
     const b = e.currentTarget;
     b.disabled = true;   // one after the other, otherwise browsers drop some of them
     for (const f of need) { save(f.name, f.data); await new Promise(ok => setTimeout(ok, 700)); }
     b.disabled = false;
   };
-  const steps = say(pack.install);
   const line = f => {
     const at = f.name.lastIndexOf('/');
-    return h('li', {}, h('div', {}, h('b', { class: 'mono' }, f.name.slice(at + 1)),
-      h('span', { class: 'quiet' }, bytes(f.data.length), at > 0 ? `, ${T.inFolder(f.name.slice(0, at))}` : '')),
-    h('button', { type: 'button', 'aria-label': T.saveName(f.name), onclick: () => save(f.name, f.data) }, T.saveOne));
+    return h('li', {}, h('b', { class: 'mono' }, f.name.slice(at + 1)), ' ',
+      h('span', { class: 'size' }, bytes(f.data.length), at > 0 && !f.info ? `${lang === 'zh' ? '，' : ', '}${T.inFolder(f.name.slice(0, at))}` : ''),
+      h('button', { type: 'button', class: 'plain', 'aria-label': T.saveName(f.name), onclick: () => save(f.name, f.data) }, T.saveOne));
   };
+  const table = list => [h('div', { class: 'heads', 'aria-hidden': 'true' }, h('span', {}, T.file), h('span', {}, T.colSize)), h('ul', { class: 'files' }, list.map(line))];
   fill($('result'),
-    h('h3', { id: 'done', tabindex: -1 }, T.done),
-    h('dl', { class: 'id' },
-      h('dt', {}, T.what), h('dd', {}, r.official ? T.kindAll(r.released) : T.kindOwn(r.count, r.total)),
-      h('dt', {}, T.idLabel), h('dd', { class: 'mono' }, r.buildId)),
+    h('p', { id: 'done', tabindex: -1 }, T.done + (lang === 'zh' ? '。' : '.')),
+    h('ul', { class: 'id facts' }, fact(T.what, r.official ? T.kindAll(r.released) : T.kindOwn(r.count, r.total)),
+      // the project's own files do not hold the build id, and without a marker the camera shows none
+      r.official ? fact(T.version, pack.source.version) : fact(T.idLabel, h('span', { class: 'mono' }, r.buildId), !pack.link?.marker && ` (${T.inBuildTxt})`),
+      barred.matches && out.length > 0 && fact(T.leftOut, names(out, 4, T.moreLeft))),
+    !r.official && h('p', { class: 'quiet' }, T.notTried),
+    risky,
     h('div', { class: 'actions' },
       canWrite && h('button', { type: 'button', class: 'main', id: 'to-card', onclick: () => toCard() }, T.toCard),
       h('button', { type: 'button', class: canWrite ? '' : 'main', onclick: each }, T.toFiles(need.length)),
       h('button', { type: 'button', onclick: () => save(`${pack.id}-${r.buildId}.zip`, zip(r.files), 'application/zip') }, T.toZip)),
     card.slot,
     canWrite && h('p', { class: 'quiet' }, T.cardHint),
-    h('p', { class: 'quiet' }, T.phoneHint(need[0].name)),
-    h('h3', {}, T.needed), h('p', {}, T.neededNote(need.length)),
-    h('ul', { class: 'files' }, need.map(line)),
-    extra.length > 0 && [h('h3', {}, T.extra), h('p', {}, T.extraNote), h('ul', { class: 'files' }, extra.map(line))],
-    h('details', {}, h('summary', {}, T.info(info.length)), h('p', {}, T.infoNote), h('ul', { class: 'files' }, info.map(line))),
-    h('h3', {}, T.install),
-    h('p', {}, T.hostTitle(brief(pack.host?.needs)) + (lang === 'zh' ? '。' : '. '), safe(pack.host?.guide) && link(pack.host.guide, T.hostGuide)),
-    !r.official && h('p', { class: 'box' }, T.buttonNote),
-    Array.isArray(steps) && h('ol', { class: 'install' }, steps.map(t => h('li', {}, t))));
+    !barred.matches && out.length > 0 && h('ul', { class: 'facts' }, fact(T.leftOut, names(out, 12))),
+    table(need),
+    h('p', {}, T.neededNote(need.length)),
+    h('p', { class: 'quiet' }, T.phoneHint(need[0].name, need.length > 1)),
+    install(!r.official),
+    extra.length > 0 && [h('h3', {}, T.extra), h('p', {}, T.extraNote(canWrite)), table(extra)],
+    h('details', {}, h('summary', {}, T.info(info.length)), h('p', {}, T.infoNote(canWrite)), h('ul', { class: 'files' }, info.map(line))));
+}
+
+const drawCard = c => c.busy ? c.steps?.rename(T.cardSteps) : fill(c.slot, c.say && h('div', { class: 'note', role: 'alert', tabindex: -1 }, c.say()));
+async function onCard(dir, path) {
+  const parts = path.split('/'), name = parts.pop();
+  try { for (const x of parts) dir = await dir.getDirectoryHandle(x); await dir.getFileHandle(name); return true; } catch { return false; }
 }
 
 async function toCard(dir, anyway) {
-  const c = card, r = c.of, box = (...kids) => fill(c.slot, h('div', { class: 'note', role: 'alert' }, ...kids));
+  const c = card, r = c.of, box = (say, asks = false) => Object.assign(c, { say, asks });
   const button = (text, go) => h('button', { type: 'button', onclick: go }, text);
   if (c.busy) return;
   c.busy = true;
-  $('to-card').disabled = $('build').disabled = true;
+  for (const b of [$('to-card'), $('build')]) if (b) b.disabled = true;
   try {
     try { dir ??= await showDirectoryPicker({ id: 'card', mode: 'readwrite' }); } catch (e) {
       if (e.name === 'AbortError') return;   // the person closed the dialog
       throw e;
     }
     if (!anyway && !await looksLikeCard(dir)) {
-      box(h('p', {}, T.cardAsk(dir.name)), h('div', { class: 'actions' }, button(T.cardOther, () => toCard()), button(T.cardAnyway, () => toCard(dir, true))));
+      box(() => [h('p', {}, T.cardAsk(dir.name)), h('div', { class: 'actions' }, button(T.cardOther, () => toCard()), button(T.cardAnyway, () => toCard(dir, true)))], true);
       return;
     }
     if (!c.dir || !await dir.isSameEntry?.(c.dir)) Object.assign(c, { dir, job: newJob() });
-    const steps = stepList(T.cardSteps);
-    fill(c.slot, h('div', { class: 'note' }, steps.el));
-    const { backup, skipped } = await saveToCard(dir, r.files, steps.step, c.job);
+    c.steps = stepList(T.cardSteps);
+    fill(c.slot, h('div', { class: 'note' }, c.steps.el));
+    const { backup, skipped } = await saveToCard(dir, r.files, c.steps.step, c.job);
     c.dir = null;   // done; another click starts a new job
-    box(h('p', {}, T.cardDone(dir.name)), backup && h('p', {}, T.cardBackup(backup)), skipped.length > 0 && h('p', {}, T.cardSkipped(skipped.join(', '))));
+    // files of the camera software that only another build has; sounds may be the person's own
+    const made = new Set(r.files.map(f => f.name)), old = [], p = c.pack;
+    for (const n of new Set([...Object.keys(p.official ?? {}), ...Object.keys(p.link?.images ?? {}), ...(p.card ?? []).filter(x => !x.info && !x.optional).map(x => x.name)])) {
+      if (!made.has(n) && await onCard(dir, n)) old.push(n);
+    }
+    box(() => [h('p', {}, T.cardDone(dir.name)), backup && h('p', {}, T.cardBackup(backup)), skipped.length > 0 && h('p', {}, T.cardSkipped(skipped.join(', '))),
+      old.length > 0 && h('p', {}, T.cardOld(old.join(', '), old.length))]);
   } catch (e) {
-    box(h('p', {}, e.code === 'compare' ? T.cardBad(e.message) : T.cardFail(e.message)), e.backup && h('p', {}, T.cardBackup(e.backup)),
-      button(T.retry, () => toCard(dir, true)));
+    box(() => [h('p', {}, e.code === 'compare' ? T.cardBad(e.message) : T.cardFail(e.message)), e.backup && h('p', {}, T.cardBackup(e.backup)),
+      h('div', { class: 'actions' }, button(T.retry, () => toCard(dir, true)))]);
   } finally {
-    c.busy = false;
-    drawResult(true);   // the language or the selection may have changed meanwhile
+    c.busy = false; c.steps = null;
+    drawResult();   // the language or the selection may have changed meanwhile
     paint();
+    keepFocus(c.say ? c.slot.firstChild : $('to-card'));
   }
 }
 addEventListener('beforeunload', e => { if (card?.busy) e.preventDefault(); });
@@ -479,22 +756,38 @@ function draw() {
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
   document.title = T.title;
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  $('foot2').textContent = single ? T.foot2Single : T.foot2;
+  $('lang').setAttribute('aria-checked', lang === 'zh');
   $('search').placeholder = T.search;
   $('jump').setAttribute('aria-label', T.jump);
-  $('copy').hidden = single && !single.home;
-  drawTheme();
+  $('tabs').setAttribute('aria-label', T.views);
+  document.querySelector('#view-camera figcaption').dataset.fig = T.fig;
+  letter($('back'));
+  $('copy').parentNode.hidden = single && !single.home;
+  $('cameras').setAttribute('aria-label', T.step1);
   if (index) drawCameras();
-  if (!pack || pack.id !== entry?.id) return;
+  drawChosen();
+  $('skip').hidden = !pack || pack.id !== entry?.id;
+  if ($('skip').hidden) return place();
+  // the other language has longer or shorter lines: what is at the top of the window stays there
+  const top = [...rows].find(([, r]) => !r.el.hidden && r.el.getBoundingClientRect().bottom > 120), at = scrollY > 0 && top?.[1].el.getBoundingClientRect().top, side = $('plate').scrollTop;
   drawAbout(); drawFeatures(); paint();
-  if (!busy) drawResult();
+  busy ? steps.rename(T.steps) : drawResult();
+  if (card?.busy) drawCard(card);
   $('work').hidden = false;
+  place();
+  if (at && rows.has(top[0])) scrollBy({ top: rows.get(top[0]).el.getBoundingClientRect().top - at, behavior: 'instant' });
+  $('plate').scrollTop = side;
+  spy();
 }
 
-const dark = () => (document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-function drawTheme() {
-  $('theme').textContent = dark() ? T.light : T.dark;
-  $('theme').title = T.theme;
+// marks the group in the bar that is on the screen, or the one just asked for (the last ones cannot reach the top)
+function spy() {
+  if ($('work').hidden) return;
+  let now = null;
+  for (const g of groups.values()) if (!g.el.hidden && (now === null || g.el.getBoundingClientRect().top < 160)) now = g;
+  if (groups.has(asked) && !groups.get(asked).el.hidden) now = groups.get(asked);
+  for (const g of groups.values()) g === now ? g.go.setAttribute('aria-current', 'true') : g.go.removeAttribute('aria-current');
 }
 
 // #<pack id>=<ids left out>
@@ -514,19 +807,53 @@ async function start() {
   }
   const want = fromLink(), found = index.packs.find(x => x.id === (want?.id ?? store.get('camera')));
   if (found) entry = found;
+  unfold(!found);
   drawCameras();
+  $('elsewhere').open = !found && wide.matches;   // there is room for it on the first page
   if (found) await choose(found, want?.code);
-  else if (want) fill($('about-pack'), h('p', { class: 'box strong' }, T.linkPack(want.id.slice(0, 60))));
+  else if (want) lost(want.id);
 }
 
-if (store.get('theme')) document.documentElement.dataset.theme = store.get('theme');
-for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; T = TEXT[lang]; store.set('lang', lang); draw(); });
-$('theme').addEventListener('click', () => { const v = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = v; store.set('theme', v); drawTheme(); });
-$('search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); paint(); });
-$('all').addEventListener('click', () => change(all(pack), 'top'));
-$('none').addEventListener('click', () => change(new Set(always(pack)), 'top'));
+$('lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; T = TEXT[lang]; store.set('lang', lang); draw(); });
+const toList = () => $('features').querySelector('.feature:not([hidden]) .name')?.focus();
+$('skip').addEventListener('click', toList);
+$('search').addEventListener('keydown', e => {
+  if (e.isComposing || (e.key !== 'ArrowDown' && e.key !== 'Enter')) return;   // Enter also ends the typing of Chinese
+  e.preventDefault();
+  toList();
+});
+$('search').addEventListener('input', e => {
+  query = flat(e.target.value).trim();
+  paint();
+  announce($('found').textContent);
+  const top = $('list').getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight / 2) $('list').scrollIntoView();   // the hits are where one looks
+  spy();
+});
+$('change').addEventListener('click', () => unfold($('choice').hidden));
+const foldLeft = on => { $('left-list').hidden = !on; $('left-fold').setAttribute('aria-expanded', on); };
+$('left-fold').addEventListener('click', () => foldLeft($('left-list').hidden));
+foldLeft(barred.matches);
+$('all').addEventListener('click', () => setMany(pack.features.map(f => f.id), true, 'all', () => $('all')));
+$('none').addEventListener('click', () => setMany(pack.features.map(f => f.id), false, 'all', () => $('none')));
 $('copy').addEventListener('click', copyLink);
 $('build').addEventListener('click', run);
-addEventListener('hashchange', () => { const want = fromLink(), x = index?.packs.find(e => e.id === want?.id); if (x) choose(x, want.code); });
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => look(b.dataset.view));
+for (const m of [wide, barred]) m.addEventListener('change', () => { if (!$('work').hidden) { drawAbout(); if (!busy) drawResult(); } place(); });
+addEventListener('scroll', spy, { passive: true });
+for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(type, () => { asked = null; }, { passive: true });
+// up and down in the list, as in other programs; Escape goes back from the text to the list
+$('features').addEventListener('keydown', e => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key], el = e.target.closest?.('.feature');
+  if (!step || !el || e.altKey || e.ctrlKey || e.metaKey || !e.target.matches('.name, .switch')) return;
+  const flips = e.target.matches('.switch'), list = [...rows.values()].filter(r => !r.el.hidden && !(flips && r.flip.disabled));
+  const next = list[list.findIndex(r => r.el === el) + step];
+  if (!next) return;
+  e.preventDefault();
+  if (flips) next.flip.focus();
+  else { next.more.focus(); if (wide.matches) { next.fold(true); look('feature'); } }
+});
+$('view-feature').addEventListener('keydown', e => { if (e.key === 'Escape') rows.get([...open].at(-1))?.more.focus(); });
+addEventListener('hashchange', () => { const want = fromLink(), x = index?.packs.find(e => e.id === want?.id); if (x) choose(x, want.code); else if (want && index) lost(want.id); });
 draw();
 start();

@@ -53,6 +53,12 @@ def pack_gz(path, data):
     return hashlib.sha256(data).hexdigest()
 
 
+def card_file(out, name, data, **more):
+    file = 'files/' + name.split('/')[-1]
+    write(out / file, data)
+    return {'name': name, 'file': file, 'sha256': hashlib.sha256(data).hexdigest(), **more}
+
+
 def link_pack(clang):
     out, blob, index = OUT / 'demo-link', b'', []
     with tempfile.TemporaryDirectory() as tmp:
@@ -81,9 +87,9 @@ def link_pack(clang):
         'features': [{'id': i, 'needs': [], 'size': 1200 + 100 * n, 'settings': [], **extra.get(i, {})} for n, i in enumerate(ids)],
         'together': [['demo_red', 'demo_blue']], 'conflicts': [['demo_night', 'demo_day']],
         'start': 'DEMOMAIN.BIN',
-        'card': [{'name': 'DEMO.WAV', 'file': 'files/DEMO.WAV', 'when': ['demo_clock', 'demo_grid']},
-                 {'name': 'SOUNDS/RED.WAV', 'file': 'files/RED.WAV', 'when': ['demo_red'], 'optional': True},
-                 {'name': 'LICENCE.TXT', 'file': 'files/LICENCE.TXT', 'info': True}],
+        'card': [card_file(out, 'DEMO.WAV', b'demo sound\n', when=['demo_clock', 'demo_grid']),
+                 card_file(out, 'SOUNDS/RED.WAV', b'red sound\n', when=['demo_red'], optional=True),
+                 card_file(out, 'LICENCE.TXT', b'MIT, made up for the tests.\n', info=True)],
         'official': {'DEMOMAIN.BIN': {'file': 'official/DEMOMAIN.BIN.gz', 'sha256': pack_gz(out / 'official/DEMOMAIN.BIN.gz', release)}},
         'link': {'objects': 'objects.bin.gz', 'sha256': pack_gz(out / 'objects.bin.gz', blob), 'index': index,
                  'marker': {'text': '@@BUILD@@', 'encodings': ['ascii']},
@@ -91,9 +97,6 @@ def link_pack(clang):
                      'magic': 'DEMO', 'target': 24117362, 'entry': 'demo_main', 'marked': True, 'defines': {},
                      'units': [{'name': n, 'obj': i} for i, n in enumerate(names)], 'core': [0],
                      'features': {f: [i + 1] for i, f in enumerate(ids)}, 'absent': {}, 'empty': {'size': 8}, 'zero': {}}}}})
-    write(out / 'files/DEMO.WAV', b'demo sound\n')
-    write(out / 'files/RED.WAV', b'red sound\n')
-    write(out / 'files/LICENCE.TXT', b'MIT, made up for the tests.\n')
     pic = 'https://raw.githubusercontent.com/example/demo-one/' + '1' * 40 + '/grid.png'
 
     def text(group, name, zh, state, **more):
@@ -129,6 +132,7 @@ def ready_pack():
                      {'id': 'two_sound', 'needs': ['two_base'], 'size': 300}, {'id': 'two_light', 'needs': [], 'size': 500}],
         'together': [], 'conflicts': [], 'start': 'DEMOAPP.BIN', 'card': [],
         'prebuilt': {'name': 'DEMOAPP.BIN', 'switches': ['two_sound', 'two_light'], 'files': files}})
+    dump(out / 'texts.json', {'format': 1, 'groups': [], 'features': {}})   # a page without words about a feature shows its id
 
 
 if __name__ == '__main__':

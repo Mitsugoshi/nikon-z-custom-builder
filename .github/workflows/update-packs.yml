@@ -119,6 +119,7 @@ jobs:
       - name: Test everything
         env:
           NEED_BROWSER: '1'
+          ONE_LANGUAGE_OK: '1'   # new texts without a translation are listed in the pull request
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
@@ -140,7 +141,7 @@ jobs:
             echo "- All tests passed. They run on a computer, not on a camera."
             echo "- This pull request shows no checks of its own, because GitHub does not start them for pull requests opened by a workflow. Close and reopen it to run them."
             echo
-            echo "Please look at the new and changed texts before you merge."
+            echo "Please look at the new and changed texts before you merge. Lines with \"is not in\" are texts without a translation: put them into tools/translations.json and make the texts again, or the checks fail after the merge."
             echo
             echo '```'
             tail -n 60 "$RUNNER_TEMP/texts.log" | tr -d '`@'   # words from the other project

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Pack + selection -> the files for the memory card.
 import { linkImage } from './link.js';
+import { codes, shifted } from './menu.js';
 import { all, encode, resolve } from './select.js';
 import { sha256 } from './sha256.js';
 
@@ -25,8 +26,9 @@ export async function buildId(pack, picked) {
 }
 
 // read(path in the pack) -> Promise<Uint8Array>
-// options.step(name, done, total): "check" | "load" | "join" | "verify"; options.names: {id: name}; options.page: address of the page
-export async function build(pack, picked, read, { step = () => {}, names = {}, page = '' } = {}) {
+// options.step(name, done, total): "check" | "load" | "join" | "verify"; options.page: address of the page;
+// options.names: {id: name} and options.lang ("en" or "zh") for BUILD.TXT
+export async function build(pack, picked, read, { step = () => {}, names = {}, page = '', lang = 'en' } = {}) {
   const say = async (...a) => { step(...a); await new Promise(r => setTimeout(r)); };   // lets the page draw
   await say('check', 0, 1);
   const chosen = resolve(pack, picked), base = all(pack);
@@ -54,7 +56,7 @@ export async function build(pack, picked, read, { step = () => {}, names = {}, p
   const load = async ({ file, sha256: sum }) => {
     await say('load', loaded++, total);
     const data = await gunzip(await read(file));
-    if (sum && await sha256(data) !== sum) throw new BuildError('checksum', file);
+    if (await sha256(data) !== sum) throw new BuildError('checksum', file);
     return data;
   };
   const files = [], put = (name, data, { info, optional } = {}) =>
@@ -82,29 +84,72 @@ export async function build(pack, picked, read, { step = () => {}, names = {}, p
     const data = enc.encode(text);
     files.push({ name: INFO + name, data, info: true, sha256: await sha256(data) });
   };
-  await note('BUILD.TXT', describe(pack, picked, { id, official, names, page }));
+  await note('BUILD.TXT', describe(pack, picked, { id, official, names, page, lang, words: WORDS[lang] ?? WORDS.en }));
   await note('SHA256SUMS', files.map(f => `${f.sha256}  ${f.name}\n`).join(''));
   return { official, released: official && !!pack.source.released, buildId: id, files };
 }
 
-function describe(pack, picked, { id, official, names, page }) {
-  const s = pack.source, line = (k, v) => v ? `${k.padEnd(12)}${v}` : null;
+const span = ([a, b], to) => a === b ? a : `${a}${to}${b}`;
+const WORDS = {
+  en: {
+    title: 'Nikon Z custom builder (unofficial, not from Nikon)',
+    camera: 'Camera', project: 'Project', commit: 'Commit', source: 'Source', licence: 'Licence', host: 'Camera host', id: 'Build id', files: 'Files', selection: 'Selection',
+    line: (k, v) => k.padEnd(12) + v,
+    model: p => `${p.camera}, firmware ${p.firmware}`,
+    released: "the project's own release files, unchanged",
+    full: "the full build of this version, made from the project's source code",
+    custom: (n, of) => `custom selection, ${n} of ${of} features`,
+    together: 'The files of one build belong together. Do not mix them with files of another build.',
+    check: command => `To check them, open the root of the card and run: ${command}`,
+    inside: n => `Features in this build (${n})`, left: n => `Left out (${n})`, none: 'none',
+    numbers: 'Numbers in Custom Settings',
+    moved: ({ from, to }) => `Nikon's own ${span(from, ' to ')} ${from[0] === from[1] ? 'is' : 'are'} ${span(to, ' to ')} in this build.`,
+    guide: 'They close up when a feature is left out, so a guide can show other numbers.',
+  },
+  zh: {
+    title: 'Nikon Z 功能定制（非官方，与尼康无关）',
+    camera: '相机', project: '项目', commit: '提交', source: '来源', licence: '许可证', host: '相机宿主固件', id: '生成编号', files: '文件', selection: '功能选择',
+    line: (k, v) => `${k}：${v}`,
+    model: p => `${p.camera}，固件 ${p.firmware}`,
+    released: '项目发布的原文件，未作改动',
+    full: '该版本的完整构建，由项目源代码编译',
+    custom: (n, of) => `自选功能，${of} 项中的 ${n} 项`,
+    together: '同一次生成的文件必须成套使用，请勿与其他版本或另一次生成的文件混用。',
+    check: command => `如需校验，请在存储卡根目录运行：${command}`,
+    inside: n => `包含的功能（${n}）`, left: n => `未选的功能（${n}）`, none: '无',
+    numbers: '自定义设定中的编号',
+    moved: ({ from, to }) => `原厂的 ${span(from, ' 至 ')} 在此版本中为 ${span(to, ' 至 ')}。`,
+    guide: '去掉某项功能后，后面的编号会依次前移，因此可能与说明文档中的编号不同。',
+  },
+};
+
+function describe(pack, picked, { id, official, names, page, words: w, lang }) {
+  const s = pack.source, line = (k, v) => v ? w.line(w[k], v) : null;
   const list = features => features.map(f => `  ${f.id}${names[f.id] ? '  ' + names[f.id] : ''}`);
   const inside = pack.features.filter(f => picked.has(f.id)), left = pack.features.filter(f => !picked.has(f.id));
   return [
-    'Nikon Z custom builder (unofficial, not from Nikon)', '',
-    line('Camera', `${pack.camera}, firmware ${pack.firmware}`),
-    line('Project', `${s.name} ${s.version}`),
-    line('Commit', s.commit),
-    line('Source', s.url),
-    line('Licence', s.licence),
-    line('Camera host', pack.host?.needs),
-    line('Build id', id),
-    line('Files', official ? (s.released ? "the project's own release files, unchanged" : "the full build of this version, made from the project's source code") : `custom selection, ${inside.length} of ${pack.features.length} features`),
-    line('Selection', `${page}#${pack.id}=${encode(pack, picked)}`), '',
-    'The files of one build belong together. Do not mix them with files of another build.',
-    `To check them, open the root of the card and run: sha256sum -c ${INFO}SHA256SUMS`, '',
-    `Features in this build (${inside.length})`, ...list(inside), '',
-    `Left out (${left.length})`, ...(left.length ? list(left) : ['  none']), '',
+    w.title, '',
+    line('camera', w.model(pack)),
+    line('project', `${s.name} ${s.version}`),
+    line('commit', s.commit),
+    line('source', s.url),
+    line('licence', s.licence),
+    line('host', pack.host?.needs?.[lang] ?? pack.host?.needs?.en ?? pack.host?.needs),
+    line('id', id),
+    line('files', official ? (s.released ? w.released : w.full) : w.custom(inside.length, pack.features.length)),
+    line('selection', `${page}#${pack.id}=${encode(pack, picked)}`), '',
+    w.together,
+    w.check(`sha256sum -c ${INFO}SHA256SUMS`), '',
+    w.inside(inside.length), ...list(inside), '',
+    ...numbers(pack, picked, names, w),
+    w.left(left.length), ...(left.length ? list(left) : ['  ' + w.none]), '',
   ].filter(x => x !== null).join('\n');
+}
+
+// The rows of the camera's Custom Settings that this build adds or moves.
+function numbers(pack, picked, names, w) {
+  const rows = [...codes(pack, picked)].map(([id, list]) => [list.join(', '), names[id] ?? id]);
+  if (!rows.length) return [];
+  rows.sort(([a], [b]) => a[0].localeCompare(b[0]) || parseInt(a.slice(1)) - parseInt(b.slice(1)));
+  return [w.numbers, ...rows.map(([code, name]) => `  ${code.padEnd(4)} ${name}`), ...shifted(pack, picked).map(x => '  ' + w.moved(x)), '  ' + w.guide, ''];
 }

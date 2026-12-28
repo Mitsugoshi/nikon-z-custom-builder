@@ -30,7 +30,7 @@ test('SHA-256 without the browser gives the same result', async () => {
   }
 });
 
-test('everything ticked: the release files, unchanged', async () => {
+test('everything on: the release files, unchanged', async () => {
   const { pack, read, log } = load('fixtures/packs/demo-link/');
   const r = await build(pack, all(pack), read, { names: { demo_grid: 'Grid' }, page: 'https://example.org/' });
   assert.equal(r.official, true);
@@ -90,6 +90,9 @@ test('damaged, missing and impossible input is refused', async () => {
   await assert.rejects(build({ ...pack, prebuilt: { ...pack.prebuilt, files: {} } }, all(pack), read), { code: 'variant' });
   await assert.rejects(build(pack, new Set(['nope']), read), { code: 'selection' });
   const demo = load('fixtures/packs/demo-link/');
+  for (const c of demo.pack.card) await assert.rejects(build(demo.pack, resolve(demo.pack, new Set(c.when ?? [])).picked, async p => p === c.file ? new Uint8Array([1]) : demo.read(p)), { code: 'checksum', detail: c.file });
+  const { sha256: _, ...bare } = demo.pack.card.find(c => !c.when);   // a file nobody can check is not given out either
+  await assert.rejects(build({ ...demo.pack, card: [bare] }, always(demo.pack), demo.read), { code: 'checksum' });
   await assert.rejects(build(demo.pack, new Set(['demo_night', 'demo_day']), demo.read), { code: 'selection' });
 });
 

@@ -2,16 +2,16 @@ Z7APP.BIN: licences and credits
 
 Compiled from tylermcm/nikon-z7-extensions, commit 510c6a56f134f5fe7e524d4eed0c5f38fc2696b0,
 https://github.com/tylermcm/nikon-z7-extensions
-Changes: only switches that leave features out (tools/patches/z7 of the custom builder). With nothing left out the
-file is byte-identical to the project's own build. It holds no Nikon code or firmware.
+Changes: only switches that leave features out, and menu numbers that close up then (tools/patches/z7 of the custom
+builder). With nothing left out the file is byte-identical to the project's own build. It holds no Nikon code or firmware.
 Not an official release of Nikon, tylermcm, JKWTCN or WonderLantern. No warranty. Read the project's risk notice:
 https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/RISK_NOTICE.md
 
 Everything in the file is under the MIT licence:
 - Copyright (c) 2026 JKWTCN (JKWTCN/z7ii-extensions: module format, custom DISP pages, histogram and battery drawing,
   photo highlights, designs of pixel shift, composition reference and more)
-- Copyright (c) 2026 WonderLantern (WonderLantern/wonder-lantern-z7: a15, d13, f8, f9, f10, Type A horizon, compact
-  histogram, red battery)
+- Copyright (c) 2026 WonderLantern (WonderLantern/wonder-lantern-z7: Wide-area AF detection, Focal length display,
+  Auto ISO double-press, Custom AF-ON function, Sub-selector navigation, Type A horizon, compact histogram, red battery)
 - Copyright (c) 2026 Nikon Z7 Extensions contributors, formerly WonderLanternZ7 contributors
 Details: https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/CREDITS.md
          https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/z7-native-modules/NOTICE.md
