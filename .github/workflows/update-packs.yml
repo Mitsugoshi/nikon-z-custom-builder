@@ -1,0 +1,187 @@
+# SPDX-License-Identifier: MIT
+# Looks for a new release of JKWTCN/z7ii-extensions, makes and tests its pack and proposes it as a pull request.
+# Nothing is published here: the page only changes when a person merges the pull request.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Look for new releases
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (empty = the latest release)
+        default: ''
+      again:
+        description: Make the pack again even if this version is already there
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash   # with pipefail
+
+concurrency: update-packs
+
+env:
+  PROJECT: JKWTCN/z7ii-extensions
+  PACK: z7ii-upstream
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.find.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ inputs.tag }}
+          AGAIN: ${{ inputs.again }}
+        run: |
+          have=$(jq -r .source.version "packs/$PACK/pack.json")
+          tag=${WANTED:-$(gh api "repos/$PROJECT/releases/latest" --jq .tag_name)}
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "::error::unexpected tag"; exit 1; }
+          echo "pack: $have, release: $tag"
+          if [[ "$AGAIN" != true ]]; then
+            [[ "$tag" != "$have" ]] || exit 0
+            if gh api "repos/$GITHUB_REPOSITORY/branches/pack-$PACK-$tag" --silent 2>/dev/null; then
+              echo "There is already a branch for $tag."
+              exit 0
+            fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  # Runs scripts of the camera project, so this job has no right to write anything.
+  make:
+    needs: look
+    if: needs.look.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TAG: ${{ needs.look.outputs.tag }}
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install clang and ld.lld 20
+        run: |
+          # apt.llvm.org has 20.1.8, which is known to give the release bytes; Ubuntu's own 20.1.2 is only the second choice
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+          sudo apt-get update -q
+          sudo apt-get install -y -q clang-20 lld-20 llvm-20
+          mkdir -p "$RUNNER_TEMP/bin"
+          for tool in clang ld.lld llvm-objcopy llvm-readelf llvm-nm; do ln -s "/usr/bin/$tool-20" "$RUNNER_TEMP/bin/$tool"; done
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/clang" --version
+      - id: source
+        name: Get the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 --branch "$TAG" "https://github.com/$PROJECT.git" "$RUNNER_TEMP/source"
+          commit=$(git -C "$RUNNER_TEMP/source" rev-parse HEAD)
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          test "$(cat "$RUNNER_TEMP/source/releases/latest/VERSION")" = "$TAG"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          gh release download "$TAG" -R "$PROJECT" -p "z7ii-extensions-$TAG-latest.zip" -O "$RUNNER_TEMP/release.zip"
+          mkdir "$RUNNER_TEMP/card"
+          unzip -q "$RUNNER_TEMP/release.zip" -d "$RUNNER_TEMP/card"
+          (cd "$RUNNER_TEMP/card" && sha256sum --strict -c SHA256SUMS)
+      - name: Full build must be the release, byte for byte
+        run: |
+          cd "$RUNNER_TEMP/source"
+          mkdir "$RUNNER_TEMP/full"
+          python3 -B extensions/build_modules.py --output "$RUNNER_TEMP/full/Z72MAIN.BIN" --slave-output "$RUNNER_TEMP/full/Z72SMAIN.BIN"
+          for file in Z72MAIN.BIN Z72SMAIN.BIN; do cmp "$RUNNER_TEMP/full/$file" "$RUNNER_TEMP/card/$file"; done
+      - name: Make the pack
+        run: |
+          python3 -B tools/make_pack_z7ii.py "$RUNNER_TEMP/source" --id "$PACK" --project "$PROJECT" \
+            --commit "${{ steps.source.outputs.commit }}" --card-set "$RUNNER_TEMP/card" --work "$RUNNER_TEMP/work" --out "packs/$PACK"
+          python3 -B tools/make_texts.py "$RUNNER_TEMP/source" --map tools/feature_map/z7ii.json \
+            --commit "${{ steps.source.outputs.commit }}" --repo "$PROJECT" --out "packs/$PACK/texts.json" | tee "$RUNNER_TEMP/texts.log"
+      - name: Test everything
+        env:
+          NEED_BROWSER: '1'
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          node --test tests/*.test.mjs
+          python3 -B tests/vs_lld.py "packs/$PACK"   # the page's linker against ld.lld, byte for byte
+      - name: Start the companion files of custom builds on an emulated processor
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet unicorn==2.1.4 Pillow==13.0.0
+          "$RUNNER_TEMP/venv/bin/python" -B tests/companion.py "packs/$PACK" "$RUNNER_TEMP/source"
+      - name: Write the text of the pull request
+        run: |
+          {
+            echo "New release of [$PROJECT](https://github.com/$PROJECT/releases/tag/$TAG), commit ${{ steps.source.outputs.commit }}."
+            echo
+            echo "- The full build with clang 20 is the same as the release files, byte for byte."
+            echo "- The linker of the page gives the same bytes as ld.lld for all test selections."
+            echo "- The companion files of all test selections start on an emulated processor, and their AF models find the same subjects as the release file."
+            echo "- All tests passed. They run on a computer, not on a camera."
+            echo "- This pull request shows no checks of its own, because GitHub does not start them for pull requests opened by a workflow. Close and reopen it to run them."
+            echo
+            echo "Please look at the new and changed texts before you merge."
+            echo
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/texts.log" | tr -d '`@'   # words from the other project
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp -r "packs/$PACK" "$RUNNER_TEMP/out/pack"
+          cp "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/out/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: pack
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: error
+          retention-days: 14
+
+  propose:
+    needs: [look, make]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TAG: ${{ needs.look.outputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
+        with:
+          name: pack
+          path: ${{ runner.temp }}/out
+      - name: Open the pull request
+        run: |
+          branch="pack-$PACK-$TAG"
+          rm -rf "packs/$PACK"
+          cp -r "$RUNNER_TEMP/out/pack" "packs/$PACK"
+          git switch -c "$branch"
+          git add "packs/$PACK"
+          if git diff --cached --quiet; then echo "Nothing has changed."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Pack for $PROJECT $TAG"
+          git push -f origin "$branch"
+          url=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
+          [ -n "$url" ] || gh pr create --head "$branch" --title "Pack for $PROJECT $TAG" --body-file "$RUNNER_TEMP/out/body.md"

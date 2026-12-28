@@ -1,0 +1,40 @@
+{
+ "format": 1,
+ "packs": [
+  {
+   "id": "demo-link",
+   "camera": "Demo One",
+   "firmware": "X 1.00",
+   "title": {
+    "en": "Demo with parts",
+    "zh": "部件演示"
+   },
+   "note": {
+    "en": "Made up for the tests.",
+    "zh": "仅用于测试。"
+   },
+   "path": "packs/demo-link/"
+  },
+  {
+   "id": "demo-ready",
+   "camera": "Demo Two",
+   "firmware": "X 2.00",
+   "title": {
+    "en": "Demo with ready-made files"
+   },
+   "path": "packs/demo-ready/"
+  }
+ ],
+ "elsewhere": [
+  {
+   "camera": "Demo Three",
+   "firmware": "X 3.00",
+   "project": "example/demo-three",
+   "url": "https://github.com/example/demo-three",
+   "note": {
+    "en": "Has its own builder.",
+    "zh": "有自己的工具。"
+   }
+  }
+ ]
+}

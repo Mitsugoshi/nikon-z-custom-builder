@@ -1,0 +1,21 @@
+AF area hold: installs the raw button report itself. Otherwise only other features do, and a lost release would go unnoticed.
+Only for trees with: extensions/plugins/af_area_shortcut/hold.c
+
+--- extensions/plugins/af_area_shortcut/input.c
++++ extensions/plugins/af_area_shortcut/input.c
+@@ -1,5 +1,6 @@
+ /* SPDX-License-Identifier: MIT */
+ #include "shortcut.h"
++#include "raw_input.h"
+ #define CALL(a,r,...) ((r (*)(__VA_ARGS__))(a))
+ 
+ typedef z72_u32 u32;
+@@ -58,6 +59,8 @@
+  * it, so a menu, playback or movie transition cannot apply a stale shortcut. */
+ static void af_shortcut_update(void)
+ {
++    static enum z72_inline_result raw_input=Z72_INLINE_BUSY;
++    if (raw_input==Z72_INLINE_BUSY) raw_input=z72_raw_input_install(); /* for af_hold_raw() */
+     /* A tap from before the hold comes first: it changes the photographer's
+      * own area, not the one that the hold borrows. */
+     if (!af_hold_starting() || !af_shortcut_waiting()) af_hold_update();

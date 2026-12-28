@@ -1,0 +1,60 @@
+{
+ "bird": [
+  ["docs/images/aircraft-af/distant-aircraft-formation.jpg", 18, 78, 1405, 936],
+  ["docs/images/custom-wide-area-af/c1-aircraft.png", 7, 45, 604, 402],
+  ["docs/images/aircraft-af/passenger-jet.jpg", 160, 161, 814, 542],
+  ["docs/images/aircraft-af/passenger-jet.jpg", 85, 192, 727, 484],
+  ["docs/images/photo-af-area/auto-aircraft.png", 247, 178, 412, 274],
+  ["docs/images/bird-af/z72s0033.png"],
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 5, 1, 714, 476],
+  ["docs/images/photo-af-area/subject-tracking.png", 108, 162, 456, 304]
+ ],
+ "aircraft": [
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 5, 1, 714, 476],
+  ["docs/images/photo-af-area/subject-tracking.png", 108, 162, 456, 304],
+  ["docs/images/aircraft-af/transport-aircraft.jpg", 282, 142, 933, 622],
+  ["docs/images/aircraft-af/distant-aircraft-formation.jpg", 18, 78, 1405, 936],
+  ["docs/images/aircraft-af/transport-aircraft.jpg", 603, 31, 815, 543],
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 324, 106, 392, 261],
+  ["docs/images/custom-wide-area-af/c1-aircraft.png", 7, 45, 604, 402],
+  ["docs/images/photo-af-area/subject-tracking.png", 216, 13, 430, 286],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 84, 70, 547, 364],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 266, 98, 389, 259]
+ ],
+ "vehicle": [
+  ["docs/images/aircraft-af/transport-aircraft.jpg", 282, 142, 933, 622],
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 324, 106, 392, 261],
+  ["docs/images/photo-af-area/subject-tracking.png", 216, 13, 430, 286],
+  ["docs/images/photo-af-area/auto-aircraft.png", 247, 178, 412, 274],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 100, 11, 572, 381],
+  ["docs/images/vehicle-af/formula-pack-front.jpg"],
+  ["docs/images/vehicle-af/formula-pack-rear.jpg"],
+  ["docs/images/vehicle-af/gt-race-front.jpg"],
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 5, 1, 714, 476],
+  ["docs/images/photo-af-area/subject-tracking.png", 108, 162, 456, 304]
+ ],
+ "people": [
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 84, 70, 547, 364],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 266, 98, 389, 259],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 291, 184, 230, 153],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 107, 164, 405, 270],
+  ["docs/images/z7ii-focus-distance-portrait.png", 85, 549, 231, 154],
+  ["docs/images/z7ii-dsc-9647-cinemadng-playback.png", 899, 86, 757, 504],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 10, 5, 707, 471],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 38, 93, 343, 228],
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 5, 1, 714, 476],
+  ["docs/images/photo-af-area/subject-tracking.png", 108, 162, 456, 304]
+ ],
+ "pet": [
+  ["docs/images/aircraft-af/transport-aircraft.jpg", 603, 31, 815, 543],
+  ["docs/images/photo-af-area/auto-aircraft.png", 247, 178, 412, 274],
+  ["docs/images/subject-af-multiple-boxes/wide-area-candidates.png", 266, 98, 389, 259],
+  ["docs/images/3d-lut/lut-strength.png", 85, 119, 495, 330],
+  ["docs/images/3d-lut/lut-strength.png", 7, 10, 682, 454],
+  ["docs/images/3d-lut/lut-strength.png", 63, 34, 570, 380],
+  ["docs/images/film-simulation/settings.png", 0, 28, 305, 203],
+  ["docs/images/z7ii-movie-duration-playback.png", 447, 1097, 338, 225],
+  ["docs/images/custom-wide-area-af/c2-aircraft.png", 5, 1, 714, 476],
+  ["docs/images/photo-af-area/subject-tracking.png", 108, 162, 456, 304]
+ ]
+}

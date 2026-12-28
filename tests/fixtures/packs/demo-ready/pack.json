@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "id": "demo-ready",
+ "camera": "Demo Two",
+ "firmware": "X 2.00",
+ "kind": "prebuilt",
+ "source": {
+  "name": "example/demo-two",
+  "url": "https://github.com/example/demo-two",
+  "version": "v2.0",
+  "commit": "2222222222222222222222222222222222222222",
+  "licence": "MIT",
+  "author": "example"
+ },
+ "host": {
+  "guide": "https://github.com/example/demo-two"
+ },
+ "install": {
+  "en": [
+   "Copy the file."
+  ]
+ },
+ "features": [
+  {
+   "id": "two_base",
+   "needs": [],
+   "fixed": {
+    "en": "It is one block with the start code."
+   }
+  },
+  {
+   "id": "two_sound",
+   "needs": [
+    "two_base"
+   ],
+   "size": 300
+  },
+  {
+   "id": "two_light",
+   "needs": [],
+   "size": 500
+  }
+ ],
+ "together": [],
+ "conflicts": [],
+ "start": "DEMOAPP.BIN",
+ "card": [],
+ "prebuilt": {
+  "name": "DEMOAPP.BIN",
+  "switches": [
+   "two_sound",
+   "two_light"
+  ],
+  "files": {
+   "11": {
+    "file": "variants/11.bin.gz",
+    "sha256": "135139e9f6c8a35232a312f80a5522539a04fbcd0b8850e846aec6016e977098",
+    "bytes": 700,
+    "official": true
+   },
+   "10": {
+    "file": "variants/10.bin.gz",
+    "sha256": "629436f99a5ed7e927f4209b6b7971c6008ce31e230ddca15d45f817c32300f3",
+    "bytes": 700
+   },
+   "01": {
+    "file": "variants/01.bin.gz",
+    "sha256": "30ceb59428bdb457a5f1213319c6d587530ac2ca2dee84dfce42054c4471c53c",
+    "bytes": 700
+   },
+   "00": {
+    "file": "variants/00.bin.gz",
+    "sha256": "ef617ac6268a3be137f0605c3bbf64e9eac172d56262152119b35a3ec733a9b8",
+    "bytes": 700
+   }
+  }
+ }
+}

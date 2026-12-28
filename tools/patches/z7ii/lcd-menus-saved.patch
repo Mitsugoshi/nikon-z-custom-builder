@@ -1,0 +1,27 @@
+Keep menus on LCD: its saved setting no longer works on when only Keep playback on LCD is in the build.
+
+--- extensions/plugins/lcd_hold/display.c
++++ extensions/plugins/lcd_hold/display.c
+@@ -2,6 +2,7 @@
+ #include "lcd_hold.h"
+ #include "extension_settings.h"
+ #include "inline_call.h"
++#include "features.h"
+ 
+ typedef z72_u32 u32;
+ enum { MENU_STATE=0xb1824f0cu, PLAYBACK_STATE=0xb1828174u };
+@@ -11,10 +12,14 @@
+ 
+ u32 lcd_hold_settings(void) { return __atomic_load_n(&enabled,__ATOMIC_ACQUIRE); }
+ 
++/* "Keep menus on LCD" can be left out while its saved setting is still on. */
++extern __attribute__((visibility("hidden"))) const struct z72_feature z72_lcd_menus;
++
+ static u32 lcd_monitor_mode(void)
+ {
+     u32 mode=((u32 (*)(void))0x10631501u)();
+     u32 flags=lcd_hold_settings();
++    if (!z72_lcd_menus.setup) flags&=~(1u<<LCD_MENUS);
+     if (!flags || mode!=LCD_AUTOMATIC) return mode;
+     /* The live-view output mask can be stale in menus and playback.
+      * Use the GUI's selected panel and check for native mode overrides. */

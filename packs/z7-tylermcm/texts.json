@@ -1,0 +1,1127 @@
+{
+ "format": 1,
+ "groups": [
+  {
+   "id": "af",
+   "name": {
+    "en": "Autofocus",
+    "zh": "对焦"
+   }
+  },
+  {
+   "id": "photo",
+   "name": {
+    "en": "Photography",
+    "zh": "照片拍摄"
+   }
+  },
+  {
+   "id": "display",
+   "name": {
+    "en": "Live view and displays",
+    "zh": "取景与显示"
+   }
+  },
+  {
+   "id": "video",
+   "name": {
+    "en": "Video",
+    "zh": "视频录制"
+   }
+  },
+  {
+   "id": "controls",
+   "name": {
+    "en": "Controls and menus",
+    "zh": "按键与菜单"
+   }
+  },
+  {
+   "id": "playback",
+   "name": {
+    "en": "Playback",
+    "zh": "回放"
+   }
+  }
+ ],
+ "features": {
+  "z7_starlight": {
+   "group": "display",
+   "name": {
+    "en": "Starlight view",
+    "zh": "星光视图"
+   },
+   "summary": {
+    "en": "About 2 EV brighter photo live view in the dark, as on the Z8, Z9, Zf and Z6III.",
+    "zh": "在暗处让照片实时取景变亮约 2 EV，与 Z8、Z9、Zf 和 Z6III 的同名功能类似。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "It starts OFF."
+     },
+     {
+      "k": "p",
+      "t": "Photo live view is brighter. It stays bright on a dark subject; the Z7's live-view exposure doesn't undo it."
+     },
+     {
+      "k": "p",
+      "t": "Movie mode and photos are unchanged."
+     },
+     {
+      "k": "p",
+      "t": "It brightens the live-view tone curve by about 2 EV, so the display stays smooth, but very dark scenes look noisy."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "The EVF hasn't been checked; the tests used the rear monitor.",
+     "Reset custom settings doesn't reset d9."
+    ],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on the camera. EVF not checked."
+   },
+   "where": {
+    "en": "Custom Settings d9",
+    "zh": "自定义设定 d9"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/RELEASE_NOTES_2026-12-04_STARLIGHT_VIEW.md",
+   "images": []
+  },
+  "z7_pixel_shift": {
+   "group": "photo",
+   "name": {
+    "en": "Pixel shift shooting",
+    "zh": "像素变化拍摄"
+   },
+   "summary": {
+    "en": "4/8/16-shot groups from Photo shooting > Pixel shift shooting, moved by the camera's own stabiliser; in-camera merge to TIF and DNG.",
+    "zh": "用机身防抖移动传感器，拍摄一组 4、8 或 16 张照片，并可在机内合成 TIF 和 DNG。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "li",
+      "t": "Tripod, a still subject, steady light, manual focus, FX image area, and the mode dial on M."
+     },
+     {
+      "k": "li",
+      "t": "MENU → Photo shooting → Pixel shift shooting → mode On (single photo or series), then pick the number of shots, delay, interval and options."
+     },
+     {
+      "k": "li",
+      "t": "Leave the menu and fully press the shutter once, then step back. After about 7 seconds of settling, the camera takes the group."
+     },
+     {
+      "k": "li",
+      "t": "Press OK to cancel."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Pixel-shift conditions apply: anything that moves between frames spoils the merge, as on every pixel-shift camera.",
+     "If the battery dies mid-group, the automatic restore can't run, so check image quality, release mode, Silent photography and AF afterwards.",
+     "Pixel shift and a14 can't be on at the same time: only one of them can own the shutter button."
+    ],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on the camera, merge byte-for-byte equal to the PC. 32 shots not run there."
+   },
+   "where": {
+    "en": "Photo Shooting Menu, Pixel shift shooting",
+    "zh": "照片拍摄菜单，像素变化拍摄"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/RELEASE_NOTES_2026-11-28_PIXEL_SHIFT_HARDWARE_VERIFIED.md",
+   "images": []
+  },
+  "z7_trap_focus": {
+   "group": "af",
+   "name": {
+    "en": "Trap focus",
+    "zh": "陷阱对焦"
+   },
+   "summary": {
+    "en": "In manual focus, half-press and turn the ring: the camera takes the photo when the subject comes into focus.",
+    "zh": "手动对焦时半按快门并转动对焦环，主体合焦的瞬间相机自动拍摄。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "li",
+      "t": "Set manual focus, single frame and a shutter speed of 1/30 s or faster. Set Exposure delay mode to Off."
+     },
+     {
+      "k": "li",
+      "t": "Set a14 to ON and leave the menu."
+     },
+     {
+      "k": "li",
+      "t": "Hold the shutter button halfway and turn the focus ring through focus. The camera takes one photo."
+     },
+     {
+      "k": "li",
+      "t": "Let go, press halfway again and turn through focus for the next photo."
+     },
+     {
+      "k": "li",
+      "t": "One photo per half-press. Holding near focus takes no more, even though the in-focus signal flickers there."
+     },
+     {
+      "k": "li",
+      "t": "Turning a14 ON doesn't arm it; it arms on the next half-press."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "It comes after a13 and is OFF at every power-on.",
+     "In a continuous release mode or with the self-timer, a14 takes no photo.",
+     "It also takes no photo outside MF, at Bulb or Time, in movie mode, with a menu or playback open, or while pixel shift or a merge is running."
+    ],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on the camera. Single frame only."
+   },
+   "where": {
+    "en": "Custom Settings a14",
+    "zh": "自定义设定 a14"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/RELEASE_NOTES_2026-12-05_TRAP_FOCUS.md",
+   "images": []
+  },
+  "z7_shutter_sound": {
+   "group": "controls",
+   "name": {
+    "en": "Silent shutter sound",
+    "zh": "静音拍摄快门声音"
+   },
+   "summary": {
+    "en": "A click in Silent photography, volume 1–9, up to ten sounds of your own.",
+    "zh": "静音拍摄时播放快门声，音量 1–9 档，最多可放十个自己的声音文件。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "li",
+      "t": "Make a folder SHUTTER in the card's root."
+     },
+     {
+      "k": "li",
+      "t": "Put up to ten sounds in it named SOUND01.WAV … SOUND10.WAV (gaps are fine). Each must be a 48 kHz, 16-bit PCM WAV of at most 1 second, mono or stereo, the same rule as before."
+     },
+     {
+      "k": "li",
+      "t": "Power the camera off and on (the folder is checked at power-on)."
+     },
+     {
+      "k": "li",
+      "t": "Volume: OFF, 1–9, as before (OK steps and previews)."
+     },
+     {
+      "k": "li",
+      "t": "Sound: OK steps through the sounds that exist (Card, 1…10); the new sound loads in about a second and plays as a preview."
+     },
+     {
+      "k": "p",
+      "t": "Only the chosen sound is kept in memory."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "If the saved sound is no longer on the card, the first available one is used.",
+     "My Menu and Recent settings can't list it, Reset all settings leaves it alone."
+    ],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on the camera."
+   },
+   "where": {
+    "en": "Setup Menu, Shutter sound (after Beep options)",
+    "zh": "设定菜单，快门声音（蜂鸣音选项之后）"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/LCD_SOUND_FOLDER_TEST.md",
+   "images": []
+  },
+  "z7_upside_down": {
+   "group": "playback",
+   "name": {
+    "en": "Upside-down photos",
+    "zh": "倒置照片"
+   },
+   "summary": {
+    "en": "Saved as EXIF Orientation 3 and shown the right way up in playback.",
+    "zh": "倒置拍摄的照片按 EXIF 方向值 3 保存，相机回放时自动转正。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "The upside-down photo was saved with Orientation 3, so computers show it upright."
+     },
+     {
+      "k": "p",
+      "t": "Nothing else in the photo changes; landscape (1) and vertical (8 or 6) photos are written by Nikon's own code as before."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Only JPEG was checked on the camera."
+    ],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on the camera."
+   },
+   "where": {
+    "en": "Works by itself, no menu item",
+    "zh": "自动生效，没有菜单项"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/EXIF_ORIENTATION_RESEARCH.md",
+   "images": []
+  },
+  "z7_grids": {
+   "group": "display",
+   "name": {
+    "en": "Framing grids",
+    "zh": "取景网格"
+   },
+   "summary": {
+    "en": "4x4, 3x3, golden ratio, center cross, 6x6.",
+    "zh": "4×4、3×3、黄金分割、中央十字（2×2）和 6×6 取景网格。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "The selected grid returns after normal shutdown and after battery removal."
+     },
+     {
+      "k": "p",
+      "t": "The framing-grid choice \"Center cross\" is now named 2x2 grid, as in WonderLantern."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "After battery removal, the wrong grid can appear for a split second before the saved grid appears."
+    ],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on the rear LCD. Working 3x3, Center cross, 6x6 and Off selections in the incremental LCD tests."
+   },
+   "where": {
+    "en": "Custom Settings d10, Framing grid display",
+    "zh": "自定义设定 d10，取景网格"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/DEVELOPMENT_UPDATE_2026-11-23.md",
+   "images": []
+  },
+  "z7_battery": {
+   "group": "display",
+   "name": {
+    "en": "Battery percentage",
+    "zh": "电量百分比显示"
+   },
+   "summary": {
+    "en": "Battery percentage on the rear LCD. The battery icon and percentage turn red at 20% or below, as in WonderLantern.",
+    "zh": "在后屏显示电量百分比，电量不高于 20% 时电池图标和数字变红。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "The rear-LCD battery percentage, moved here from Display settings."
+     },
+     {
+      "k": "p",
+      "t": "Above 20, it inherits the current native icon palette, including any Nikon warning color."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Current scope is the rear LCD."
+    ],
+    "zh": []
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "Percentage in an earlier build: Verified on the rear LCD. As d16 and with red: Nothing in this release has run on a real Z7 yet."
+   },
+   "where": {
+    "en": "Custom Settings d16",
+    "zh": "自定义设定 d16"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/WL_GRID_BATTERY.md",
+   "images": []
+  },
+  "z7_disp": {
+   "group": "display",
+   "name": {
+    "en": "Custom monitor shooting display",
+    "zh": "自定义显示屏拍摄显示"
+   },
+   "summary": {
+    "en": "Each of Display 1-4 has check boxes for Framing grid, Virtual horizon, Histogram and eight shooting-information items, and can be left out of the DISP cycle.",
+    "zh": "显示 1 至 4 可分别勾选取景网格、水平仪、直方图和八项拍摄信息，也可从 DISP 循环中去掉。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Display 1 to Display 5, as on the Z8 (d19)."
+     },
+     {
+      "k": "p",
+      "t": "They start as the Z7's own four screens, so an untouched camera looks stock."
+     },
+     {
+      "k": "p",
+      "t": "Display 5 is Nikon's information display, check only."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Display 5's look is unchecked.",
+     "OK checks Display 2-5 in or out of the DISP cycle (Display 1 stays checked)."
+    ],
+    "zh": []
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "Four presets in an earlier build: Verified on the rear LCD. As d17 with Display 1 to 5: built and QEMU-checked, not staged, not camera-tested."
+   },
+   "where": {
+    "en": "Custom Settings d17",
+    "zh": "自定义设定 d17"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/NATIVE_MENU_PLACEMENT.md",
+   "images": []
+  },
+  "z7_focal_display": {
+   "group": "display",
+   "name": {
+    "en": "Focal length display",
+    "zh": "焦距显示"
+   },
+   "summary": {
+    "en": "Shows the CPU lens's live focal length on the rear-LCD photo screens.",
+    "zh": "在后屏照片取景画面显示 CPU 镜头的实时焦距。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "OK on the row steps OFF, Always display, Detailed view only, OFF."
+     },
+     {
+      "k": "p",
+      "t": "The readout is the focal length of the attached CPU lens, live, as Nikon reports it: 24mm, 24.5mm, 1 mm to 4000 mm."
+     },
+     {
+      "k": "p",
+      "t": "Zoom lenses, power-zoom (PZ) lenses and primes all report through the same lens property."
+     },
+     {
+      "k": "p",
+      "t": "With no lens, a non-CPU lens, or a value outside 1 to 4000 mm, nothing is shown (no stale value)."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "The EVF, portrait orientation and movie mode stay as Nikon draws them."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Built; emulator checks pass. Not on a camera yet."
+   },
+   "where": {
+    "en": "Custom Settings d13",
+    "zh": "自定义设定 d13"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/FOCAL_LENGTH_DISPLAY.md",
+   "images": []
+  },
+  "z7_horizon": {
+   "group": "display",
+   "name": {
+    "en": "Virtual horizon type",
+    "zh": "水平仪类型"
+   },
+   "summary": {
+    "en": "B (the Z7's own, default) / A (WonderLantern's Type A level, the Z8 look), on the photo LCD and EVF.",
+    "zh": "可在 Z7 原厂水平仪（B）和 Z8 风格水平仪（A）之间选择，适用于照片后屏和取景器。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "On Nikon's virtual-horizon DISP page (page 3), in photo live view, on the rear LCD (720 x 480) or the EVF (1280 x 960): a long roll line across the frame, pitch marks, fixed center guides and a reference mark, green when exactly level, white otherwise."
+     },
+     {
+      "k": "p",
+      "t": "It hides when the camera points nearly straight up or down (55 degrees from level, with a 5 degree latch so it does not flicker at the edge), the way the Z8 does."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "External (HDMI) output and movie keep Nikon's dial."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Built; emulator checks pass. Not on a camera yet."
+   },
+   "where": {
+    "en": "Custom Settings d14",
+    "zh": "自定义设定 d14"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/TYPE_A_HORIZON.md",
+   "images": []
+  },
+  "z7_histogram": {
+   "group": "display",
+   "name": {
+    "en": "Histogram size",
+    "zh": "直方图大小"
+   },
+   "summary": {
+    "en": "Full (the Z7's own, default) / Small (WonderLantern's compact histogram, Z8 layout), on the photo LCD.",
+    "zh": "直方图可选原厂大小、小尺寸，或背景透明的小尺寸，用 OK 键切换。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "d15 Histogram size cycles with OK: Full > Small > Clr > Full."
+     },
+     {
+      "k": "p",
+      "t": "Clr keeps the compact bars, frame and guides, clearing the chart's rectangle to transparent each repaint, including when counts fall or vanish."
+     },
+     {
+      "k": "p",
+      "t": "It does not alter histogram sampling, DISP visibility, the live image, JPEGs or RAW files."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "As with the existing histogram, this is a rendered-preview brightness aid, not a RAW clipping meter.",
+     "Clr's transparent background is limited to rear-monitor photo mode.",
+     "Movie mode retains the existing Small appearance for that choice; EVF and external output delegate to Nikon's painter."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Built; emulator checks pass. Not on a camera yet."
+   },
+   "where": {
+    "en": "Custom Settings d15",
+    "zh": "自定义设定 d15"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/ISSUE15_DISPLAY.md",
+   "images": []
+  },
+  "z7_wide_af_detect": {
+   "group": "af",
+   "name": {
+    "en": "Wide-area AF detection",
+    "zh": "宽区域 AF 识别"
+   },
+   "summary": {
+    "en": "Wide-area AF (L) uses a4's face and eye or animal detection inside the L box.",
+    "zh": "在宽区域 AF（L）框内使用 a4 选定的人脸/眼部或动物识别。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "li",
+      "t": "Default OFF."
+     },
+     {
+      "k": "li",
+      "t": "ON: Wide-area AF (L) follows a4 (face and eye, face only, animal, or off). Detection runs inside the L box. Nikon's subject box shows when a subject is inside the L box, and AF uses that subject. The L box is red until focus and turns green when focus is confirmed."
+     },
+     {
+      "k": "li",
+      "t": "Other AF-area modes are not touched."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "With a4 off, the subject gone or outside the L box, or an invalid result, only the plain L box shows and AF works as Nikon's Wide-area L."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Not camera-tested; offline audit and QEMU only."
+   },
+   "where": {
+    "en": "Custom Settings a15",
+    "zh": "自定义设定 a15"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/WIDE_AREA_AF_DETECTION.md",
+   "images": []
+  },
+  "z7_subject_track": {
+   "group": "af",
+   "name": {
+    "en": "Subject tracking",
+    "zh": "主体跟踪"
+   },
+   "summary": {
+    "en": "Auto-area in AF-C keeps Nikon's tracking reticle up: half-press tracks, release resets.",
+    "zh": "AF-C 自动区域 AF 下一直显示原厂跟踪框：半按快门开始跟踪，松开后回到起始位置。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "li",
+      "t": "With a16 ON: in photo mode, AF-C and Auto-area AF, on the shooting screen, the module raises Nikon's tracking reticle whenever it is not up. This is what pressing OK in Auto-area does on the Z7. So Auto-area in AF-C behaves like a subject-tracking mode:"
+     },
+     {
+      "k": "li",
+      "t": "half-press (or AF-ON) tracks the subject under the reticle;"
+     },
+     {
+      "k": "li",
+      "t": "releasing it returns the reticle to its start, ready again;"
+     },
+     {
+      "k": "li",
+      "t": "if the reticle goes away (standby, a menu, OK), it comes back."
+     },
+     {
+      "k": "li",
+      "t": "Not touched: every other AF-area mode, AF-S, MF and movie. To leave tracking, pick another AF-area mode or turn a16 OFF."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Never: it does not raise the reticle while half-press or AF-ON is held, during a pixel-shift series, while a menu or playback page is open, or while Nikon is itself in the middle of a tracking change."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Camera test next. Built, offline audit only. Not run on the camera."
+   },
+   "where": {
+    "en": "Custom Settings a16",
+    "zh": "自定义设定 a16"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/SUBJECT_TRACKING.md",
+   "images": []
+  },
+  "z7_comp_ref": {
+   "group": "display",
+   "name": {
+    "en": "Composition reference",
+    "zh": "构图辅助"
+   },
+   "summary": {
+    "en": "One of your photos over live view at 25, 50 or 75%, for repeat framing.",
+    "zh": "把自己的一张照片以 25%、50% 或 75% 叠加在实时取景上，方便重复构图。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "OK steps OFF, 25%, 50%, 75%, OFF."
+     },
+     {
+      "k": "p",
+      "t": "Z7REF1.RFG (your picture, from tools/z7_composition_reference.py)."
+     },
+     {
+      "k": "p",
+      "t": "Make Z7REF1.RFG from one of your photos as in the first build's notes, and put it at the card root."
+     },
+     {
+      "k": "p",
+      "t": "A missing file means the row can be ON but nothing is drawn."
+     },
+     {
+      "k": "p",
+      "t": "The file is read the first time d18 is set above OFF after power-on."
+     },
+     {
+      "k": "p",
+      "t": "A 3:2 photo fills the screen. Other shapes get transparent bars."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Not in the EVF, menus, playback or movie mode.",
+     "Reset custom settings leaves d18 alone; My Menu and Recent settings can't list it (as d14-d17); the picture is drawn over Nikon's icons."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Built, offline audit and emulator menu walk only. Not run on the camera."
+   },
+   "where": {
+    "en": "Custom Settings d18",
+    "zh": "自定义设定 d18"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/COMPOSITION_REFERENCE_D18.md",
+   "images": []
+  },
+  "z7_af_area_roles": {
+   "group": "af",
+   "name": {
+    "en": "AF-area mode on a button",
+    "zh": "按键切换 AF 区域模式"
+   },
+   "summary": {
+    "en": "While the button is held, the module applies the selected area through Nikon's checked property path, and restores the previous area on release.",
+    "zh": "按住按键时使用另一个 AF 区域模式，松开后恢复原来的区域。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "The five native assignment lists (Fn1, Fn2, AF-ON, sub-selector center, movie record) have an AF-area mode role immediately before None."
+     },
+     {
+      "k": "p",
+      "t": "OK or right opens Nikon's six area choices."
+     },
+     {
+      "k": "p",
+      "t": "AF-S excludes Dynamic-area; AF-C excludes Pinpoint; manual focus and unknown focus modes decline."
+     },
+     {
+      "k": "p",
+      "t": "Reset custom settings also clears it. No role is enabled by default."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Very short presses can be missed.",
+     "Only a fresh press on the photo shooting screen acts."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Built; offline and emulator checks pass. No physical camera/card, update acceptance, flash writer or recovery was tested."
+   },
+   "where": {
+    "en": "Custom Settings f2",
+    "zh": "自定义设定 f2"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/F2_AF_AREA_ROLES.md",
+   "images": []
+  },
+  "z7_iso_double_press": {
+   "group": "controls",
+   "name": {
+    "en": "Auto ISO double-press",
+    "zh": "按两次 ISO 切换自动 ISO"
+   },
+   "summary": {
+    "en": "In P, S, A and M, two quick presses of the ISO button turn photo Auto ISO on or off.",
+    "zh": "在 P、S、A、M 模式下快按两次 ISO 键，即可打开或关闭照片自动 ISO。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "A single press works as before."
+     },
+     {
+      "k": "p",
+      "t": "Each press is held at most 250 ms, and the second press and its release both come within 350 ms of the first release."
+     },
+     {
+      "k": "p",
+      "t": "A long hold, a slow pair, any other switch change, a command dial turn, a menu or other ineligible screen, an exposure mode change and movie mode all cancel a pair."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "A press shorter than one GUI update can be missed; only the camera can say how often that happens.",
+     "Reset custom settings leaves it alone."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Not camera-tested; offline audit and QEMU only."
+   },
+   "where": {
+    "en": "Custom Settings f8",
+    "zh": "自定义设定 f8"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/ISO_DOUBLE_PRESS.md",
+   "images": []
+  },
+  "z7_af_on_function": {
+   "group": "af",
+   "name": {
+    "en": "Custom AF-ON function",
+    "zh": "自定义 AF-ON 功能"
+   },
+   "summary": {
+    "en": "While AF-ON is held, AF-S becomes AF-C, or (photo only) AF jumps to the center point.",
+    "zh": "按住 AF-ON 时，AF-S 切换为 AF-C，或跳到中央对焦点（仅照片）；松开后恢复。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Letting go puts it back."
+     },
+     {
+      "k": "p",
+      "t": "AF-S to AF-C: AF-S becomes AF-C. Back to AF-S on release. Photo and movie."
+     },
+     {
+      "k": "p",
+      "t": "Center point: Photo only. AF-S moves to pinpoint, AF-C to single point, and Nikon's own \"Select center focus point\" command runs."
+     },
+     {
+      "k": "p",
+      "t": "On release the previous AF-area mode comes back, with its own point."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "f9 acts only while AF-ON keeps Nikon's AF-ON role.",
+     "Reset custom settings resets d14-d17 only. a14, a15, d9, d13 and f8-f10 keep their values."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Built, audited offline, menu checked in QEMU. Not staged, not camera-tested."
+   },
+   "where": {
+    "en": "Custom Settings f9",
+    "zh": "自定义设定 f9"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/AF_ON_FUNCTION.md",
+   "images": []
+  },
+  "z7_subselector_nav": {
+   "group": "controls",
+   "name": {
+    "en": "Sub-selector navigation",
+    "zh": "副选择器导航"
+   },
+   "summary": {
+    "en": "In menus and photo playback the sub-selector moves like the multi selector and its center press is OK.",
+    "zh": "在菜单和照片回放中，副选择器可当多重选择器使用，按下中央相当于 OK。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "In photo playback the same holds, so the center press does whatever Nikon's f3 OK button > Playback mode is set to."
+     },
+     {
+      "k": "p",
+      "t": "While shooting nothing changes: the sub-selector keeps Nikon's behavior (focus point, and its center press as set in f2)."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Sub-selector diagonals do nothing in MENU and playback, as in WonderLantern.",
+     "Reset custom settings leaves it alone."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Not camera-tested; offline audit and QEMU only."
+   },
+   "where": {
+    "en": "Custom Settings f10",
+    "zh": "自定义设定 f10"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/SUBSELECTOR_NAVIGATION.md",
+   "images": []
+  },
+  "z7_raw_video": {
+   "group": "video",
+   "name": {
+    "en": "RAW movie recording",
+    "zh": "RAW 视频录制"
+   },
+   "summary": {
+    "en": "1080p RAW frames written next to Nikon's MP4.",
+    "zh": "录制 1080p 视频时，在原厂 MP4 之外另存 RAW 画面。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "OFF (the default): every clip is Nikon's alone."
+     },
+     {
+      "k": "p",
+      "t": "ON: clips that start while it is ON get a RAW file."
+     },
+     {
+      "k": "p",
+      "t": "While Nikon records a 1920x1080 movie at 30p or 24p, the module also writes every sensor frame it catches, uncompressed packed 12-bit RAW, to its own file Z7RFnn.RAW in the card root."
+     },
+     {
+      "k": "p",
+      "t": "Nikon's movie (MP4) is recorded as normal alongside it."
+     },
+     {
+      "k": "p",
+      "t": "Limits per clip: one RAW file, at most 15 s (450 frames, about 1.6 GB); at most 4 RAW clips per power-on."
+     },
+     {
+      "k": "p",
+      "t": "Changing it during a recording does nothing until the next clip."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "This build needs about 1.74 MB of module memory, as RAW recorder 2. If the camera cannot give it, the module does not load and the camera runs stock: no RAW movie recording row, no Trap focus (a14) and no Pixel shift shooting.",
+     "1080p 50/60p and 4K make no RAW file.",
+     "The module stops writing RAW for the rest of a clip if the card falls behind, so Nikon's recording keeps priority."
+    ],
+    "zh": []
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "Probe and first recorder runs on the camera; clips still stop early."
+   },
+   "where": {
+    "en": "Movie Shooting Menu, RAW movie recording (after Movie file type)",
+    "zh": "视频拍摄菜单，RAW 视频录制（视频文件类型之后）"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/RAW_MOVIE_MENU_TEST.md",
+   "images": []
+  },
+  "z7_screenshot": {
+   "group": "controls",
+   "name": {
+    "en": "Screenshots of the camera screen",
+    "zh": "相机屏幕截图"
+   },
+   "summary": {
+    "en": "Takes a picture of the camera's own screen: the menus, the module's rows in Nikon's lists and the shooting-screen overlays.",
+    "zh": "把相机自己的屏幕画面（菜单和拍摄画面上的显示）保存成图片。开发者工具。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Put an empty file named Z7SHOT.ON at the card root, next to Z7APP.BIN."
+     },
+     {
+      "k": "p",
+      "t": "Press and hold Fn1, then press AF-ON within 5 seconds."
+     },
+     {
+      "k": "p",
+      "t": "Copy the Z7SH*.BMP and Z7SL*.LOG files to the PC. The BMPs open in any image viewer."
+     },
+     {
+      "k": "p",
+      "t": "Remove Z7SHOT.ON when done. Without it the module never looks at the buttons, allocates nothing and the feature is off."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Fn1 and AF-ON keep their Nikon functions. AF-ON may start focusing on the shooting screen; that does not disturb the picture, which was frozen at the Fn1 press."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Not run on the camera."
+   },
+   "where": {
+    "en": "No menu item: hold Fn1, then press AF-ON",
+    "zh": "没有菜单项：按住 Fn1 再按 AF-ON"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/SCREENSHOTS.md",
+   "images": []
+  },
+  "z7_splash": {
+   "group": "display",
+   "name": {
+    "en": "Start-up picture or clip",
+    "zh": "开机画面"
+   },
+   "summary": {
+    "en": "Rear-monitor start-up splash with clip and sound.",
+    "zh": "开机时在后屏全屏显示自己的图片，或最长 3 秒的有声短片。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "With Z7SPLASH.RFG at the root of the card, the module shows that picture full screen on the rear monitor when the camera starts."
+     },
+     {
+      "k": "p",
+      "t": "It stays for 2 seconds, or until a button is pressed, then Nikon's screen comes back exactly as it would have been."
+     },
+     {
+      "k": "p",
+      "t": "Without the file nothing changes and nothing is allocated."
+     },
+     {
+      "k": "p",
+      "t": "tools/z7_splash_image.py: Copy the resulting Z7SPLASH.RFG next to Z7APP.BIN; delete it to turn the splash off."
+     },
+     {
+      "k": "p",
+      "t": "tools/z7_splash_clip.py: This writes two files, Z7SPLASH.CLP (the picture) and Z7SPLASH.WAV (the sound), taken from the start of the video. Put both next to Z7APP.BIN."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "Before the first camera try, shorten the sound: --sound-seconds 1.",
+     "The EVF uses its own 1024x688 layers; when the EVF is the target the splash is not shown.",
+     "The module starts once Nikon's UI is up, so Nikon's first frame can appear briefly before the splash."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "Not run on a camera."
+   },
+   "where": {
+    "en": "No menu item: works when the file is on the card",
+    "zh": "没有菜单项：卡上有文件时生效"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/SPLASH.md",
+   "images": []
+  },
+  "z7_photo_zebras": {
+   "group": "display",
+   "name": {
+    "en": "Photo highlights (zebra stripes)",
+    "zh": "照片加亮显示（斑马纹）"
+   },
+   "summary": {
+    "en": "Zebra stripes on highlights: rear-monitor photo-live-view feature, default Off.",
+    "zh": "在后屏照片取景中用斑马纹标出高光部分；目前斑马纹还不能显示。"
+   },
+   "zhBy": "builder",
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "d19 Photo highlights: OFF, 1, 2 (OK cycles patterns)."
+     },
+     {
+      "k": "p",
+      "t": "d20 Highlight threshold: 248 initially; OK cycles the eight levels."
+     },
+     {
+      "k": "p",
+      "t": "Reset custom settings resets Off/248."
+     }
+    ],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "With zebras, the whole module needs the camera host of 13 December 2026: The new module loads on API72 and rejects API44.",
+     "Flashing a modified host can brick a camera.",
+     "EVF and external outputs are excluded in this first feature profile."
+    ],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {
+    "en": "With the zebra module loaded, nothing freezes, but zebra stripes do not appear yet."
+   },
+   "where": {
+    "en": "Custom Settings d19 and d20",
+    "zh": "自定义设定 d19 和 d20"
+   },
+   "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/notes/PHOTO_HIGHLIGHTS_PORT.md",
+   "images": []
+  }
+ }
+}

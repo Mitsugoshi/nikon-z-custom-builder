@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Choose which custom features your Nikon Z camera gets and save the files for the memory card. Unofficial, not from Nikon.">
+<title>Nikon Z custom builder</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="switches">
+    <div class="pair" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+    </div>
+    <button type="button" id="theme"></button>
+  </div>
+  <h1 data-t="title">Nikon Z custom builder</h1>
+  <p class="lead" data-t="lead">Choose which custom features your camera gets, then save the files for its memory card.</p>
+  <p class="quiet" data-t="unofficial">Unofficial, not from Nikon. Modified camera software can damage a camera, and you use it at your own risk.</p>
+</header>
+<main>
+  <noscript><p class="box">This page needs JavaScript. / 此页面需要 JavaScript。</p></noscript>
+  <section aria-labelledby="h-camera">
+    <h2 id="h-camera"><span class="no">1</span> <span data-t="step1">Choose your camera</span></h2>
+    <div id="cameras" class="cameras" role="radiogroup" aria-labelledby="h-camera"></div>
+    <details id="elsewhere" hidden>
+      <summary data-t="other"></summary>
+      <p class="quiet" data-t="otherNote"></p>
+      <ul></ul>
+    </details>
+    <div id="about-pack"></div>
+  </section>
+  <div id="work" hidden>
+    <section aria-labelledby="h-features">
+      <h2 id="h-features"><span class="no">2</span> <span data-t="step2"></span></h2>
+      <p data-t="step2Note"></p>
+      <div class="tools">
+        <label class="search"><span class="sr" data-t="search"></span><input type="search" id="search" autocomplete="off" spellcheck="false"></label>
+        <button type="button" id="all" data-t="all"></button>
+        <button type="button" id="none" data-t="none"></button>
+        <button type="button" id="copy" data-t="copy"></button>
+      </div>
+      <div id="msg-top" class="slot"></div>
+      <div class="split">
+        <nav id="jump" data-label="jump"></nav>
+        <div id="features"></div>
+      </div>
+    </section>
+    <div class="dock">
+      <p><strong id="count"></strong> <span id="size"></span></p>
+      <button type="button" id="build" class="main" data-t="build"></button>
+    </div>
+    <section aria-labelledby="h-build">
+      <h2 id="h-build"><span class="no">3</span> <span data-t="step3"></span></h2>
+      <div id="result"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p data-t="foot1"></p>
+  <p data-t="foot2"></p>
+</footer>
+<p id="live" class="sr" role="status"></p>
+</body>
+</html>

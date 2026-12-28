@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+node_modules/
+_site/
+/nikon-z-custom-builder*.html
+# never add camera firmware
+Z*_[0-9][0-9][0-9][0-9].bin

@@ -1,0 +1,248 @@
+SPDX-License-Identifier: MIT
+For tylermcm/nikon-z7-extensions 510c6a56f134f5fe7e524d4eed0c5f38fc2696b0.
+Every optional feature of the --photo-zebras module gets a switch: -DZ7_NO_<feature> leaves it out.
+With no switch the module stays byte-identical.
+- RAW_VIDEO, WIDE_AF_DETECT, SUBJECT_TRACK (needs a15), ISO_DOUBLE_PRESS (f8), AF_ON_FUNCTION (f9),
+  SUBSELECTOR_NAV (f10), AF_AREA_ROLES (f2), COMP_REF (d18), SCREENSHOT, SPLASH, PHOTO_ZEBRAS
+- d18 carries the paint hooks of the splash and of the screenshot text: paint_chain.h does it without d18.
+- Screenshots use the input hook of f10: it stays in without the f10 row and then never maps a button.
+- f2 defines a function that only f9 uses.
+
+diff --git a/z7-native-modules/examples/display_persistence_policy.h b/z7-native-modules/examples/display_persistence_policy.h
+--- a/z7-native-modules/examples/display_persistence_policy.h
++++ b/z7-native-modules/examples/display_persistence_policy.h
+@@ -151,7 +151,7 @@ static void persistence_worker(void)
+ #ifdef Z7_AF_BUTTONS_MENU
+     z7_ab_worker();
+ #endif
+-#ifdef Z7_SUBSELECTOR_NAV
++#if defined(Z7_SUBSELECTOR_NAV) || defined(Z7_SCREENSHOT)
+     z7_ssn_worker();   /* f10: load Z7SSN.DAT once, late hook, save changes */
+ #endif
+ #ifdef Z7_AF_ON_FUNCTION
+diff --git a/z7-native-modules/plugins/af_area_roles.h b/z7-native-modules/plugins/af_area_roles.h
+--- a/z7-native-modules/plugins/af_area_roles.h
++++ b/z7-native-modules/plugins/af_area_roles.h
+@@ -101,7 +101,9 @@ static void z7_afr_set(uint32_t b, uint32_t kind, uint32_t area)
+ }
+ /* f9 (af_on_function.h, input task) stands aside while the AF-ON button
+  * has a role here. */
++#ifdef Z7_AF_ON_FUNCTION
+ static uint32_t z7_afr_owns_af_on(void) { return z7_afr_active(AFR_AF_ON) != 0; }
++#endif
+ __attribute__((noinline,used)) static uint32_t z7_afr_matches(void)
+ {
+     for (uint32_t i = 0; i < sizeof(z7_afr_stock) / sizeof(z7_afr_stock[0]); ++i)
+diff --git a/z7-native-modules/plugins/combined_display.c b/z7-native-modules/plugins/combined_display.c
+--- a/z7-native-modules/plugins/combined_display.c
++++ b/z7-native-modules/plugins/combined_display.c
+@@ -391,7 +391,7 @@ uint32_t z7_main(const struct z7_module_api *api)
+     /* Optional, cannot fail the module: wraps two native handlers when stock. */
+     z7_ip_prepare();
+ #endif
+-#ifdef Z7_SUBSELECTOR_NAV
++#if defined(Z7_SUBSELECTOR_NAV) || defined(Z7_SCREENSHOT)
+     /* f10 sub-selector navigation (subselector_nav.h): wraps Nikon's input
+      * callback word when every binding is stock; cannot fail the module.
+      * The worker retries while Nikon has not registered its callback yet. */
+diff --git a/z7-native-modules/plugins/lcd_comp_ref_row_checkpoint.c b/z7-native-modules/plugins/lcd_comp_ref_row_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_comp_ref_row_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_comp_ref_row_checkpoint.c
+@@ -10,10 +10,16 @@
+  * nothing is read or allocated until it is set, so the module starts out as
+  * the subject-tracking build.
+  */
++#ifndef Z7_NO_COMP_REF
+ #define Z7_COMP_REF 1
+ #define Z7_COMP_REF_ROW 1
+ #include "module.h"
+ #include "comp_ref.h"
+ #define register_display(hooks) register_display(z7_cr_wrap_display(hooks))
++#elif defined(Z7_SPLASH) || defined(Z7_SCREENSHOT)
++#include "module.h"
++#include "paint_chain.h"
++#define register_display(hooks) register_display(z7_pc_wrap_display(hooks))
++#endif
+ #include "lcd_subject_track_checkpoint.c"
+ #undef register_display
+diff --git a/z7-native-modules/plugins/lcd_native_placement_checkpoint.c b/z7-native-modules/plugins/lcd_native_placement_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_native_placement_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_native_placement_checkpoint.c
+@@ -19,5 +19,7 @@
+  * sub-selector center and movie record, before None (af_area_roles_menu.h).
+  * "+ AF-ON" is deferred (notes/F2_AF_AREA_ROLES.md). The hold
+  * runtime and A:\Z7AFR.DAT are af_area_roles.h. Default: no button has one. */
++#ifndef Z7_NO_AF_AREA_ROLES
+ #define Z7_AF_AREA_ROLES 1
++#endif
+ #include "lcd_wonderlantern_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_photo_highlights_checkpoint.c b/z7-native-modules/plugins/lcd_photo_highlights_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_photo_highlights_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_photo_highlights_checkpoint.c
+@@ -2,7 +2,10 @@
+  * Copyright (c) 2026 JKWTCN; Nikon Z7 Extensions contributors.
+  * Native photo highlights port, paired with the API72 warning-transaction host.
+  */
++/* Every optional feature can be left out: -DZ7_NO_<feature>, see each layer below. */
++#ifndef Z7_NO_PHOTO_ZEBRAS
+ #define Z7_PHOTO_HIGHLIGHTS 1
+-#define Z7_HISTOGRAM_CLEAR 1
+ #define Z7_PHOTO_SERIAL 1
++#endif
++#define Z7_HISTOGRAM_CLEAR 1
+ #include "lcd_splash_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_raw_menu_checkpoint.c b/z7-native-modules/plugins/lcd_raw_menu_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_raw_menu_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_raw_menu_checkpoint.c
+@@ -5,5 +5,7 @@
+  * clips that start while the row is ON. OFF by default; the value is saved
+  * as the marker file A:\Z7RAW.ON. Log A:\Z7RVP.DAT as the probe.
+  */
++#ifndef Z7_NO_RAW_VIDEO
+ #define Z7_RAW_REC_MENU 1
++#endif
+ #include "lcd_raw_rec_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_raw_probe_checkpoint.c b/z7-native-modules/plugins/lcd_raw_probe_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_raw_probe_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_raw_probe_checkpoint.c
+@@ -5,6 +5,10 @@
+  * while recording, and a center crop of one frame copied to RAM during
+  * recording and written to the card after it. Log A:\Z7RVP.DAT, crops A:\Z7RCnn.RAW.
+  */
++#ifndef Z7_NO_RAW_VIDEO
+ #define Z7_RAW_PROBE 1
++#endif
+ #include "lcd_trap_fire_checkpoint.c"
++#ifdef Z7_RAW_PROBE
+ #include "raw_probe.h"
++#endif
+diff --git a/z7-native-modules/plugins/lcd_raw_rec_checkpoint.c b/z7-native-modules/plugins/lcd_raw_rec_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_raw_rec_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_raw_rec_checkpoint.c
+@@ -4,5 +4,7 @@
+  * each completed sensor bank written to A:\Z7RF<log digit><n>.RAW in one
+  * call while Nikon records. Log A:\Z7RVP.DAT as the probe.
+  */
++#ifndef Z7_NO_RAW_VIDEO
+ #define Z7_RAW_REC 1
++#endif
+ #include "lcd_raw_probe_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_screenshot_checkpoint.c b/z7-native-modules/plugins/lcd_screenshot_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_screenshot_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_screenshot_checkpoint.c
+@@ -5,6 +5,8 @@
+  * the selected screen layer as A:\\Z7SHnnnn.BMP. Without the file nothing
+  * changes. A developer tool for documenting the module's menus.
+  */
++#ifndef Z7_NO_SCREENSHOT
+ #define Z7_SCREENSHOT 1
+ #include "screenshot.h"
++#endif
+ #include "lcd_comp_ref_row_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_splash_checkpoint.c b/z7-native-modules/plugins/lcd_splash_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_splash_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_splash_checkpoint.c
+@@ -7,8 +7,10 @@
+  * A:\\Z7SPLASH.WAV plays with it. Without the files nothing changes. The splash hook runs from
+  * the composition reference's after-paint chain (comp_ref.h), after it.
+  */
++#ifndef Z7_NO_SPLASH
+ #define Z7_SPLASH 1
+ #define Z7_SPLASH_SOUND 1   /* A:\\Z7SPLASH.WAV with the splash (shutter_sound_playback.h) */
+ #include "module.h"
+ #include "splash.h"
++#endif
+ #include "lcd_screenshot_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_subject_track_checkpoint.c b/z7-native-modules/plugins/lcd_subject_track_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_subject_track_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_subject_track_checkpoint.c
+@@ -5,5 +5,7 @@
+  * or body change. a16 is OFF by default, so the module starts out as the
+  * native-placement build.
+  */
++#ifndef Z7_NO_SUBJECT_TRACK   /* a16 needs a15 */
+ #define Z7_SUBJECT_TRACK 1
++#endif
+ #include "lcd_native_placement_checkpoint.c"
+diff --git a/z7-native-modules/plugins/lcd_wonderlantern_checkpoint.c b/z7-native-modules/plugins/lcd_wonderlantern_checkpoint.c
+--- a/z7-native-modules/plugins/lcd_wonderlantern_checkpoint.c
++++ b/z7-native-modules/plugins/lcd_wonderlantern_checkpoint.c
+@@ -12,11 +12,19 @@
+  * The builder adds Z7_GRID_2X2 and Z7_BATTERY_RED. Every row defaults to
+  * OFF (or Nikon's own look), so the module starts out looking stock.
+  */
++#ifndef Z7_NO_WIDE_AF_DETECT
+ #define Z7_WIDE_AF_DETECT 1
++#endif
+ #define Z7_FOCAL_DISPLAY 1
++#ifndef Z7_NO_ISO_DOUBLE_PRESS
+ #define Z7_ISO_DOUBLE_PRESS 1
++#endif
++#ifndef Z7_NO_AF_ON_FUNCTION
+ #define Z7_AF_ON_FUNCTION 1
++#endif
++#ifndef Z7_NO_SUBSELECTOR_NAV
+ #define Z7_SUBSELECTOR_NAV 1
++#endif
+ #define Z7_TYPE_A_HORIZON 1
+ #define Z7_COMPACT_HISTOGRAM 1
+ #define Z7_SETTINGS_ROW_STYLE 1
+diff --git a/z7-native-modules/plugins/paint_chain.h b/z7-native-modules/plugins/paint_chain.h
+new file mode 100644
+--- /dev/null
++++ b/z7-native-modules/plugins/paint_chain.h
+@@ -0,0 +1,42 @@
++/* SPDX-License-Identifier: MIT. Independent original-Z7 C 3.80 work.
++ * The before/after-paint chain that comp_ref.h gives the start-up splash and
++ * the screenshot popup, for builds without the composition reference (d18).
++ * Same order and same rule: only the final combined registration, which has
++ * both the grid and the after-paint hook, is wrapped.
++ */
++#ifndef Z7_PAINT_CHAIN_H
++#define Z7_PAINT_CHAIN_H
++#include "display.h"
++static struct z7_display_hooks z7_pc_hooks_copy;
++static void (*z7_pc_chained_after)(void);
++static void z7_pc_after_paint(void)
++{
++    z7_pc_chained_after();
++#ifdef Z7_SCREENSHOT
++    z7_shot_after_paint();   /* screenshot.h: "Screenshot saved" text */
++#endif
++#ifdef Z7_SPLASH
++    z7_sp_after_paint();     /* splash.h: last, so it covers everything */
++#endif
++}
++#ifdef Z7_SPLASH
++static void (*z7_pc_chained_before)(void);
++static void z7_pc_before_paint(void)
++{
++    if (z7_pc_chained_before) z7_pc_chained_before();
++    z7_sp_before_paint();    /* splash.h: last, right before Nikon paints */
++}
++#endif
++static const struct z7_display_hooks *z7_pc_wrap_display(const struct z7_display_hooks *h)
++{
++    if (!h || !h->grid_source || !h->after_paint) return h;
++    z7_pc_hooks_copy=*h;
++    z7_pc_chained_after=h->after_paint;
++    z7_pc_hooks_copy.after_paint=z7_pc_after_paint;
++#ifdef Z7_SPLASH
++    z7_pc_chained_before=h->before_paint;
++    z7_pc_hooks_copy.before_paint=z7_pc_before_paint;
++#endif
++    return &z7_pc_hooks_copy;
++}
++#endif
+diff --git a/z7-native-modules/plugins/starlight_menu.h b/z7-native-modules/plugins/starlight_menu.h
+--- a/z7-native-modules/plugins/starlight_menu.h
++++ b/z7-native-modules/plugins/starlight_menu.h
+@@ -390,6 +390,8 @@ static uint32_t slv_toggle(void)
+ #endif
+ #ifdef Z7_SUBSELECTOR_NAV
+ #include "subselector_nav_menu.h"
++#elif defined(Z7_SCREENSHOT)
++#include "subselector_nav.h"   /* the input hook only: without its row f10 stays OFF */
+ #endif
+ #ifdef Z7_FOCAL_DISPLAY
+ #include "focal_display_menu.h"

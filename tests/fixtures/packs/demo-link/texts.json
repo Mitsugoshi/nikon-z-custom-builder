@@ -1,0 +1,214 @@
+{
+ "format": 1,
+ "groups": [
+  {
+   "id": "view",
+   "name": {
+    "en": "Display",
+    "zh": "显示"
+   }
+  },
+  {
+   "id": "look",
+   "name": {
+    "en": "Colours",
+    "zh": "色彩"
+   }
+  }
+ ],
+ "features": {
+  "demo_grid": {
+   "group": "view",
+   "name": {
+    "en": "Grid",
+    "zh": "网格"
+   },
+   "summary": {
+    "en": "Grid for the demo camera",
+    "zh": "演示相机的网格"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Shows lines."
+     },
+     {
+      "k": "li",
+      "t": "Three by three"
+     },
+     {
+      "k": "li",
+      "t": "Four by four"
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "显示网格线。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Lines are not in the picture."
+    ],
+    "zh": [
+     "照片中没有线条。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {},
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/example/demo-one/1111111111111111111111111111111111111111/grid.png",
+     "alt": "Grid on the screen"
+    }
+   ],
+   "where": {
+    "en": "Setup Menu > Grid",
+    "zh": "设定菜单 > 网格"
+   },
+   "guide": "https://github.com/example/demo-one/blob/main/grid.md"
+  },
+  "demo_zoom": {
+   "group": "view",
+   "name": {
+    "en": "Zoom",
+    "zh": "放大"
+   },
+   "summary": {
+    "en": "Zoom for the demo camera",
+    "zh": "演示相机的放大"
+   },
+   "about": {
+    "en": [],
+    "zh": []
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "Only tested in photo mode.",
+    "zh": "仅在照片模式下测试。"
+   },
+   "images": []
+  },
+  "demo_red": {
+   "group": "look",
+   "name": {
+    "en": "Red",
+    "zh": "红色"
+   },
+   "summary": {
+    "en": "Red for the demo camera",
+    "zh": "演示相机的红色"
+   },
+   "about": {
+    "en": [],
+    "zh": []
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {},
+   "images": []
+  },
+  "demo_blue": {
+   "group": "look",
+   "name": {
+    "en": "Blue",
+    "zh": "蓝色"
+   },
+   "summary": {
+    "en": "Blue for the demo camera",
+    "zh": "演示相机的蓝色"
+   },
+   "about": {
+    "en": [],
+    "zh": []
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "offline",
+   "stateNote": {},
+   "images": []
+  },
+  "demo_night": {
+   "group": "look",
+   "name": {
+    "en": "Night",
+    "zh": "夜间"
+   },
+   "summary": {
+    "en": "Night for the demo camera",
+    "zh": "演示相机的夜间"
+   },
+   "about": {
+    "en": [],
+    "zh": []
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {},
+   "images": []
+  },
+  "demo_day": {
+   "group": "look",
+   "name": {
+    "en": "Day",
+    "zh": "日间"
+   },
+   "summary": {
+    "en": "Day for the demo camera",
+    "zh": "演示相机的日间"
+   },
+   "about": {
+    "en": [],
+    "zh": []
+   },
+   "warnings": {
+    "en": [
+     "It replaces Night."
+    ],
+    "zh": [
+     "它会取代夜间。"
+    ]
+   },
+   "state": "unknown",
+   "stateNote": {},
+   "images": []
+  },
+  "demo_clock": {
+   "group": "view",
+   "name": {
+    "en": "Clock",
+    "zh": "时钟"
+   },
+   "summary": {
+    "en": "Clock for the demo camera",
+    "zh": "演示相机的时钟"
+   },
+   "about": {
+    "en": [],
+    "zh": []
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {},
+   "images": []
+  }
+ }
+}

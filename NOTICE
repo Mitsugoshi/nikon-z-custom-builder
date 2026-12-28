@@ -1,0 +1,28 @@
+Nikon Z custom builder
+======================
+
+The page, the linker and the scripts of this repository are under the MIT licence (LICENSE).
+This is an unofficial project. It is not made, checked or supported by Nikon. "Nikon" is a trademark of Nikon Corporation and
+is only used to say which cameras the files are for. This repository contains no Nikon firmware. The page is free of charge.
+
+The folders packs/<id>/ hold compiled code, data, texts and licence files of other projects. pack.json names the project and
+the exact commit. These parts keep their licences:
+
+packs/z7ii-upstream   JKWTCN/z7ii-extensions, MIT, Copyright (c) 2026 JKWTCN
+packs/z7ii-fork       tylermcm/z7ii-extensions, a fork of the project above, MIT, Copyright (c) 2026 JKWTCN
+  LICENSE                 the MIT licence of the project
+  LICENSE-BearSSL.txt     BearSSL, part of the wireless features
+  LICENSE-Menu-Font.txt   the font of the added menu texts
+  NOTICE                  data with its own terms: lens data from the Lensfun database (CC BY-SA 3.0, in the module through
+                          "pixel merge"), Adobe DNG technology, and the training pictures of the pet detection, two sets of
+                          which (CatFLW, DogFLW) are for non-commercial research only (CC BY-NC 4.0)
+  These files are in packs/<id>/files/. The page lists them with every build, and the ZIP and "Save to card" put them into the
+  folder CUSTOM-BUILDER-INFO.
+
+packs/z7-tylermcm     tylermcm/nikon-z7-extensions, module sources MIT, Copyright (c) 2026 JKWTCN, WonderLantern and the
+                      contributors of the project. packs/z7-tylermcm/files/LICENCES.TXT has the licences and credits and
+                      comes with every build in the same way. The project gives out sources only; these modules were
+                      compiled for this page.
+
+The names, descriptions, warnings and pictures of the features come from the documentation of these projects at the named
+commit and are under the same licences. Pictures are not copied; the page loads them from GitHub when "More" is opened.

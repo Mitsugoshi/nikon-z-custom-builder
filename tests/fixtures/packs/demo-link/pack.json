@@ -1,0 +1,249 @@
+{
+ "format": 1,
+ "id": "demo-link",
+ "camera": "Demo One",
+ "firmware": "X 1.00",
+ "kind": "link",
+ "source": {
+  "name": "example/demo-one",
+  "url": "https://github.com/example/demo-one",
+  "version": "v1.0",
+  "commit": "1111111111111111111111111111111111111111",
+  "licence": "MIT",
+  "author": "example",
+  "released": true
+ },
+ "host": {
+  "needs": "1.00-r1",
+  "guide": "https://github.com/example/demo-one/blob/main/guide.md",
+  "text": {
+   "en": "This camera needs the demo host once.",
+   "zh": "此相机需要先安装一次演示宿主。"
+  }
+ },
+ "install": {
+  "en": [
+   "Turn the camera off and take the battery out.",
+   "Copy all files.",
+   "To go back, put the old files back."
+  ],
+  "zh": [
+   "关机并取出电池。",
+   "复制所有文件。",
+   "要恢复，请放回旧文件。"
+  ]
+ },
+ "features": [
+  {
+   "id": "demo_grid",
+   "needs": [],
+   "size": 1200,
+   "settings": []
+  },
+  {
+   "id": "demo_zoom",
+   "needs": [
+    "demo_grid"
+   ],
+   "size": 1300,
+   "settings": [
+    "ZOOM.CFG"
+   ]
+  },
+  {
+   "id": "demo_red",
+   "needs": [],
+   "size": 1400,
+   "settings": []
+  },
+  {
+   "id": "demo_blue",
+   "needs": [],
+   "size": 1500,
+   "settings": []
+  },
+  {
+   "id": "demo_night",
+   "needs": [],
+   "size": 1600,
+   "settings": []
+  },
+  {
+   "id": "demo_day",
+   "needs": [],
+   "size": 1700,
+   "settings": [],
+   "default": false
+  },
+  {
+   "id": "demo_clock",
+   "needs": [],
+   "size": 1800,
+   "settings": [],
+   "fixed": {
+    "en": "The other parts read the time from it.",
+    "zh": "其他部分需要读取时间。"
+   }
+  }
+ ],
+ "together": [
+  [
+   "demo_red",
+   "demo_blue"
+  ]
+ ],
+ "conflicts": [
+  [
+   "demo_night",
+   "demo_day"
+  ]
+ ],
+ "start": "DEMOMAIN.BIN",
+ "card": [
+  {
+   "name": "DEMO.WAV",
+   "file": "files/DEMO.WAV",
+   "when": [
+    "demo_clock",
+    "demo_grid"
+   ]
+  },
+  {
+   "name": "SOUNDS/RED.WAV",
+   "file": "files/RED.WAV",
+   "when": [
+    "demo_red"
+   ],
+   "optional": true
+  },
+  {
+   "name": "LICENCE.TXT",
+   "file": "files/LICENCE.TXT",
+   "info": true
+  }
+ ],
+ "official": {
+  "DEMOMAIN.BIN": {
+   "file": "official/DEMOMAIN.BIN.gz",
+   "sha256": "b949e5d5b8fb0b2bd1f2905000c0edb8eae7bb8f29054f093230f5c89fc21df0"
+  }
+ },
+ "link": {
+  "objects": "objects.bin.gz",
+  "sha256": "2ce253353e22446a29ae67b2da1aa91e87896a0ca3117c97202e342853c7b0af",
+  "index": [
+   [
+    0,
+    1492
+   ],
+   [
+    1492,
+    1084
+   ],
+   [
+    2576,
+    1036
+   ],
+   [
+    3612,
+    1000
+   ],
+   [
+    4612,
+    968
+   ],
+   [
+    5580,
+    1076
+   ],
+   [
+    6656,
+    916
+   ],
+   [
+    7572,
+    920
+   ]
+  ],
+  "marker": {
+   "text": "@@BUILD@@",
+   "encodings": [
+    "ascii"
+   ]
+  },
+  "images": {
+   "DEMOMAIN.BIN": {
+    "magic": "DEMO",
+    "target": 24117362,
+    "entry": "demo_main",
+    "marked": true,
+    "defines": {},
+    "units": [
+     {
+      "name": "core.c",
+      "obj": 0
+     },
+     {
+      "name": "grid.c",
+      "obj": 1
+     },
+     {
+      "name": "zoom.c",
+      "obj": 2
+     },
+     {
+      "name": "red.c",
+      "obj": 3
+     },
+     {
+      "name": "blue.c",
+      "obj": 4
+     },
+     {
+      "name": "night.c",
+      "obj": 5
+     },
+     {
+      "name": "day.c",
+      "obj": 6
+     },
+     {
+      "name": "clock.c",
+      "obj": 7
+     }
+    ],
+    "core": [
+     0
+    ],
+    "features": {
+     "demo_grid": [
+      1
+     ],
+     "demo_zoom": [
+      2
+     ],
+     "demo_red": [
+      3
+     ],
+     "demo_blue": [
+      4
+     ],
+     "demo_night": [
+      5
+     ],
+     "demo_day": [
+      6
+     ],
+     "demo_clock": [
+      7
+     ]
+    },
+    "absent": {},
+    "empty": {
+     "size": 8
+    },
+    "zero": {}
+   }
+  }
+ }
+}

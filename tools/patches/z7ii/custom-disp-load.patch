@@ -1,0 +1,17 @@
+Custom DISP: a page saved by a full build keeps its waveform when only the virtual horizon is left out, and the other way round.
+
+--- extensions/plugins/custom_disp/settings.c
++++ extensions/plugins/custom_disp/settings.c
+@@ -104,8 +104,10 @@
+     }
+     u32 requested=0;
+     for (u32 i=1;i<DISP_WORDS;++i) requested|=words[i];
+-    if (!z72_lcd_prepare_options(requested))
+-        for (u32 i=1;i<DISP_WORDS;++i) words[i]&=~(Z72_LCD_LEVEL_MASK|Z72_LCD_WAVEFORM);
++    const u32 owned[]={Z72_LCD_LEVEL_MASK,Z72_LCD_WAVEFORM};
++    for (u32 o=0;o<2;++o)
++        if (!z72_lcd_prepare_options(requested&owned[o]))
++            for (u32 i=1;i<DISP_WORDS;++i) words[i]&=~owned[o];
+     publish(target,words);
+     return page_number(target,extension_settings_select(&files[target].page));
+ }

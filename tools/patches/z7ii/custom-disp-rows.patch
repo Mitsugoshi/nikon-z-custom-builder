@@ -1,0 +1,59 @@
+Custom DISP: no rows for features that are left out. Turning such a row on made saving the page fail or changed nothing.
+
+--- extensions/plugins/custom_disp/menu.c
++++ extensions/plugins/custom_disp/menu.c
+@@ -34,2 +34,34 @@
+ 
++/* A left-out feature has an empty record. Without it these rows change nothing. */
++#define PEER(name) extern __attribute__((visibility("hidden"))) const struct z72_feature name
++PEER(z72_focal_length); PEER(z72_ev_display); PEER(z72_battery_percent); PEER(z72_new_horizon);
++PEER(z72_histogram_horizon); PEER(z72_framing_grid); PEER(z72_photo_highlights);
++static int has(u32 f)
++{
++    switch (f) {
++    case FOCAL: return z72_focal_length.prepare_hooks!=0;
++    case EV: return z72_ev_display.update_live!=0;
++    case BATTERY: return z72_battery_percent.prepare_hooks!=0;
++    case LEVEL: return z72_new_horizon.prepare_hooks!=0;
++    case GRAPH: return z72_histogram_horizon.prepare_hooks!=0;
++    case GRID: return z72_framing_grid.load_settings!=0;
++    case HIGHLIGHTS: return z72_photo_highlights.prepare_hooks!=0;
++    }
++    return 1;
++}
++/* The camera itself draws a level, the focal length of power zooms and the movie histogram. */
++static int has_row(u32 f,int native)
++{
++    return has(f) || (!native && (f==LEVEL || f==FOCAL || (f==GRAPH && mode==DISP_MOVIE)));
++}
++static int has_native_page(void)
++{
++    return has(FOCAL) || has(EV) || has(LEVEL) || has(GRAPH) || (has(BATTERY) && side!=DISP_EVF);
++}
++static u32 without_owner(void)
++{
++    return (has(EV) ? 0 : DISP_EV) | (has(BATTERY) ? 0 : Z72_LCD_BATTERY) | (has(GRID) ? 0 : DISP_GRID_MASK) |
++        (has(HIGHLIGHTS) ? 0 : DISP_HIGHLIGHTS) | (has(GRAPH) || mode==DISP_MOVIE ? 0 : DISP_HISTOGRAM);
++}
++
+ static const unsigned short *label(u32 language,u32 offset)
+@@ -108,3 +140,3 @@
+     if (!editing) screen.page=field()<DISP_LIVE_PAGES ? field() : EDIT_NATIVE;
+-    screen.layout=disp_draft[1+screen.page];
++    screen.layout=disp_draft[1+screen.page]&~without_owner();
+     screen.flags=disp_draft[0];
+@@ -132,5 +164,5 @@
+         if (!editing) {
+-            if (f>NATIVE || (f==INFO_APP && screen.target!=DISP_LCD)) continue;
++            if (f>NATIVE || (f==INFO_APP && screen.target!=DISP_LCD) || (f==NATIVE && !has_native_page())) continue;
+         } else {
+-            if (f<=NATIVE || (f==BATTERY && side==DISP_EVF)) continue;
++            if (f<=NATIVE || (f==BATTERY && side==DISP_EVF) || !has_row(f,screen.page==EDIT_NATIVE)) continue;
+             if (screen.page==EDIT_NATIVE) {
+@@ -174,2 +206,6 @@
+         *word=(v&~DISP_GRID_MASK)|((u32)next[z72_lcd_grid_style(v)]<<Z72_LCD_GRID_SHIFT);
++    } else if (f==LEVEL && !has(f)) {
++        *word=(v&~Z72_LCD_LEVEL_MASK)^DISP_HORIZON;
++    } else if (f==GRAPH && !has(f)) {
++        *word=(v&~Z72_LCD_WAVEFORM)^DISP_HISTOGRAM;
+     } else if (f==LEVEL) {

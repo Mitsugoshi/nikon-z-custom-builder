@@ -1,0 +1,1 @@
+MIT, made up for the tests.
