@@ -34,7 +34,7 @@ Map, per feature ("..." = search string for whole sentences; "A >> B" = sentence
     where     key or {en, zh}, or [key or {en, zh}, file, "proof"]
     images    ["name.jpg" or ["name.jpg", "alt"]]    group    group id when no row gives it
 """
-import argparse, ast, json, os, re, sys
+import argparse, ast, difflib, json, os, re, sys
 from pathlib import Path
 from urllib.parse import quote as urlquote
 
@@ -255,12 +255,8 @@ class Texts:
         if not spec:
             return
         t = {k: self.table(s) for k, s in spec.items()}
-        if len(t['en']) != len(t['zh']):
-            raise Shape(f"README tables differ: {len(t['en'])} English and {len(t['zh'])} Chinese rows")
         ids = self.conf.get('groups', {})
-        for e, z in zip(t['en'], t['zh']):
-            if (e['link'] or '').split('#')[0] != (z['link'] or '').split('#')[0]:
-                raise Shape(f"README rows do not line up: {spec['en']['file']}:{e['line']} and {spec['zh']['file']}:{z['line']}")
+        for e, z in self.pairs(t, spec):
             gid = ids.get(e['group']) or slug(e['group'])
             if e['group'] not in ids:
                 self.notes.append(f"new README category: {e['group']}")
@@ -268,6 +264,17 @@ class Texts:
             if gid not in [g['id'] for g in self.groups]:
                 self.groups.append({'id': gid, 'name': {'en': e['group'], 'zh': z['group']}})
             self.rows.append({'en': e, 'zh': z, 'group': gid})
+
+    def pairs(self, t, spec):
+        """English and Chinese rows with the same links. A row that only one README has is reported and not used."""
+        links = {k: [(r['link'] or '').split('#')[0] for r in t[k]] for k in LANGS}
+        for kind, a, b, c, d in difflib.SequenceMatcher(None, links['en'], links['zh'], False).get_opcodes():
+            if kind == 'replace':
+                raise Shape(f"README rows do not line up: {spec['en']['file']}:{t['en'][a]['line']} and {spec['zh']['file']}:{t['zh'][c]['line']}")
+            for k, r in [('en', r) for r in t['en'][a:b]] + [('zh', r) for r in t['zh'][c:d]] if kind != 'equal' else []:
+                self.notes.append(f"README row only in {spec[k]['file']}: {r['title']}")
+            if kind == 'equal':
+                yield from zip(t['en'][a:b], t['zh'][c:d])
 
     def row(self, title):
         return next((r for r in self.rows if r['en']['title'] == title), None)

@@ -130,6 +130,8 @@ too, because the camera keeps the file next to the image while it loads. The num
 limit: leaving features out only makes them fewer.
 `ALL` separates the project's own objects from those of custom builds (version with the build id, patches in
 `tools/patches/`). A pack is only written when every feature alone, and everything without it, has all its symbols.
+Line 1 of a patch says what it is for. Line 2 can limit it: `Only for trees with: PATH` or `Only for trees without: PATH`.
+When patches no longer fit, the tool names all of them. The daily job shows the names as errors.
 
 ### prebuilt
     "prebuilt": { "name": "Z7APP.BIN", "switches": ["feature ids, one per character of the key"],

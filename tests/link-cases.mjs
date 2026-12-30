@@ -40,6 +40,12 @@ export function cases(pack) {
     'no-horizon': without(pack, 'new_horizon', 'battery_percent', 'framing_grid'),
     'no-merge': without(pack, 'pixel_merge'),
     'no-scroll': without(pack, 'menu_scroll'),   // almost everything, but already a custom build
+    switches: only(pack, 'operation_improvements'),   // the page with the switches of other features, without them
+    'no-switches': without(pack, 'operation_improvements'),
+    'one-switch': only(pack, 'iso_double_click'),
+    zoom: only(pack, 'digital_teleconverter'),
+    'no-zoom': without(pack, 'digital_teleconverter'),
+    'no-wide': without(pack, 'custom_wide_af'),
   };
   // Random ones, the same on every run.
   let seed = 7;

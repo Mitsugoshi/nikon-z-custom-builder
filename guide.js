@@ -13,10 +13,14 @@ const PRESS = {
   z72_filtered_playback: { i: /press i and choose/ },
   z72_flexible_color: { multi: /multi selector/, dial: /command dial/ },
   z72_release_mode: { i: /photo i menu/, release: /release-mode button/ },
+  z72_hplus: { shutter: /Hold the camera's shutter-release button/ },
+  z72_afc_tracking: { shutter: /Half-press the shutter/, afon: /hold AF-ON/ },
+  z72_movie_nlog: { rec: /press REC/ },
   z72_pixel_shift: { shutter: /press the shutter-release button/ },
   z72_pre_capture: { shutter: /Half-press the shutter/, afon: /press AF-ON/ },
   z72_lcd_playback: { monitor: /monitor mode button/ },
   z72_lcd_menus: { monitor: /monitor mode button/, menu: /MENU button/ },
+  z72_operation_improvements: { monitor: /monitor mode button/, menu: /MENU button/ },
   z72_histogram_horizon: { disp: /press DISP/ },
   z72_screenshots: { fn1: /Fn1/, fn2: /Fn2/, afon: /AF-ON/, sub: /sub-selector center/, rec: /movie-record button/ },
   z72_trap_focus: { shutter: /shutter button halfway/, afon: /hold AF-ON/ },
@@ -52,6 +56,7 @@ export function buttons(id, texts) {
 // Lists that are numbered 1, 2, 3 in the guide, and how many of their items are steps. Lists of which the texts here leave
 // out a step are not in this table, because their numbers would be wrong.
 const both = Object.fromEntries(['z72_open_gate', 'z72_custom_disp', 'z72_custom_movie_disp', 'z72_f2_controls', 'z72_android_mta_send',
-  'z72_subject_tracking', 'z72_pet_af', 'z72_custom_wide_af', 'z72_bird_af'].map(id => [id, 99]));
+  'z72_subject_tracking', 'z72_pet_af', 'z72_custom_wide_af', 'z72_bird_af', 'z72_hplus', 'z72_afc_tracking'].map(id => [id, 99]));
+both.z72_movie_nlog = 4;   // the list about recording
 const STEPS = { en: { ...both, z72_ftp_upload: 99, z7_trap_focus: 4, z7_pixel_shift: 99 }, zh: { ...both, z72_non_cpu_focus: 99 } };
 export const inOrder = (id, lang) => STEPS[lang]?.[id] ?? 0;

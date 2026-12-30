@@ -158,6 +158,7 @@ figure img { display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 2
 /* the colon and the space are for copying and reading aloud, the columns do not need them */
 .facts .colon { opacity: 0; }
 .facts .gap { font-size: 0; line-height: 0; }
+.facts .value { display: inline-block; vertical-align: top; width: 100%; }      /* a name in two lines must not push the lines of the text apart */
 .inorder { padding-left: 1.7em; }
 .inorder li { padding-left: .1em; }
 .inorder li + li { margin-top: 8px; }

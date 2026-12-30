@@ -1,0 +1,18 @@
+f2: no Cycle subject detection when custom_wide_af is left out. It has the names of the subjects, so the page was empty.
+Only for trees with: extensions/sdk/menu/subject_areas.c
+
+--- extensions/plugins/af_area_shortcut/menu.c
++++ extensions/plugins/af_area_shortcut/menu.c
+@@ -25,8 +25,12 @@
+     return labels[language][offset];
+ }
+ 
++/* Empty record when custom_wide_af is left out. */
++extern __attribute__((visibility("hidden"))) const struct z72_feature z72_custom_wide_af;
++
+ static void bind(u32 first,u32 icon)
+ {
++    if (!z72_custom_wide_af.photo_af) af_cycle_action.next=af_subject_cycle_action.next;
+     (void)icon;
+     af_cycle_action.title=first;
+     af_subject_cycle_action.title=first+2;

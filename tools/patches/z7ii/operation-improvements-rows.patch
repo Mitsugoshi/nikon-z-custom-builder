@@ -1,0 +1,88 @@
+Operation improvements: no switches for features that are left out. Such a row showed OFF and could not be turned on.
+Only for trees without: extensions/sdk/menu/menu_placement.c
+
+--- extensions/plugins/operation_improvements/menu.c
++++ extensions/plugins/operation_improvements/menu.c
+@@ -17,13 +17,31 @@
+ enum { ROOT_ID=0x3810u, CHOICE_ID=ROOT_ID+ROWS };
+ enum { FIRST_TITLE=1, FIRST_HELP=FIRST_TITLE+ROWS, LABEL_COUNT=FIRST_HELP+LCD_OPTIONS };
+ static struct {
+-    u32 header[6],title[24],rows[ROWS][7],maps[ROWS];
++    u32 header[6],layout[4],title[24],rows[ROWS][7],maps[ROWS];
+     u32 events[ROWS][ROTATION_EVENTS+1][4],callbacks[5];
+ } root;
+ static struct setup_switch_menu choice;
+ static z72_open_setup_choice open_page;
+ static u32 editing;
+ 
++/* A left-out feature has an empty record. Its switch gets no row. */
++#define PEER(name) extern __attribute__((visibility("hidden"))) const struct z72_feature name
++PEER(z72_menu_scroll); PEER(z72_iso_double_click); PEER(z72_portrait_display);
++PEER(z72_release_mode); PEER(z72_burst_playback);
++static unsigned char shown[ROWS]; /* What each row switches. The LCD options are always first. */
++static int has(u32 option)
++{
++    switch (option) {
++    case ANIMATION: return z72_menu_scroll.load_settings!=0;
++    case ISO_SHORTCUT: return z72_iso_double_click.observe_input!=0;
++    case AUTO_ROTATE: return z72_portrait_display.load_settings!=0;
++    case RELEASE_AUTO: return z72_release_mode.load_settings!=0;
++    case BURST_PLAYBACK: return z72_burst_playback.load_settings!=0;
++    case PANEL_BATTERY: return panel_supported();
++    }
++    return 1;
++}
++
+ static u32 selected(u32 row)
+ {
+     switch (row) {
+@@ -40,7 +58,7 @@
+ static void refresh(void)
+ {
+     for (u32 row=0;row<(root.header[5]&0xffffu);++row)
+-        z72_value_image(root.rows[row],selected(row) ? Z72_VALUE_ON : Z72_VALUE_OFF);
++        z72_value_image(root.rows[row],selected(shown[row]) ? Z72_VALUE_ON : Z72_VALUE_OFF);
+ }
+ 
+ static void root_init(const u32 *page)
+@@ -68,7 +86,7 @@
+     const volatile unsigned short *cursor=(const volatile unsigned short *)(ROTATION_PAGE+0x16);
+     u32 row=cursor[0]+cursor[1];
+     if (row>=(root.header[5]&0xffffu)) return 1;
+-    editing=row;
++    editing=shown[row];
+     choice.title[0]=root.rows[row][0];
+     return z72_setup_menu_show_child(root.header,choice.header,choice.callbacks);
+ }
+@@ -112,12 +130,16 @@
+     /* Keep Setup's eight visible rows and value column. The low half of
+      * header[5] holds the full list count for native scrolling. */
+     root.header[0]=list[0];
+-    root.header[1]=list[1];
++    for (u32 i=0;i<4;++i) root.layout[i]=((const u32 *)list[1])[i];
++    root.header[1]=(u32)root.layout;
+     root.header[2]=(u32)root.title;
+     root.header[3]=(u32)root.rows;
+     root.header[4]=(u32)root.maps;
+-    const u32 count=panel_supported() ? ROWS : PANEL_BATTERY;
+-    root.header[5]=(list[5]&0xffff0000u)|count;
++    u32 count=0,visible=list[5]>>16;
++    for (u32 option=0;option<ROWS;++option)
++        if (has(option)) shown[count++]=(unsigned char)option;
++    if (count<visible) root.layout[0]=visible=count;
++    root.header[5]=(visible<<16)|count;
+     for (u32 i=0;i<24;++i) root.title[i]=choice.title[i];
+     root.title[0]=text;
+     root.callbacks[0]=(u32)root_init;
+@@ -126,9 +148,9 @@
+     for (u32 row=0;row<count;++row) {
+         u32 *item=root.rows[row];
+         for (u32 i=0;i<7;++i) item[i]=((const u32 *)list[3])[i];
+-        item[0]=text+FIRST_TITLE+row;
++        item[0]=text+FIRST_TITLE+shown[row];
+         item[1]=item[2]=Z72_HELP_NONE;
+-        item[6]=ROOT_ID+row;
++        item[6]=ROOT_ID+shown[row];
+         root.maps[row]=(u32)root.events[row];
+         for (u32 i=0;i<ROTATION_EVENTS;++i) {
+             u32 *event=root.events[row][i];

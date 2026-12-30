@@ -15,7 +15,6 @@ NEEDS = {
     "z72_battery_percent": ["z72_custom_disp"],   # these three are switched on in the Custom DISP pages only
     "z72_focal_length": ["z72_custom_disp"],
     "z72_new_horizon": ["z72_custom_disp"],
-    "z72_lcd_menus": ["z72_lcd_playback"],
     # The G2 button pages are built on the button list of f2_controls: g2_install() gives up without it.
     "z72_movie_af": ["z72_subject_boxes", "z72_screenshots", "z72_custom_wide_af", "z72_af_area_shortcut", "z72_f2_controls"],
     "z72_movie_wide": ["z72_custom_wide_af", "z72_movie_af"],
@@ -31,8 +30,16 @@ NEEDS_IF_USED = [
     # Holding a button for another AF area focuses with the AF-ON engine of trap_focus and refuses without it.
     ("z72_af_area_shortcut", "trap_button_focus", "z72_trap_focus"),
     # Zooming into a cropped RAW relies on the metadata hook of the Open Gate playback.
-    ("z72_photo_xpan", "z72_open_gate_playback_state", "z72_open_gate_playback"),
+    ("z72_photo_xpan", "z72_xpan_stale_metadata", "z72_open_gate_playback"),
 ]
+# Pages with switches of other features: page -> {feature: function that saves its switch}. When the page calls the
+# function, the feature has no switch anywhere else. Without the page it could never be turned on, or not again.
+SWITCHES = {
+    "z72_operation_improvements": {
+        "z72_menu_scroll": "menu_scroll_save", "z72_iso_double_click": "iso_set_enabled",
+        "z72_portrait_display": "rotation_set_enabled", "z72_burst_playback": "burst_playback_set_enabled",
+        "z72_control_panel_battery": "panel_set_enabled"},   # z72_release_mode also works without its switch
+}
 TOGETHER = [["z72_flexible_color", "z72_film_simulation", "z72_soft_glow"]]
 FIXED = {
     "z72_firmware_info": {
@@ -76,7 +83,27 @@ SLAVE_OWNERS = {
 # Neutral answers for calls into a feature that is left out: function -> header, definition.
 # Only the functions a tree really has are used.
 ABSENT = {
+    "z72_menu_scroll": {
+        "menu_scroll_enabled": ("plugins/menu_scroll/menu_scroll.h", "unsigned menu_scroll_enabled(void) { return 0; }"),
+        "menu_scroll_save": ("plugins/menu_scroll/menu_scroll.h", "int menu_scroll_save(unsigned v) { (void)v; return 0; }")},
+    "z72_iso_double_click": {
+        "iso_enabled": ("plugins/iso_double_click/iso.h", "z72_u32 iso_enabled(void) { return 0; }"),
+        "iso_set_enabled": ("plugins/iso_double_click/iso.h", "int iso_set_enabled(z72_u32 v) { (void)v; return 0; }")},
+    "z72_portrait_display": {
+        "rotation_enabled": ("plugins/portrait_display/portrait.h", "u32 rotation_enabled(void) { return 0; }"),
+        "rotation_set_enabled": ("plugins/portrait_display/portrait.h", "int rotation_set_enabled(u32 v) { (void)v; return 0; }")},
+    "z72_release_mode": {
+        "release_auto_apply_enabled": ("plugins/release_mode/settings.h", "z72_u32 release_auto_apply_enabled(void) { return 0; }"),
+        "release_auto_apply_save": ("plugins/release_mode/settings.h",
+                                    "int release_auto_apply_save(z72_u32 v) { (void)v; return 0; }")},
+    "z72_control_panel_battery": {
+        "panel_enabled": ("plugins/control_panel_battery/panel.h", "int panel_enabled(void) { return 0; }"),
+        "panel_supported": ("plugins/control_panel_battery/panel.h", "int panel_supported(void) { return 0; }"),
+        "panel_set_enabled": ("plugins/control_panel_battery/panel.h", "int panel_set_enabled(z72_u32 v) { (void)v; return 0; }")},
     "z72_burst_playback": {
+        "burst_playback_enabled": ("plugins/burst_playback/burst.h", "int burst_playback_enabled(void) { return 0; }"),
+        "burst_playback_set_enabled": ("plugins/burst_playback/burst.h",
+                                       "int burst_playback_set_enabled(z72_u32 v) { (void)v; return 0; }"),
         "burst_snapshot": ("plugins/burst_playback/burst.h", "int burst_snapshot(int allow) { (void)allow; return 0; }"),
         "burst_browsing": ("plugins/burst_playback/burst.h", "int burst_browsing(z72_u32 mode) { (void)mode; return 0; }"),
         "burst_visible": ("plugins/burst_playback/burst.h", "int burst_visible(z72_u32 id) { (void)id; return 1; }"),

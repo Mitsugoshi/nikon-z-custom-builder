@@ -62,10 +62,16 @@ class Rules:
     def __init__(self, tree, features):
         self.features = list(features)
         self.needs = {f: list(rules.NEEDS.get(f, [])) for f in features}
-        for f, function, need in rules.NEEDS_IF_USED:
+        def uses(f, function):
             folders = {(tree / "extensions/plugins" / s).parent for s in features.get(f, ())}
-            if any(re.search(rf"\b{function}\b", p.read_text("utf-8")) for d in folders for p in d.glob("*.[ch]")):
+            return any(re.search(rf"\b{function}\b", p.read_text("utf-8")) for d in folders for p in d.glob("*.[ch]"))
+        for f, function, need in rules.NEEDS_IF_USED:
+            if uses(f, function):
                 self.needs[f].append(need)
+        for page, switches in rules.SWITCHES.items():
+            for f, function in switches.items():
+                if f in features and uses(page, function):
+                    self.needs[f].append(page)
         known = lambda names: [n for n in names if n in features]
         for f in features:
             if known(self.needs[f]) != self.needs[f]:
@@ -90,12 +96,21 @@ class Rules:
 def patched_tree(tree, out, version):
     """A second copy of the sources for builds with something left out: small patches and a version with a build id."""
     shutil.copytree(tree / "extensions", out / "extensions")
+    failed = []
     for patch in sorted((HERE / "patches/z7ii").glob("*.patch")):
         reason, only = (patch.read_text("utf-8").splitlines() + [""])[:2]
-        if only.startswith("Only for trees with: ") and not (tree / only.split(": ")[1]).exists():
+        only = re.match(r"Only for trees (with|without): (.+)", only)
+        if only and (tree / only[2]).exists() != (only[1] == "with"):
             continue
         print("patch:", reason)
-        subprocess.run(["patch", "-p0", "-F0", "-s", "--no-backup-if-mismatch", "-d", out, "-i", patch], check=True)
+        done = subprocess.run(["patch", "-p0", "-F0", "-s", "--no-backup-if-mismatch", "-d", out, "-i", patch],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if done.returncode:
+            failed.append(f"{patch.name}: {' '.join(done.stdout.split())}")
+    if failed:
+        if "GITHUB_ACTIONS" in os.environ:
+            print(*(f"::error::Patch does not fit {version}: {f}" for f in failed), sep="\n")
+        raise SystemExit(f"Renew these patches for {version}, or delete them if the project has fixed it:\n  " + "\n  ".join(failed))
     header = out / "extensions/sdk/core/version.h"
     text, count = re.subn(rf'"{re.escape(version)}"', f'"{version}-custom.{MARKER}"', header.read_text("utf-8"))
     if count != 1:
@@ -226,6 +241,9 @@ def settings_of(tree, sources):
     found = set()
     for source in sources:
         text = (tree / "extensions/plugins" / source).read_text("utf-8")
+        for header in re.findall(r'#include "([\w.]+)"', text):   # some features keep their settings in a header of their own
+            if (tree / "extensions/plugins" / source).with_name(header).is_file():
+                text += (tree / "extensions/plugins" / source).with_name(header).read_text("utf-8")
         names = dict(re.findall(r'#define (\w+) ("[A-Z0-9_]+")', text))
         for name in re.findall(r'Z72_EXTENSION_SETTINGS\(("?\w+"?)', text):
             found.add(names.get(name, name).strip('"') + ".CFG")

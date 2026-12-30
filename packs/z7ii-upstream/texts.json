@@ -45,6 +45,91 @@
   }
  ],
  "features": {
+  "z72_hplus": {
+   "group": "photo",
+   "name": {
+    "en": "Electronic shutter H+ boost",
+    "zh": "电子快门 H+ 提速"
+   },
+   "summary": {
+    "en": "Speeds up silent H+ bursts with large FX 12-bit or 14-bit RAW and RAW + JPEG. Off by default. Gains may be smaller with subject detection.",
+    "zh": "开启静音拍摄后，提高 FX 大尺寸 12 位和 14 位 RAW、RAW + JPEG 的 H+ 连拍速度。默认关闭，开启主体识别时提速幅度可能较小。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Starting with v0.48.0, the Z 7II can shoot faster bursts in H+ during silent photography. The boost is off by default."
+     },
+     {
+      "k": "li",
+      "t": "In the Photo Shooting Menu, turn on Silent photography and Electronic shutter H+ boost."
+     },
+     {
+      "k": "li",
+      "t": "Select H+, the FX image area and Large image size. Choose RAW or RAW + JPEG with 12-bit or 14-bit NEF recording."
+     },
+     {
+      "k": "li",
+      "t": "Hold the camera's shutter-release button to shoot a burst. Release it to stop. Select OFF to restore stock timing. The switch leaves image quality, release mode and shutter speed unchanged."
+     },
+     {
+      "k": "h",
+      "t": "Speed and limitations"
+     },
+     {
+      "k": "p",
+      "t": "The boost can continue beyond eight shots. Exposure, focus, the camera's burst limit, buffer capacity and card write speed affect burst speed and length. With subject detection in Wide-area AF (L), Auto-area AF or extensions based on these modes, only the interval between capture requests changes. The camera retains stock sensor and image transfer timing, so gains may be small. JPEG-only shooting, the mechanical shutter and video are unaffected."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "从 v0.48.0 起，Z 7II 可在静音拍摄时提高 H+ 连拍速度。开关默认关闭。"
+     },
+     {
+      "k": "li",
+      "t": "在照片拍摄菜单中开启静音拍摄和电子快门 H+ 提速。"
+     },
+     {
+      "k": "li",
+      "t": "选择 H+ 释放模式、FX 影像区域和大尺寸。画质选择 RAW 或 RAW + JPEG，NEF 可用 12 位或 14 位。"
+     },
+     {
+      "k": "li",
+      "t": "按住机身快门连拍，松开结束。选择 OFF 可恢复原厂连拍时序。开关不会替你改变画质、释放模式或快门速度。"
+     },
+     {
+      "k": "h",
+      "t": "速度与限制"
+     },
+     {
+      "k": "p",
+      "t": "扩展没有前 8 张的限制。实际速度和连续张数取决于曝光、对焦、机身连拍上限、缓冲和写卡速度。宽区域 L 或自动区域开启主体识别时，包括使用这些区域的扩展模式，只缩短拍摄请求间隔，保留原厂传感器和图像传输时序，提速幅度可能很小。仅 JPEG、机械快门和视频不适用。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "If part of an image looks corrupted or live view fails to return, stop shooting. Wait for the card access lamp to go out, restart the camera, turn the boost off and keep the affected photos."
+    ],
+    "zh": [
+     "如出现画面局部异常或拍后取景未恢复，请停止拍摄，等写卡灯熄灭后关机重启，关闭提速并保留相关照片。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Using single-point AF-C at 1/50 s with RAW + JPEG Fine, a Z 7II averaged 10.67 fps over 44 shots at 12 bits and 8.87 fps over 38 shots at 14 bits.",
+    "zh": "Z 7II 实机验收中，使用 AF-C 单点、1/50 秒和 RAW + JPEG Fine，12 位连续 44 张平均 10.67 fps，14 位连续 38 张平均 8.87 fps。"
+   },
+   "where": {
+    "en": "Photo Shooting Menu",
+    "zh": "照片拍摄菜单"
+   },
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/hplus.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/hplus.md",
+   "images": []
+  },
   "z72_iso_double_click": {
    "group": "controls",
    "name": {
@@ -52,8 +137,8 @@
     "zh": "按两次 ISO 切换"
    },
    "summary": {
-    "en": "Enable in the Setup Menu, then press ISO twice within 350 ms to switch between auto and manual ISO",
-    "zh": "在设定菜单开启后，350 毫秒内双击 ISO 键可切换自动和手动 ISO"
+    "en": "Enable under Setup Menu → Operation improvements, then press ISO twice within 350 ms to switch between auto and manual ISO",
+    "zh": "在「设定菜单 → 操作改进」开启后，350 毫秒内双击 ISO 键可切换自动和手动 ISO"
    },
    "about": {
     "en": [],
@@ -66,10 +151,18 @@
    "state": "unknown",
    "stateNote": {},
    "where": {
-    "en": "Setup Menu",
-    "zh": "设定菜单"
+    "en": "Setup Menu, Operation improvements, Double-press ISO shortcut",
+    "zh": "设定菜单，操作改进，按两次 ISO 切换"
    },
-   "images": []
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/operation-improvements-r4.png",
+     "alt": {
+      "en": "Double-press ISO shortcut on the Operation improvements page (Chinese menu)",
+      "zh": "「操作改进」页面中的「按两次 ISO 切换」"
+     }
+    }
+   ]
   },
   "z72_movie_limit": {
    "group": "video",
@@ -136,17 +229,17 @@
     "en": "Works by itself, no menu item",
     "zh": "自动生效，没有菜单项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-recording-limit.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-recording-limit.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-movie-duration-standby.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-movie-duration-standby.jpg",
      "alt": {
       "en": "Extended countdown in movie standby",
       "zh": "视频待机时延长后的倒计时"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-movie-duration-recording.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-movie-duration-recording.jpg",
      "alt": {
       "en": "Extended countdown while recording",
       "zh": "录制时延长后的倒计时"
@@ -198,8 +291,8 @@
     "en": "Works by itself, no menu item",
     "zh": "自动生效，没有菜单项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/video-rotation.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/video-rotation.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/video-rotation.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/video-rotation.md",
    "images": []
   },
   "z72_movie_raw": {
@@ -216,6 +309,10 @@
     "en": [
      {
       "k": "p",
+      "t": "RAW video and internal N-Log are mutually exclusive. Stop recording and turn off N-Log recording before switching to RAW."
+     },
+     {
+      "k": "p",
       "t": "Open RAW video recording below Video file type in the video shooting menu. Record ZRV alone or alongside normal video. When splitting is enabled, .ZRV is followed by .Z00, .Z01, and so on."
      },
      {
@@ -228,6 +325,10 @@
      }
     ],
     "zh": [
+     {
+      "k": "p",
+      "t": "RAW 视频和 1080P25P N-Log 内录不能同时开启。切换前请先停录，关闭「N-Log 视频录制」。"
+     },
      {
       "k": "p",
       "t": "在视频拍摄菜单的「视频文件类型」下一项打开「RAW 视频录制」。可单录 ZRV，也可同时保存普通视频。选择分段时，首段为 .ZRV，续段为 .Z00、.Z01 等。"
@@ -259,18 +360,18 @@
     "en": "Movie Shooting Menu",
     "zh": "视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-raw.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-raw.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-raw.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-raw.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-raw-icon-standby.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-raw-icon-standby.jpg",
      "alt": {
       "en": "White RAW icon during movie standby",
       "zh": "视频待机时的白色 RAW 图标"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-raw-icon-recording.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-raw-icon-recording.jpg",
      "alt": {
       "en": "Red RAW icon during recording",
       "zh": "录制时的红色 RAW 图标"
@@ -351,8 +452,8 @@
     "en": "Movie Shooting Menu",
     "zh": "视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-slow-shutter.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-slow-shutter.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-slow-shutter.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-slow-shutter.md",
    "images": []
   },
   "z72_open_gate": {
@@ -377,7 +478,7 @@
      },
      {
       "k": "li",
-      "t": "Stop recording and turn off RAW video and movie slow shutter before switching to Open Gate."
+      "t": "Stop recording and turn off RAW video, internal N-Log and movie slow shutter before switching to Open Gate."
      },
      {
       "k": "li",
@@ -395,7 +496,7 @@
      },
      {
       "k": "li",
-      "t": "关闭扩展里的 RAW 视频和视频慢门。这两项功能与 Open Gate 共用视频处理资源，切换前先退出当前录像。"
+      "t": "停止录制，关闭 RAW 视频、1080P25P N-Log 内录和视频慢门，释放 Open Gate 需要的视频处理资源。"
      },
      {
       "k": "li",
@@ -417,10 +518,10 @@
    },
    "warnings": {
     "en": [
-     "Stop recording, disable RAW video and movie slow shutter, then select a 1372P rate under Frame size/frame rate."
+     "Stop recording, disable RAW video, internal N-Log and movie slow shutter, then select a 1372P rate under Frame size/frame rate."
     ],
     "zh": [
-     "先停止录像，关闭 RAW 视频和视频慢门，再到「画面尺寸／帧频」选择 1372P 档位。"
+     "先停止录像，关闭 RAW 视频、N-Log 内录和视频慢门，再到「画面尺寸／帧频」选择 1372P 档位。"
     ]
    },
    "state": "camera",
@@ -432,32 +533,32 @@
     "en": "Movie Shooting Menu, Frame size/frame rate",
     "zh": "视频拍摄菜单，画面尺寸／帧频"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-open-gate.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-open-gate.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-open-gate.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-open-gate.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-open-gate/frame-size-1372p-25.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-open-gate/frame-size-1372p-25.png",
      "alt": {
       "en": "1372P 25 in the frame size list",
       "zh": "画面尺寸／帧频列表中的 1372P 25"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-open-gate/frame-size-1372p-30-50.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-open-gate/frame-size-1372p-30-50.png",
      "alt": {
       "en": "1372P 30 and 1372P 50 in the frame size list",
       "zh": "画面尺寸／帧频列表中的 1372P 30 和 1372P 50"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-open-gate/live-view.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-open-gate/live-view.jpg",
      "alt": {
       "en": "Movie standby with OG 25 at the top right",
       "zh": "视频待机画面，右上角显示 OG 25"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-open-gate/recording.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-open-gate/recording.jpg",
      "alt": {
       "en": "Recording in Open Gate",
       "zh": "正在以 Open Gate 录制"
@@ -510,7 +611,7 @@
     "en": "Works by itself, no menu item",
     "zh": "自动生效，没有菜单项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-open-gate.md#in-camera-playback",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-open-gate.md#in-camera-playback",
    "images": []
   },
   "z72_movie_bitrate": {
@@ -614,9 +715,237 @@
     "en": "Movie Shooting Menu",
     "zh": "视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-bitrate.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/movie-bitrate.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-bitrate.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-bitrate.md",
    "images": []
+  },
+  "z72_movie_record_countup": {
+   "group": "video",
+   "name": {
+    "en": "Recording count-up timer",
+    "zh": "录制正计时"
+   },
+   "summary": {
+    "en": "When enabled, each clip counts up from 00:00, and standby shows available recording time.",
+    "zh": "开启后，每段录像从 00:00 开始显示已录时长，待机时显示可录剩余时间。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "On the Nikon Z 7 II, open Movie Shooting Menu → Recording count-up timer, select ON, and press OK to save. The switch defaults to OFF and the menu row shows its current state."
+     },
+     {
+      "k": "p",
+      "t": "When enabled, the timer shows elapsed time from 00:00 for each clip and displays 1:00:00 at one hour. It shows available recording time again when the clip ends. With the switch off, standard recording counts down. Internal N-Log always counts up based on frames written to the card."
+     },
+     {
+      "k": "p",
+      "t": "The setting also follows U1, U2, and U3."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "在 Nikon Z 7 II 的视频拍摄菜单 → 录制正计时中选择 ON，按 OK 保存。开关默认 OFF，菜单右侧显示当前状态。"
+     },
+     {
+      "k": "p",
+      "t": "开启后，每段录像的时间栏从 00:00 开始显示已录时长，达到一小时后显示为 1:00:00。停录后恢复显示可录剩余时间。关闭开关时，普通录像显示剩余时间倒计时。1080P25P N-Log 内录始终按已写入的帧数正计时，不受这个开关影响。"
+     },
+     {
+      "k": "p",
+      "t": "该开关也随 U1、U2 和 U3 保存和恢复。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on a Z 7 II.",
+    "zh": "已通过 Z 7 II 实机验证。"
+   },
+   "where": {
+    "en": "Movie Shooting Menu",
+    "zh": "视频拍摄菜单"
+   },
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-record-countup.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-record-countup.md",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-movie-record-countup.png",
+     "alt": {
+      "en": "Recording count-up timer in the Movie Shooting Menu, ON (Chinese menu)",
+      "zh": "视频拍摄菜单中的「录制正计时」，设为 ON"
+     }
+    }
+   ]
+  },
+  "z72_movie_nlog": {
+   "group": "video",
+   "name": {
+    "en": "1080P25P Internal N-Log",
+    "zh": "1080P25P N-Log 内录"
+   },
+   "summary": {
+    "en": "Record 12-bit 4:2:2 NLC without HDMI and use ztools to export lossless MKV.",
+    "zh": "无需 HDMI，录制 12 位 4:2:2 NLC，使用 ztools 导出无损 MKV"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "1080P25P Internal N-Log records losslessly compressed .NLC files to a card in the Nikon Z 7II without an HDMI recorder. Output is fixed at 1920 × 1080, 25p, 12-bit YUV 4:2:2, including when the camera uses FX 4K 25p live view."
+     },
+     {
+      "k": "h",
+      "t": "Record a clip"
+     },
+     {
+      "k": "li",
+      "t": "Disconnect HDMI and turn off RAW video recording and Open Gate. Select FX, 1920 × 1080 at 25p and turn electronic VR off. For sound, use automatic or manual microphone sensitivity and check the level meters."
+     },
+     {
+      "k": "li",
+      "t": "Select Movie Shooting Menu → 1080P25P Internal N-Log → N-Log recording → ON and press OK. The default is OFF."
+     },
+     {
+      "k": "li",
+      "t": "Wait for the white LOG icon and press REC. The icon turns red after the first complete frame reaches the card."
+     },
+     {
+      "k": "li",
+      "t": "Press REC again to stop. The camera stays awake through the final writes. Wait for the white icon and for the card access lamp to go out before powering off or removing the card. Turn N-Log recording off to resume normal MOV or MP4 recording."
+     },
+     {
+      "k": "h",
+      "t": "Files and conversion"
+     },
+     {
+      "k": "p",
+      "t": "File splitting (GiB) defaults to OFF. Choose 4, 8, 16 or 32 GiB to start a new file before reaching the limit. The timer continues across files. Data rate varies with the scene."
+     },
+     {
+      "k": "p",
+      "t": "Open N-Log footage in ztools, drop in one NLC segment and choose Export lossless MKV. Export each segment separately. Inspecting a clip requires no FFmpeg. For export, put FFmpeg on PATH or place ffmpeg.exe beside ztools.exe on Windows. On a Mac with Homebrew, run brew install ffmpeg and reselect the clip."
+     },
+     {
+      "k": "p",
+      "t": "The MKV contains 12-bit 4:2:2 FFV1 video with no LUT applied and 48 kHz, 16-bit stereo PCM when available."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，Nikon Z 7II 可以不接 HDMI 录机，直接将 N-Log 视频录到存储卡。输出固定为 1920 × 1080、25p、12 位 YUV 4:2:2，使用无损压缩的 .NLC 格式。用 ztools 在电脑上转换为 MKV。"
+     },
+     {
+      "k": "h",
+      "t": "开始录制"
+     },
+     {
+      "k": "li",
+      "t": "进入视频模式，断开 HDMI，关闭 RAW 视频录制和 Open Gate。选择 FX、1920 × 1080 25p，关闭电子减震。需要声音时，将原厂麦克风灵敏度设为自动或手动，检查电平表。"
+     },
+     {
+      "k": "li",
+      "t": "打开视频拍摄菜单 → 1080P25P N-Log 内录 → N-Log 视频录制，选择 ON，按 OK 保存。开关默认关闭。即使选择 FX 4K 25p 取景，写出的 NLC 仍为 1080p 25p。"
+     },
+     {
+      "k": "li",
+      "t": "退出菜单，等白色 LOG 图标出现。按一次实体 REC 开始录制。首帧完整写入后，图标变红，右上角从 00:00 开始显示已录片长。"
+     },
+     {
+      "k": "li",
+      "t": "再按一次 REC 停录。等取景图标恢复白色且写卡灯熄灭，再关机或取卡。要恢复普通 MOV／MP4 录制，请将「N-Log 视频录制」设为 OFF。"
+     },
+     {
+      "k": "h",
+      "t": "存储卡和分段"
+     },
+     {
+      "k": "li",
+      "t": "录像保存到录像卡的 NLOG/ 目录，首次使用时自动创建。"
+     },
+     {
+      "k": "li",
+      "t": "文件分段 (GiB) 默认不分段，菜单右侧显示 OFF。也可选 4、8、16、32 GiB。模块在达到上限前另开文件，保持每帧完整，计时跨段累计。更大的单文件需要 exFAT。"
+     },
+     {
+      "k": "li",
+      "t": "画面内容和噪声会影响文件大小，写卡持续跟不上时录制可能提前停止。"
+     },
+     {
+      "k": "h",
+      "t": "用 ztools 转换 NLC"
+     },
+     {
+      "k": "li",
+      "t": "把素材复制到电脑，打开支持 NLC 的 ztools，选择 N-Log 内录，拖入一个 .NLC 文件。"
+     },
+     {
+      "k": "li",
+      "t": "检查片长、帧数和音轨。查看信息无需 FFmpeg。导出时需要本机安装 FFmpeg，Windows 也可把 ffmpeg.exe 放在 ztools.exe 旁。已安装 Homebrew 的 Mac 可运行 brew install ffmpeg。安装后重新选择片段。"
+     },
+     {
+      "k": "li",
+      "t": "选择导出无损 MKV，为每个分段分别指定新的输出文件名。导出使用 FFV1，保留 12 位 4:2:2 画面，不自动套用 LUT。录到的音频为 48 kHz、16 位双声道 PCM。"
+     },
+     {
+      "k": "p",
+      "t": "ztools 会用静音补齐缺口，保持音轨位置。完全没有音轨的片段仅导出画面。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "RAW video and internal N-Log are mutually exclusive.",
+     "Use a fast card with adequate sustained write speed.",
+     "Choose 4 GiB for FAT32 or use exFAT for larger files."
+    ],
+    "zh": [
+     "RAW 视频和 1080P25P N-Log 内录不能同时开启。",
+     "建议使用持续写入速度足够的 CFexpress 卡。",
+     "FAT32 卡请选择 4 GiB。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on a Z 7II.",
+    "zh": "已通过 Z 7II 实机验证。"
+   },
+   "where": {
+    "en": "Movie Shooting Menu",
+    "zh": "视频拍摄菜单"
+   },
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-nlog.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/movie-nlog.md",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-nlog/menu.png",
+     "alt": {
+      "en": "1080P25P Internal N-Log in the Movie Shooting Menu (Chinese menu)",
+      "zh": "视频拍摄菜单中的「1080P25P N-Log 内录」"
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-nlog/options.png",
+     "alt": {
+      "en": "N-Log recording ON, file splitting OFF (Chinese menu)",
+      "zh": "「N-Log 视频录制」为 ON，「文件分段 (GiB)」为 OFF"
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-nlog/ztools.png",
+     "alt": {
+      "en": "ztools exporting an NLC clip (Chinese program)",
+      "zh": "ztools 正在导出 NLC 片段"
+     }
+    }
+   ]
   },
   "z72_inverted_playback": {
    "group": "playback",
@@ -655,10 +984,10 @@
     "en": "Playback Menu",
     "zh": "播放菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/inverted-playback.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/inverted-playback.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-rotate-inverted.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-rotate-inverted.png",
      "alt": {
       "en": "Rotate inverted in the Playback Menu (Chinese menu)",
       "zh": "播放菜单中的「旋转至倒置方向」"
@@ -684,15 +1013,23 @@
      },
      {
       "k": "h",
+      "t": "Turn grouping on or off"
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, open Setup Menu → Operation improvements → Burst playback and select On or Off. The default is On. Turn grouping off to browse photos individually, and back on to use the saved groups."
+     },
+     {
+      "k": "p",
+      "t": "The camera restores it after restarting."
+     },
+     {
+      "k": "h",
       "t": "Browse photos"
      },
      {
       "k": "p",
       "t": "Select a cover and press OK to browse individual shots full frame. Press X to zoom in and W to zoom out on any shot in the burst. From the unzoomed full-frame view, press W to return to the burst cover in the grid."
-     },
-     {
-      "k": "p",
-      "t": "Turn filtering off to restore groups."
      }
     ],
     "zh": [
@@ -706,6 +1043,18 @@
      },
      {
       "k": "h",
+      "t": "开启或关闭分组"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，打开设定菜单 → 操作改进 → 连拍分组回放，选择 ON 或 OFF。默认 ON。关闭后逐张播放，重新开启可继续使用已有分组。"
+     },
+     {
+      "k": "p",
+      "t": "开关保存在实际加载模块的卡上，重启后恢复上次设置。"
+     },
+     {
+      "k": "h",
       "t": "查看照片"
      },
      {
@@ -714,7 +1063,7 @@
      },
      {
       "k": "p",
-      "t": "关闭筛选即可恢复分组。"
+      "t": "关闭筛选后，连拍分组开关为 ON 时恢复分组。"
      },
      {
       "k": "h",
@@ -746,21 +1095,21 @@
     "zh": "已通过 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Playback, works by itself",
-    "zh": "回放时自动生效"
+    "en": "Setup Menu, Operation improvements, Burst playback",
+    "zh": "设定菜单，操作改进，连拍分组回放"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/burst-playback.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/burst-playback.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/burst-playback.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/burst-playback.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/burst-playback/grid.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/burst-playback/grid.png",
      "alt": {
       "en": "Nine-image grid: the burst shows a stack icon and its count, 006",
       "zh": "九宫格缩略图：连拍组显示叠片图标和张数 006"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/burst-playback/delete-unprotected.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/burst-playback/delete-unprotected.png",
      "alt": {
       "en": "Delete the unprotected shots of a burst: delete 5, keep 1",
       "zh": "删除连拍组内未保护的照片：删除 5 张，保留 1 张"
@@ -836,7 +1185,7 @@
      },
      {
       "k": "p",
-      "t": "开启筛选后，符合条件的照片会逐张显示，即使某组首张不符合条件，也能看到组内其他符合条件的照片。关闭筛选后恢复连拍分组回放。"
+      "t": "开启筛选后，符合条件的照片会逐张显示，即使某组首张不符合条件，也能看到组内其他符合条件的照片。关闭筛选后，连拍分组回放为 ON 时恢复分组。"
      }
     ]
    },
@@ -853,17 +1202,17 @@
     "en": "Playback Menu",
     "zh": "播放菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/filtered-playback.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/filtered-playback.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/filtered-playback/playback-menu-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/filtered-playback/playback-menu-en.jpeg",
      "alt": {
       "en": "Filtered playback criteria entry in the Playback Menu",
       "zh": "播放菜单中的「筛选的播放条件」入口"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/filtered-playback/criteria-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/filtered-playback/criteria-en.jpeg",
      "alt": {
       "en": "Filtered playback criteria",
       "zh": "筛选的播放条件"
@@ -893,7 +1242,7 @@
      },
      {
       "k": "p",
-      "t": "In the Setup Menu, open Auto rotate info and choose Enable or Disable. The current state appears on the right."
+      "t": "Under Setup Menu → Operation improvements, open Auto rotate info and choose Enable or Disable. The current state appears on the right."
      },
      {
       "k": "p",
@@ -915,7 +1264,7 @@
      },
      {
       "k": "p",
-      "t": "在「设定菜单」中打开自动旋转信息显示，选择「启用」或「禁用」。列表右侧显示当前状态。"
+      "t": "在「设定菜单 → 操作改进」中打开自动旋转信息显示，选择「启用」或「禁用」。列表右侧显示当前状态。"
      },
      {
       "k": "p",
@@ -953,27 +1302,27 @@
     "zh": "后屏竖拍界面已在 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Setup Menu, Auto rotate info",
-    "zh": "设定菜单，自动旋转信息显示"
+    "en": "Setup Menu, Operation improvements, Auto rotate info",
+    "zh": "设定菜单，操作改进，自动旋转信息显示"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/portrait-ui.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/portrait-ui.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-portrait-live-view.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-portrait-live-view.jpg",
      "alt": {
       "en": "Portrait live view with histogram and virtual horizon",
       "zh": "竖拍取景画面，显示直方图和水平仪"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-portrait-i-menu.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-portrait-i-menu.png",
      "alt": {
       "en": "4×3 i menu in portrait orientation",
       "zh": "竖拍时的 4×3 i 菜单"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-portrait-video.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-portrait-video.jpg",
      "alt": {
       "en": "Portrait movie display with upright audio meters",
       "zh": "视频竖拍画面，音频电平条已转正"
@@ -1040,11 +1389,11 @@
     "en": "Photo i menu, Set Picture Control; Photo Shooting Menu, 3D LUT",
     "zh": "照片 i 菜单，设定优化校准；照片拍摄菜单，3D LUT"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/flexible-color.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/flexible-color.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/flexible-color.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/flexible-color.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-flexible-color-b-slot-live-view.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-flexible-color-b-slot-live-view.png",
      "alt": {
       "en": "Live view with preset slot B-13 shown at the top",
       "zh": "取景画面，顶部显示预设插槽 B-13"
@@ -1141,25 +1490,25 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/film-simulation.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/film-simulation.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/film-simulation.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/film-simulation.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/film-simulation/shooting-menu.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/film-simulation/shooting-menu.png",
      "alt": {
       "en": "Film simulation in the Photo Shooting Menu (Chinese menu)",
       "zh": "照片拍摄菜单中的「胶片模拟」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/film-simulation/settings.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/film-simulation/settings.png",
      "alt": {
       "en": "Film grain switch, strength, coarseness and mid-tone bias (Chinese menu)",
       "zh": "胶片颗粒开关、强度、粗细和中间调偏向"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/film-simulation/grain-processing.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/film-simulation/grain-processing.png",
      "alt": {
       "en": "Film simulation notice after a shot",
       "zh": "拍摄后的胶片模拟提示"
@@ -1236,25 +1585,25 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/soft-glow.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/soft-glow.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/soft-glow.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/soft-glow.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/soft-glow/shooting-menu.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/soft-glow/shooting-menu.png",
      "alt": {
       "en": "Soft glow in the Photo Shooting Menu (Chinese menu)",
       "zh": "照片拍摄菜单中的「柔光」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/soft-glow/mode.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/soft-glow/mode.png",
      "alt": {
       "en": "Off, Black mist and White mist (Chinese menu)",
       "zh": "关闭、黑柔、白柔"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/soft-glow/strength.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/soft-glow/strength.png",
      "alt": {
       "en": "Weak, Medium and Strong (Chinese menu)",
       "zh": "弱、中、强"
@@ -1313,8 +1662,8 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/skin-softening.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/skin-softening.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/skin-softening.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/skin-softening.md",
    "images": []
   },
   "z72_starlight_view": {
@@ -1359,25 +1708,25 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/starlight-view.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/starlight-view.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/starlight-view.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/starlight-view.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-starlight-view-dark-preview.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-starlight-view-dark-preview.png",
      "alt": {
       "en": "Dark live-view image, Starlight view off",
       "zh": "偏暗的取景画面，星光视图关闭"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-starlight-view-brightened-preview.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-starlight-view-brightened-preview.png",
      "alt": {
       "en": "The same scene with Starlight view on",
       "zh": "同一场景，星光视图开启"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-starlight-view-menu.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-starlight-view-menu.png",
      "alt": {
       "en": "Starlight view in the Photo Shooting Menu (Chinese menu)",
       "zh": "照片拍摄菜单中的「星光视图」"
@@ -1446,24 +1795,24 @@
     "en": "Photo Shooting Menu, Pixel shift shooting, In-camera merge",
     "zh": "照片拍摄菜单，像素变化拍摄，机内合成"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/pixel-shift.md#in-camera-merge",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/pixel-shift.md#in-camera-merge",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/pixel-shift/camera-merge-groups.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/pixel-shift/camera-merge-groups.jpg",
      "alt": {
       "en": "Choosing a series from six thumbnails",
       "zh": "从六张缩略图中选择照片组"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/pixel-shift/v0440-output-formats.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/pixel-shift/v0440-output-formats.png",
      "alt": {
       "en": "Six output formats",
       "zh": "六种输出格式"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/pixel-shift/camera-merge-saved.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/pixel-shift/camera-merge-saved.jpg",
      "alt": {
       "en": "Merge saved to the memory card (Chinese menu)",
       "zh": "合成结果已保存到存储卡"
@@ -1481,25 +1830,25 @@
     "zh": "释放模式"
    },
    "summary": {
-    "en": "Remembers Single frame, Continuous L, H or H extended, or Self-timer and its delay across power cycles in AUTO, P, S, A, and M.",
-    "zh": "AUTO、P、S、A、M 共用一份设置，开机时恢复单张、连拍档位或自拍及其延迟。"
+    "en": "Remembers the release mode and self-timer delay across power cycles in AUTO, P, S, A, and M.",
+    "zh": "AUTO、P、S、A、M 共用一份设置，开机时恢复单张、连拍档位或自拍及其延迟。可在「设定菜单 → 操作改进」开启「释放模式自动确认」，切换档位无需按 OK。"
    },
    "about": {
     "en": [
      {
       "k": "p",
+      "t": "Setup Menu → Operation improvements → Auto apply release mode is off by default. Turn it on to apply S, L, H, H extended or Self-timer as you move the highlight in the five-option selector. Open the selector from the photo i menu or with the release mode button. You can keep moving through the options without pressing OK. Use the native details screen to adjust continuous low speed or the self-timer delay."
+     },
+     {
+      "k": "p",
       "t": "AUTO, P, S, A, and M share one release mode. Choose Single frame, Continuous L, Continuous H, Continuous H (extended), or Self-timer from the photo i menu or with the release-mode button. Return to live view and the module saves the choice when shooting is idle. For example, choose the 2-second self-timer and it returns the next time you power on with the same module card. Choose Single frame again to start up in Single frame."
-     },
-     {
-      "k": "p",
-      "t": "The camera's c2 setting controls the shot count and interval."
-     },
-     {
-      "k": "p",
-      "t": "Confirm Setup Menu → Save user settings to update a slot's release mode. A slot without a record keeps the current camera setting. In U modes the camera's c2 setting supplies the delay. Switching between U slots preserves the regular selection, which returns when you leave U modes."
      }
     ],
     "zh": [
+     {
+      "k": "p",
+      "t": "设定菜单 → 操作改进 → 释放模式自动确认（默认关闭）。开启后，在照片 i 菜单或通过释放模式按钮打开五档选择界面，把黄色选框移到单张、L、H、H+ 或自拍即可应用，无需按 OK。可以继续移动选框，最后选中的档位生效。低速连拍速度和自拍延迟仍在「详情」里按原厂方式设定。"
+     },
      {
       "k": "p",
       "t": "AUTO、P、S、A、M 共用一份释放模式设置。在照片 i 菜单或用释放模式按钮选择单张、低速连拍 L、高速连拍 H、高速连拍（延长）或自拍，返回取景后，模块会在拍摄空闲时自动保存。比如选择 2 秒自拍，下次用同一张模块卡开机仍为 2 秒自拍。改回单张后，下次开机就是单张。"
@@ -1524,10 +1873,10 @@
     "zh": "已在 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Photo i menu or the release-mode button",
-    "zh": "照片 i 菜单或释放模式按钮"
+    "en": "Photo i menu or the release-mode button; Setup Menu, Operation improvements, Auto apply release mode",
+    "zh": "照片 i 菜单或释放模式按钮；设定菜单，操作改进，释放模式自动确认"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/user-settings.md#release-mode",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/user-settings.md#release-mode",
    "images": []
   },
   "z72_shoulder_countdown": {
@@ -1579,8 +1928,8 @@
     "en": "Works by itself, no menu item",
     "zh": "自动生效，没有菜单项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/shoulder-countdown.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/shoulder-countdown.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/shoulder-countdown.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/shoulder-countdown.md",
    "images": []
   },
   "z72_pixel_shift": {
@@ -1652,11 +2001,11 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/pixel-shift.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/pixel-shift.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/pixel-shift.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/pixel-shift.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/pixel-shift/camera-pixel-shift-menu.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/pixel-shift/camera-pixel-shift-menu.jpg",
      "alt": {
       "en": "Pixel shift shooting: mode, shot count, delay, interval, calibration, in-camera merge (Chinese menu)",
       "zh": "像素变化拍摄：模式、拍摄张数、延迟、拍摄间隔、校准、机内合成"
@@ -1751,10 +2100,10 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/jpeg-pre-capture.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/jpeg-pre-capture.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-jpeg-pre-capture-sequence.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-jpeg-pre-capture-sequence.png",
      "alt": {
       "en": "Contact sheet of one pre-capture burst",
       "zh": "一次预拍摄连拍的缩略图一览"
@@ -1827,32 +2176,32 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-disp.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-disp.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-disp.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-disp.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0250.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0250.png",
      "alt": {
       "en": "Photo monitor, Display 1: preview with battery percentage, highlights and histogram",
       "zh": "照片后屏「显示 1」：预览中有电量百分比、加亮显示和直方图"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0251.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0251.png",
      "alt": {
       "en": "Photo monitor: list of items to show or hide",
       "zh": "照片后屏：可显示或隐藏的组件列表"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0249.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0249.png",
      "alt": {
       "en": "Choice of monitor or viewfinder",
       "zh": "选择后屏或取景器"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0252.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0252.png",
      "alt": {
       "en": "Photo viewfinder, Display 1",
       "zh": "照片取景器「显示 1」"
@@ -1917,32 +2266,32 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-disp.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-disp.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-disp.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-disp.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0254.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0254.png",
      "alt": {
       "en": "Custom movie DISP in the Setup Menu (Chinese menu)",
       "zh": "设定菜单中的「自定义视频 DISP」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0256.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0256.png",
      "alt": {
       "en": "Movie monitor, Display 1: preview and page list",
       "zh": "视频后屏「显示 1」：预览和页面列表"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0257.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0257.png",
      "alt": {
       "en": "Movie monitor: list of items to show or hide",
       "zh": "视频后屏：可显示或隐藏的组件列表"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0258.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0258.png",
      "alt": {
       "en": "Movie viewfinder, Display 1",
       "zh": "视频取景器「显示 1」"
@@ -1999,10 +2348,10 @@
     "en": "Setup Menu, Custom photo DISP and Custom movie DISP",
     "zh": "设定菜单，自定义照片 DISP 和自定义视频 DISP"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-disp.md#simple-exposure-comp-display",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-disp.md#simple-exposure-comp-display",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-disp/Z72S0234.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-disp/Z72S0234.png",
      "alt": {
       "en": "Rear monitor in live view with exposure compensation 0.0 between aperture and ISO",
       "zh": "后屏取景画面，曝光补偿 0.0 显示在光圈与 ISO 之间"
@@ -2010,51 +2359,59 @@
     }
    ]
   },
-  "z72_lcd_playback": {
-   "group": "playback",
+  "z72_operation_improvements": {
+   "group": "controls",
    "name": {
-    "en": "Keep playback on LCD",
-    "zh": "播放时保持 LCD 显示"
+    "en": "Operation improvements",
+    "zh": "操作改进"
    },
    "summary": {
-    "en": "Two Setup Menu switches keep playback or full menus on the LCD when you cover the eye sensor. Press ? for help.",
-    "zh": "在设定菜单中分别开启。遮住眼感应器时，播放画面或 MENU 菜单仍显示在后屏上。按 ? 查看帮助。"
+    "en": "Setup Menu → Operation improvements groups the ISO shortcut, info rotation, control-panel battery display, Elegant animation, and LCD options.",
+    "zh": "设定菜单新增「操作改进」，集中放置双击 ISO、自动旋转信息、肩屏电量、优雅动画和 LCD 显示选项。"
    },
    "about": {
     "en": [
      {
       "k": "p",
-      "t": "Press the monitor mode button to select Automatic display switch. In the Setup Menu, look just below the custom monitor and viewfinder shooting display settings. Both switches default to OFF. Choose Enable or Disable for each one. The row shows ON or OFF."
+      "t": "Open Setup Menu → Operation improvements. The three display switches below default to Off. Choose Enable or Disable for each one, or highlight it and press ? for help. Use the monitor mode button on the camera to select the corresponding mode."
      },
      {
       "k": "li",
-      "t": "Keep playback on LCD: Covering the eye sensor leaves photos and movies playing on the rear LCD. Automatic image review after a shot is unchanged."
+      "t": "Keep playback on LCD: Automatic display switch; Covering the eye sensor leaves photos and movies playing on the rear LCD. Automatic image review after a shot is unchanged."
      },
      {
       "k": "li",
-      "t": "Keep menus on LCD: Full menus opened with the MENU button stay on the rear LCD. This switch leaves the i menu unchanged."
+      "t": "Keep menus on LCD: Automatic display switch; Full menus opened on the rear LCD with the MENU button stay there. This switch leaves the i menu unchanged."
      },
      {
-      "k": "p",
-      "t": "If you press MENU during playback, Keep menus on LCD controls the display until you return to playback. Automatic switching resumes in live view. Neither switch moves a viewfinder image to the LCD or changes other monitor modes."
+      "k": "li",
+      "t": "Keep EVF on: Viewfinder only; The viewfinder stays on when you move your eye away. The camera’s normal timeout still turns it off."
      }
     ],
     "zh": [
      {
       "k": "p",
-      "t": "按机身的显示屏模式按钮选择自动显示开关。打开设定菜单，在自定义 LCD 和 EVF 拍摄显示下方找到以下两个开关。两项默认关闭。分别选择启用或禁用，右侧显示 ON 或 OFF。"
+      "t": "打开设定菜单 → 操作改进。以下三个显示选项默认关闭，可分别选择启用或禁用。选中任意一项，按 ? 查看帮助。按机身的显示屏模式按钮选择对应模式。"
      },
      {
       "k": "li",
-      "t": "播放时保持 LCD 显示: 在后屏上播放照片或视频时，遮住眼感应器仍可继续在后屏上观看。拍摄后的自动图像查看保持原厂行为。"
+      "t": "播放时保持 LCD 显示: 自动显示开关；在后屏上播放照片或视频时，遮住眼感应器仍可继续在后屏上观看。拍摄后的自动图像查看保持原厂行为。"
      },
      {
       "k": "li",
-      "t": "菜单中保持 LCD 显示: 用 MENU 键打开的菜单停留在后屏上。此开关不影响 i 菜单。"
+      "t": "菜单中保持 LCD 显示: 自动显示开关；用 MENU 键在后屏上打开的菜单停留在后屏上。此开关不影响 i 菜单。"
+     },
+     {
+      "k": "li",
+      "t": "保持取景器开启: 仅取景器；眼睛移开后，取景器仍保持开启。达到相机设定的超时时间后，取景器照常关闭。"
      },
      {
       "k": "p",
-      "t": "播放时按 MENU 键，菜单显示由第二项控制。关闭菜单返回播放后，第一项重新生效。回到实时取景时，眼感应器照常切换显示。两项设置都不会强制把取景器中的画面切回后屏，也不改变其他显示屏模式。"
+      "t": "在「自动显示开关」模式下，播放时按 MENU 键，菜单中保持 LCD 显示控制菜单的显示位置。关闭菜单返回播放后，播放时保持 LCD 显示重新生效。两项设置都不会把取景器中的画面切回后屏。回到实时取景时，眼感应器照常切换显示。"
+     },
+     {
+      "k": "p",
+      "t": "沿用旧版设置时，两个 LCD 开关保留原值，保持取景器开启默认关闭。"
      }
     ]
    },
@@ -2062,96 +2419,23 @@
     "en": [],
     "zh": []
    },
-   "state": "camera",
+   "state": "partly",
    "stateNote": {
-    "en": "Both modes were verified on a Z 7 II.",
-    "zh": "已在 Z 7 II 实机验证。"
+    "en": "Keep playback on LCD and Keep menus on LCD: Both default to off and were verified on a Z 7 II. The page itself: The list shows eight rows at a time and scrolls to the ninth. Verified on a Z 7 II.",
+    "zh": "播放时保持 LCD 显示和菜单中保持 LCD 显示：已在 Z 7 II 实机验证。菜单页面：菜单保留原厂八行布局，向下滚动可查看第九项。已通过 Z 7 II 实机验证。"
    },
    "where": {
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/lcd-hold.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/lcd-hold.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/lcd-hold.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/lcd-hold.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/lcd-hold/playback-and-menus.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/operation-improvements-r4.png",
      "alt": {
-      "en": "Keep playback on LCD in the Setup Menu, OFF (Chinese menu)",
-      "zh": "设定菜单中的「播放时保持 LCD 显示」，设为 OFF"
-     }
-    }
-   ]
-  },
-  "z72_lcd_menus": {
-   "group": "playback",
-   "name": {
-    "en": "Keep menus on LCD",
-    "zh": "菜单中保持 LCD 显示"
-   },
-   "summary": {
-    "en": "Two Setup Menu switches keep playback or full menus on the LCD when you cover the eye sensor. Press ? for help.",
-    "zh": "在设定菜单中分别开启。遮住眼感应器时，播放画面或 MENU 菜单仍显示在后屏上。按 ? 查看帮助。"
-   },
-   "about": {
-    "en": [
-     {
-      "k": "p",
-      "t": "Press the monitor mode button to select Automatic display switch. In the Setup Menu, look just below the custom monitor and viewfinder shooting display settings. Both switches default to OFF. Choose Enable or Disable for each one. The row shows ON or OFF."
-     },
-     {
-      "k": "li",
-      "t": "Keep playback on LCD: Covering the eye sensor leaves photos and movies playing on the rear LCD. Automatic image review after a shot is unchanged."
-     },
-     {
-      "k": "li",
-      "t": "Keep menus on LCD: Full menus opened with the MENU button stay on the rear LCD. This switch leaves the i menu unchanged."
-     },
-     {
-      "k": "p",
-      "t": "If you press MENU during playback, Keep menus on LCD controls the display until you return to playback. Automatic switching resumes in live view. Neither switch moves a viewfinder image to the LCD or changes other monitor modes."
-     }
-    ],
-    "zh": [
-     {
-      "k": "p",
-      "t": "按机身的显示屏模式按钮选择自动显示开关。打开设定菜单，在自定义 LCD 和 EVF 拍摄显示下方找到以下两个开关。两项默认关闭。分别选择启用或禁用，右侧显示 ON 或 OFF。"
-     },
-     {
-      "k": "li",
-      "t": "播放时保持 LCD 显示: 在后屏上播放照片或视频时，遮住眼感应器仍可继续在后屏上观看。拍摄后的自动图像查看保持原厂行为。"
-     },
-     {
-      "k": "li",
-      "t": "菜单中保持 LCD 显示: 用 MENU 键打开的菜单停留在后屏上。此开关不影响 i 菜单。"
-     },
-     {
-      "k": "p",
-      "t": "播放时按 MENU 键，菜单显示由第二项控制。关闭菜单返回播放后，第一项重新生效。回到实时取景时，眼感应器照常切换显示。两项设置都不会强制把取景器中的画面切回后屏，也不改变其他显示屏模式。"
-     }
-    ]
-   },
-   "warnings": {
-    "en": [],
-    "zh": []
-   },
-   "state": "camera",
-   "stateNote": {
-    "en": "Both modes were verified on a Z 7 II.",
-    "zh": "已在 Z 7 II 实机验证。"
-   },
-   "where": {
-    "en": "Setup Menu",
-    "zh": "设定菜单"
-   },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/lcd-hold.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/lcd-hold.md",
-   "images": [
-    {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/lcd-hold/playback-and-menus.png",
-     "alt": {
-      "en": "Keep menus on LCD, just below Keep playback on LCD in the Setup Menu (Chinese menu)",
-      "zh": "设定菜单中的「菜单中保持 LCD 显示」，位于「播放时保持 LCD 显示」正下方"
+      "en": "The Operation improvements page before Burst playback was added (Chinese menu)",
+      "zh": "「操作改进」页面，尚未加入「连拍分组回放」"
      }
     }
    ]
@@ -2229,17 +2513,17 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/photo-highlights.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/photo-highlights.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-photo-highlights-live-view.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-photo-highlights-live-view.jpg",
      "alt": {
       "en": "Photo live view with highlight stripes, framing grid, histogram and virtual horizon",
       "zh": "照片取景画面，显示加亮斑马纹、取景网格、直方图和水平仪"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-photo-highlights-settings-en.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-photo-highlights-settings-en.jpg",
      "alt": {
       "en": "English display pattern and highlight threshold settings",
       "zh": "英文菜单中的显示图案和加亮阈值设置"
@@ -2300,10 +2584,10 @@
     "en": "Setup Menu, Custom photo DISP and Custom movie DISP",
     "zh": "设定菜单，自定义照片 DISP 和自定义视频 DISP"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/focal-length.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/focal-length.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-focal-length-hardware-2026-11-13.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-focal-length-hardware-2026-11-13.png",
      "alt": {
       "en": "Focal length shown at the left of live view",
       "zh": "焦距显示在取景画面左侧"
@@ -2356,18 +2640,18 @@
     "en": "Works by itself, no menu item",
     "zh": "自动生效，没有菜单项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/focus-distance.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/focus-distance.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/focus-distance.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/focus-distance.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-focus-distance-landscape.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-focus-distance-landscape.png",
      "alt": {
       "en": "Distance in meters above the focus scale",
       "zh": "对焦距离条上方显示距离，单位为米"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-focus-distance-portrait.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-focus-distance-portrait.png",
      "alt": {
       "en": "The same readout in portrait orientation",
       "zh": "竖拍时的对焦距离显示"
@@ -2412,24 +2696,24 @@
     "en": "Custom Settings {z72_framing_grid}",
     "zh": "自定义设定 {z72_framing_grid}"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/framing-grid.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/framing-grid.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-grid-five-option-menu-hardware-2026-11-10.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-grid-five-option-menu-hardware-2026-11-10.jpg",
      "alt": {
       "en": "Off, 2×2, 3×3, 4×4 and Golden ratio in d12",
       "zh": "d12 的选项：关闭、2×2、3×3、4×4 和黄金分割"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-grid-2x2-hardware-2026-11-10.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-grid-2x2-hardware-2026-11-10.jpg",
      "alt": {
       "en": "2×2 grid",
       "zh": "2×2 网格"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-grid-golden-hardware-2026-11-10.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-grid-golden-hardware-2026-11-10.jpg",
      "alt": {
       "en": "Golden ratio grid",
       "zh": "黄金分割网格"
@@ -2482,17 +2766,17 @@
     "en": "Setup Menu, Custom photo DISP and Custom movie DISP",
     "zh": "设定菜单，自定义照片 DISP 和自定义视频 DISP"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/histogram-horizon.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/histogram-horizon.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-exposure-waveform.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-exposure-waveform.png",
      "alt": {
       "en": "Luma waveform in movie live view",
       "zh": "视频取景画面中的亮度波形图"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-histogram-horizon-hardware-2026-11-10.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-histogram-horizon-hardware-2026-11-10.jpg",
      "alt": {
       "en": "Histogram and virtual horizon together on the monitor",
       "zh": "后屏同时显示直方图和水平仪"
@@ -2569,25 +2853,25 @@
     "en": "Setup Menu, Custom photo DISP and Custom movie DISP",
     "zh": "设定菜单，自定义照片 DISP 和自定义视频 DISP"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/virtual-horizon.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/virtual-horizon.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/virtual-horizon.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/virtual-horizon.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/virtual-horizon-type-a.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/virtual-horizon-type-a.jpg",
      "alt": {
       "en": "Type A, long lines in the center",
       "zh": "Type A，长线位于中央"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/virtual-horizon-type-b.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/virtual-horizon-type-b.jpg",
      "alt": {
       "en": "Type B, scales at the edges",
       "zh": "Type B，标尺位于边缘"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/virtual-horizon-type-c.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/virtual-horizon-type-c.jpg",
      "alt": {
       "en": "Type C, the camera's own horizon",
       "zh": "Type C，相机原厂水平仪"
@@ -2619,10 +2903,10 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/firmware-version.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/firmware-version.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/host-firmware-version.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/host-firmware-version.jpg",
      "alt": {
       "en": "Version page with module version and host firmware revision (older version)",
       "zh": "版本页面，显示模块版本和宿主固件版本（旧版本的画面）"
@@ -2687,25 +2971,25 @@
     "en": "Setup Menu, Screen capture; button in Custom Settings f2 or g2",
     "zh": "设定菜单，屏幕截图；按键在自定义设定 f2 或 g2"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/screen-capture.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/screen-capture.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/screen-capture.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/screen-capture.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-screen-capture-fn1.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-screen-capture-fn1.png",
      "alt": {
       "en": "Fn1 assigned to Screen capture in f2 (Chinese menu)",
       "zh": "f2 中 Fn1 已分配为「屏幕截图」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-screen-capture-setup.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-screen-capture-setup.jpg",
      "alt": {
       "en": "Screen capture in the Setup Menu (Chinese menu)",
       "zh": "设定菜单中的「屏幕截图」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-screen-capture-formats.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-screen-capture-formats.jpg",
      "alt": {
       "en": "Choice of JPEG and BMP (Chinese menu)",
       "zh": "JPEG 和 BMP 选项"
@@ -2731,7 +3015,7 @@
      },
      {
       "k": "p",
-      "t": "Starting with v0.45.0, [dynamic_area_af] reports Dynamic-area AF status. A value of 1 for medium_selected means M is selected. Both prepare_hook and select_hook read 1 when ready. medium_prepare_frames and medium_select_frames count range expansions during preparation and selection. medium_display_frames counts assist-dot draws and does not measure focus accuracy."
+      "t": "Starting with v0.45.0, [dynamic_area_af] reports Dynamic-area AF status. A value of 1 for medium_selected means M is selected. Starting with v0.47.0, a value of 1 for large_selected means L is selected. Both prepare_hook and select_hook read 1 when ready. medium_prepare_frames and medium_select_frames count range expansions during preparation and selection. medium_display_frames counts assist-dot draws and does not measure focus accuracy."
      }
     ],
     "zh": [
@@ -2763,10 +3047,10 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/firmware-version.md#导出日志--export-log",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/firmware-version.md#导出日志--export-log",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/host-firmware-version.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/host-firmware-version.jpg",
      "alt": {
       "en": "Camera menu showing the SD module version and host firmware revision",
       "zh": "相机菜单显示 SD 模块版本和宿主固件版本"
@@ -2855,7 +3139,7 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/shutter-sound.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/shutter-sound.md",
    "images": []
   },
   "z72_trap_focus": {
@@ -2943,8 +3227,8 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/trap-focus.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/trap-focus.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/trap-focus.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/trap-focus.md",
    "images": []
   },
   "z72_non_cpu_focus": {
@@ -2965,6 +3249,10 @@
      },
      {
       "k": "p",
+      "t": "Starting with v0.47.0, the Movie Shooting Menu offers the same settings for manual focusing in movie live view at normal magnification."
+     },
+     {
+      "k": "p",
       "t": "Electronic rangefinder in the same menu defaults to on. With focus assist enabled, it controls the near/far arrows and the camera's green focus point. The sharpness bar remains available when electronic rangefinding is off."
      },
      {
@@ -2976,6 +3264,10 @@
      {
       "k": "p",
       "t": "在 Z 7II 的「照片拍摄菜单 → 非 CPU 镜头合焦辅助 → 合焦辅助」选择 ON 或 OFF，默认 ON。装上没有 CPU 触点的镜头后，使用后屏或电子取景器正常倍率的照片取景。"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频拍摄菜单也可打开这套设置，用于正常倍率的视频手动对焦。"
      },
      {
       "k": "p",
@@ -3009,35 +3301,35 @@
     "zh": "EVF 合焦辅助、对焦环旋向切换、f2 长按快捷键和旋向提示已通过 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Photo Shooting Menu",
-    "zh": "照片拍摄菜单"
+    "en": "Photo Shooting Menu and Movie Shooting Menu",
+    "zh": "照片拍摄菜单和视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/non-cpu-focus-assist.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/non-cpu-focus-assist.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/non-cpu-focus-assist.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/non-cpu-focus-assist.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/non-cpu-focus-assist/focus-nearer.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/non-cpu-focus-assist/focus-nearer.png",
      "alt": {
       "en": "Sharpness bar with arrow in live view",
       "zh": "取景画面中带箭头的清晰度条"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/non-cpu-focus-assist/nikon-direction.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/non-cpu-focus-assist/nikon-direction.png",
      "alt": {
       "en": "Sharpness bar and direction hint N",
       "zh": "清晰度条和旋向提示 N"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/non-cpu-focus-assist/direction-menu.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/non-cpu-focus-assist/direction-menu.png",
      "alt": {
       "en": "Focus assist menu (Chinese menu)",
       "zh": "合焦辅助菜单"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/non-cpu-focus-assist/electronic-rangefinder-on.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/non-cpu-focus-assist/electronic-rangefinder-on.png",
      "alt": {
       "en": "Electronic rangefinder switched on (Chinese menu)",
       "zh": "「电子测距」已开启"
@@ -3076,6 +3368,10 @@
       "t": "在「设定菜单 → 蜂鸣音选项」开启蜂鸣音后，合焦时会播放一次原厂提示音。持续合焦时保持安静，短暂失焦也不会连续响。音量和音调沿用机身设置。启用静音拍摄时，合焦只显示绿框。"
      },
      {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频 AF-C 和 AF-F 在合焦时也可以显示绿框。合焦提示音用于照片拍摄。"
+     },
+     {
       "k": "h",
       "t": "对焦提示音 / Focus beep"
      },
@@ -3102,32 +3398,32 @@
     "en": "Setup Menu, Beep options",
     "zh": "设定菜单，蜂鸣音选项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/afc-focus-feedback.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/afc-focus-feedback.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/afc-focus-feedback.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/afc-focus-feedback.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/afc-focus-feedback.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/afc-focus-feedback.png",
      "alt": {
       "en": "AF-C with a green focus point in live view",
       "zh": "AF-C 取景画面，对焦框显示为绿色"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-focus-beep-options.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-focus-beep-options.png",
      "alt": {
       "en": "Focus beep in Beep options, set to ALL (Chinese menu)",
       "zh": "「蜂鸣音选项」中的「对焦提示音」，设为 ALL"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-focus-beep-modes.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-focus-beep-modes.png",
      "alt": {
       "en": "AF-S only, AF-C only or all (Chinese menu)",
       "zh": "仅 AF-S、仅 AF-C 或全部"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-afc-beep-once.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-afc-beep-once.png",
      "alt": {
       "en": "AF-C beep once in Beep options, ON (Chinese menu)",
       "zh": "「蜂鸣音选项」中的「AF-C 仅响一次」，设为 ON"
@@ -3204,25 +3500,25 @@
     "en": "Photo Shooting Menu, Wide-area subject switching",
     "zh": "照片拍摄菜单，宽区域主体切换"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/subject-af-multiple-boxes.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/subject-af-multiple-boxes.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/subject-af-multiple-boxes.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/subject-af-multiple-boxes.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/subject-af-multiple-boxes/wide-area-candidates.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/subject-af-multiple-boxes/wide-area-candidates.png",
      "alt": {
       "en": "Wide-area AF: box of the current subject and gray boxes of the others",
       "zh": "宽区域 AF：当前主体的识别框和其他主体的灰框"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/subject-af-multiple-boxes/auto-area-candidates.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/subject-af-multiple-boxes/auto-area-candidates.png",
      "alt": {
       "en": "Auto-area AF with several subjects",
       "zh": "自动区域 AF，画面中有多个主体"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/subject-af-multiple-boxes/wide-area-switch-off.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/subject-af-multiple-boxes/wide-area-switch-off.png",
      "alt": {
       "en": "Wide-area subject switching in the Photo Shooting Menu (Chinese menu)",
       "zh": "照片拍摄菜单中的「宽区域主体切换」"
@@ -3236,12 +3532,12 @@
   "z72_af_area_shortcut": {
    "group": "controls",
    "name": {
-    "en": "AF-area shortcuts",
-    "zh": "AF 区域快捷切换"
+    "en": "AF-area and subject shortcuts",
+    "zh": "AF 区域与主体快捷切换"
    },
    "summary": {
-    "en": "Assign a fixed area or a separate cycle to each photo f2 or movie g2 button",
-    "zh": "为照片 f2 或视频 g2 按键指定固定区域或独立的区域循环列表"
+    "en": "Assign a fixed area or area cycle to each photo f2 or movie g2 button. Photo f2 can also cycle subject detection",
+    "zh": "为照片 f2 或视频 g2 按键指定固定区域或区域循环。照片 f2 也可单独循环切换主体识别"
    },
    "about": {
     "en": [
@@ -3268,6 +3564,26 @@
      {
       "k": "li",
       "t": "Use Up and Down to highlight an area. Press Right or OK to toggle its checkmark. Keep at least one area checked."
+     },
+     {
+      "k": "li",
+      "t": "Select Done at the top and press OK to replace the previous assignment. Press Left to leave without changing it."
+     },
+     {
+      "k": "p",
+      "t": "For example, check only Single-point AF, Wide-area AF (L) and Auto-area AF on Fn1. Starting at Single-point, three presses select Wide L, Auto-area and Single-point in turn. Fn2 can have a different list."
+     },
+     {
+      "k": "p",
+      "t": "The cycle follows the order shown in the area list, starting after the current area even when it is unchecked. It skips areas unavailable in the current focus mode. Pinpoint requires AF-S. Dynamic-area and Subject tracking require AF-C. If no other checked area is available, nothing changes."
+     },
+     {
+      "k": "p",
+      "t": "In photo f2 Custom controls, choose a button and open Press → Cycle subject detection. Check one or more subjects from People, Animals, Birds, Vehicles, Aircraft and External recognition. Press Left or tap the top-right back arrow to save."
+     },
+     {
+      "k": "p",
+      "t": "In photo AF-S or AF-C with Wide-area S, L, C1, C2 or Auto-area, each press selects the next checked subject while keeping the AF area and focus point in place. The live-view icon shows the new subject beside the same area. Reselecting C1 or C2 restores the preset's saved subject. In areas such as Single-point AF, the button leaves the current selection in place."
      }
     ],
     "zh": [
@@ -3290,6 +3606,26 @@
      {
       "k": "li",
       "t": "按上下键移动光标，按右键或 OK 勾选或取消勾选。至少保留一个区域。"
+     },
+     {
+      "k": "li",
+      "t": "选择顶部的「完成」并按 OK 保存。按左键退出可保留原分配。"
+     },
+     {
+      "k": "p",
+      "t": "按下按钮后，从当前区域开始按列表顺序循环，自动跳过当前对焦模式不可用的区域。微点 AF 仅用于 AF-S，动态区域 AF 和主体跟踪仅用于 AF-C。若没有其他可用选项则保持原区域。"
+     },
+     {
+      "k": "p",
+      "t": "在照片 f2 自定义控制中选一颗按键，在「按下」中打开「循环切换主体识别」。勾选人物、动物、鸟类、车辆、飞机或外接识别中需要的项目，至少保留一项。按左键或点右上角返回箭头保存。"
+     },
+     {
+      "k": "p",
+      "t": "在照片 AF-S 或 AF-C 的宽区域 S、L、C1、C2 或自动区域取景时，每按一下切到下一个勾选的主体，保留当前 AF 区域和焦点位置。取景顶栏的区域标识保持不变，右侧图标显示切换后的主体。重新选入 C1/C2 时恢复该预设保存的主体。选中单点等区域时，按键保持当前设置。"
+     },
+     {
+      "k": "p",
+      "t": "/ Verified on a Z 7 II."
      }
     ]
    },
@@ -3310,34 +3646,34 @@
     "en": "Custom Settings f2 (photo) and g2 (movie)",
     "zh": "自定义设定 f2（照片）和 g2（视频）"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/af-area-shortcut.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/af-area-shortcut.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/af-area-shortcut/cycle-assignment-fn2.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/af-area-shortcut/cycle-assignment-fn2.png",
      "alt": {
       "en": "Fn2 assigned to Cycle AF-area mode (Chinese menu)",
       "zh": "Fn2 已分配为「循环切换 AF 区域模式」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/af-area-shortcut/cycle-area-checklist.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/af-area-shortcut/cycle-area-checklist.png",
      "alt": {
       "en": "Checklist of the areas in the cycle (Chinese menu)",
       "zh": "循环切换的 AF 区域勾选列表"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-af-area-shortcut-overview-en.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/af-area-shortcut/subject-cycle-checklist.jpg",
      "alt": {
-      "en": "f2 overview with a fixed area on Fn1",
-      "zh": "f2 总览，Fn1 已分配固定区域"
+      "en": "Checklist of the subjects in the subject cycle (Chinese menu)",
+      "zh": "循环切换主体识别的主体勾选列表"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-af-area-shortcut-areas-en.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-af-area-shortcut-overview-en.jpg",
      "alt": {
-      "en": "Choice of the fixed AF area",
-      "zh": "选择固定的 AF 区域"
+      "en": "f2 overview with a fixed area on Fn1",
+      "zh": "f2 总览，Fn1 已分配固定区域"
      }
     }
    ]
@@ -3391,10 +3727,10 @@
     "en": "Custom Settings f2 (photo)",
     "zh": "自定义设定 f2（照片）"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/f2-custom-controls.md#af-saf-c-toggle-and-tracking-frame",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/f2-custom-controls.md#af-saf-c-toggle-and-tracking-frame",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-f2-af-mode-toggle-zh-cn.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-f2-af-mode-toggle-zh-cn.png",
      "alt": {
       "en": "Fn2 set to toggle AF-S/AF-C (Chinese menu)",
       "zh": "Fn2 已设为「切换 AF-S/AF-C」"
@@ -3420,7 +3756,7 @@
      },
      {
       "k": "li",
-      "t": "Select a button and press OK to open its assignment page. The Press and Hold + turn command dials sections contain the original Fn1/Fn2 options. Each button stores one assignment."
+      "t": "Tap a tile in the photo f2 overview to open its assignment page. You can also select a button with the multi-selector and press OK. The Press and Hold + turn command dials sections contain the original Fn1/Fn2 options. Each button stores one assignment."
      },
      {
       "k": "li",
@@ -3430,7 +3766,7 @@
     "zh": [
      {
       "k": "li",
-      "t": "在照片 f2 总览选中一颗按键，按 OK 打开分配页。"
+      "t": "在照片 f2 总览点按图块，或用方向键选中按键后按 OK，打开对应的分配页。"
      },
      {
       "k": "li",
@@ -3467,25 +3803,25 @@
     "en": "Custom Settings f2 (photo)",
     "zh": "自定义设定 f2（照片）"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/f2-custom-controls.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/f2-custom-controls.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/f2-custom-controls.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/f2-custom-controls.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-f2-controls-overview-zh-cn.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-f2-controls-overview-zh-cn.png",
      "alt": {
       "en": "f2 overview with the release mode button selected (Chinese menu)",
       "zh": "f2 总览，选中释放模式按钮"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-f2-controls-ok-zh-cn.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-f2-controls-ok-zh-cn.png",
      "alt": {
       "en": "f2 overview with the OK button selected (Chinese menu)",
       "zh": "f2 总览，选中 OK 按钮"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-f2-controls-assignment-zh-cn.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-f2-controls-assignment-zh-cn.png",
      "alt": {
       "en": "Assignment page of the release mode button (Chinese menu)",
       "zh": "释放模式按钮的分配页"
@@ -3570,25 +3906,25 @@
     "en": "Custom Settings g2 (movie); Movie Shooting Menu, Wide-area subject switching",
     "zh": "自定义设定 g2（视频）；视频拍摄菜单，宽区域主体切换"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/g2-custom-controls.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/g2-custom-controls.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/g2-custom-controls.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/g2-custom-controls.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-af/g2-fn1-screenshot.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-af/g2-fn1-screenshot.png",
      "alt": {
       "en": "g2 overview, front of the camera with Fn1 marked (Chinese menu)",
       "zh": "g2 总览，机身正面图中标出 Fn1"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-af/g2-playback-button.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-af/g2-playback-button.png",
      "alt": {
       "en": "g2 overview, back of the camera with the playback button marked (Chinese menu)",
       "zh": "g2 总览，机身背面图中标出播放按钮"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/movie-af/g2-fn2-focus-cycle.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/movie-af/g2-fn2-focus-cycle.png",
      "alt": {
       "en": "Cycle focus mode assigned to Fn2 (Chinese menu)",
       "zh": "Fn2 已分配为「循环切换对焦模式」"
@@ -3610,13 +3946,13 @@
     "en": [
      {
       "k": "p",
-      "t": "Movie C1/C2 (v0.46.0). In Movie Shooting Menu → Custom wide-area AF, set each preset’s width, height and subject detection (People, Animals or Off). Assign it directly or include it in a cycle in movie g2. Enable Wide-area subject switching to select a subject inside the area."
+      "t": "Movie C1/C2. In Movie Shooting Menu → Custom wide-area AF, set each preset’s width, height and subject. Starting with v0.47.0, choose People, Animals, Birds, Aircraft, Vehicles, External recognition or Off. Assign it directly or include it in a cycle in movie g2. Enable Wide-area subject switching to select a subject inside the area."
      }
     ],
     "zh": [
      {
       "k": "p",
-      "t": "视频 C1／C2（v0.46.0）。在「视频拍摄菜单 → 自定义宽区域 AF」分别编辑两个预设的宽高和识别主体（人物、动物或关闭）。在视频 g2 中把预设分配给按键，或勾选到该键的循环列表中。开启宽区域主体切换后，可用方向键选择区内主体。"
+      "t": "视频 C1／C2。在「视频拍摄菜单 → 自定义宽区域 AF」分别编辑两个预设的宽高和识别主体。从 v0.47.0 起，可选人物、动物、鸟类、飞机、车辆、外接识别和关闭。在视频 g2 中把预设分配给按键，或勾选到该键的循环列表中。开启宽区域主体切换后，可用方向键选择区内主体。"
      },
      {
       "k": "h",
@@ -3638,8 +3974,8 @@
     "en": "Movie Shooting Menu",
     "zh": "视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-wide-area-af.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-wide-area-af.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-wide-area-af.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-wide-area-af.md",
    "images": []
   },
   "z72_photo_xpan": {
@@ -3707,35 +4043,217 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/viewfinder-area.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/viewfinder-area.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/viewfinder-area.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/viewfinder-area.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/viewfinder-area/ratio-menu-v0420.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/viewfinder-area/ratio-menu-v0420.png",
      "alt": {
       "en": "List of framing ratios (Chinese menu)",
       "zh": "取景画幅列表"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/viewfinder-area/crop-settings.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/viewfinder-area/crop-settings.png",
      "alt": {
       "en": "Viewfinder area and Image crop (Chinese menu)",
       "zh": "「取景区域」和「图片裁切」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/viewfinder-area/2-1.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/viewfinder-area/2-1.png",
      "alt": {
       "en": "2:1 framing mask in live view",
       "zh": "取景画面中的 2:1 取景遮幅"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/viewfinder-area/65-24-xpan.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/viewfinder-area/65-24-xpan.png",
      "alt": {
       "en": "65:24 XPAN framing mask in live view",
       "zh": "取景画面中的 65:24 XPAN 取景遮幅"
+     }
+    }
+   ]
+  },
+  "z72_digital_teleconverter": {
+   "group": "photo",
+   "name": {
+    "en": "Digital teleconverter",
+    "zh": "数码增距"
+   },
+   "summary": {
+    "en": "Select a 1.4× or 2.0× center crop from the Photo Shooting Menu or with an f2 shortcut. JPEGs are saved at the cropped size. NEFs keep all RAW pixels and a reversible crop.",
+    "zh": "从照片拍摄菜单或 f2 快捷键选择 1.4×、2.0× 中央裁切。JPEG 按裁切尺寸保存，NEF 保留完整 RAW 像素和裁切框。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Photo Shooting Menu → Digital teleconverter offers Off, 1.4x, and 2.0x. It crops photos to the center of the frame for the angle of view of a longer lens."
+     },
+     {
+      "k": "li",
+      "t": "It is a crop. It adds no detail, and unlike an optical teleconverter it costs no light. The factor multiplies the current Choose image area setting, so it can be combined with DX."
+     },
+     {
+      "k": "li",
+      "t": "JPEG pictures are saved at the cropped size. NEF (RAW) pictures keep every pixel and carry a crop you can undo in Lightroom."
+     },
+     {
+      "k": "li",
+      "t": "To protect photos still being processed, the factor changes about 2 seconds after the last photo is finished. Live view and the icon change with it. Wait for that before you shoot."
+     },
+     {
+      "k": "li",
+      "t": "FX: 1.4x 5952 × 3968 (23.6 MP); 2.0x 4032 × 2688 (10.8 MP)"
+     },
+     {
+      "k": "li",
+      "t": "16:9: 1.4x 5952 × 3344 (19.9 MP); 2.0x 4032 × 2264 (9.1 MP)"
+     },
+     {
+      "k": "li",
+      "t": "DX: 1.4x 3872 × 2576 (10.0 MP), about 2.1x compared with FX; 2.0x 2720 × 1808 (4.9 MP), about 3x compared with FX"
+     },
+     {
+      "k": "h",
+      "t": "Switching with a button"
+     },
+     {
+      "k": "p",
+      "t": "In Custom Settings Menu → f2 Custom controls, pick Fn1, Fn2, or another button, then choose one of these under Press:"
+     },
+     {
+      "k": "li",
+      "t": "Teleconverter 1.4x: 1.4x on; Off"
+     },
+     {
+      "k": "li",
+      "t": "Teleconverter 2.0x: 2.0x on; Off"
+     },
+     {
+      "k": "li",
+      "t": "Teleconverter cycle: Off → 1.4x → 2.0x → Off; Next step"
+     },
+     {
+      "k": "p",
+      "t": "Nothing needs to be held. With 1.4x on, the 2.0x button switches straight to 2.0x, and the other way around. A factor chosen with a button stays on when the camera wakes from standby or is turned off and on again. It ends when you choose a factor in the menu, or turn the mode dial to or from U1, U2, or U3. Turning the dial brings back the factor saved for that position."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "照片拍摄菜单 → 数码增距可选关闭、1.4x、2.0x，把照片裁切到画面中央，视角接近使用更长焦距的镜头。"
+     },
+     {
+      "k": "li",
+      "t": "这是裁切，不会增加细节，也不会像光学增距镜那样损失光圈。倍率以当前「选择影像区域」为基准，因此可以与 DX 叠加。"
+     },
+     {
+      "k": "li",
+      "t": "JPEG 直接按裁切后的尺寸保存。NEF（RAW）保留全部像素，并写入可在 Lightroom 中取消的裁切框。"
+     },
+     {
+      "k": "li",
+      "t": "为避免影响缓存中尚未处理的照片，倍率在最后一张照片处理完约 2 秒后切换，取景和图标随之改变。请等取景改变后再拍摄。"
+     },
+     {
+      "k": "li",
+      "t": "FX: 1.4x 5952 × 3968（2360 万）；2.0x 4032 × 2688（1080 万）"
+     },
+     {
+      "k": "li",
+      "t": "16:9: 1.4x 5952 × 3344（1990 万）；2.0x 4032 × 2264（910 万）"
+     },
+     {
+      "k": "li",
+      "t": "DX: 1.4x 3872 × 2576（1000 万），约为 FX 的 2.1 倍；2.0x 2720 × 1808（490 万），约为 FX 的 3 倍"
+     },
+     {
+      "k": "h",
+      "t": "按键切换"
+     },
+     {
+      "k": "p",
+      "t": "在自定设定菜单 → f2 自定义控制中选择 Fn1、Fn2 或其他按键，然后在「按下」中选择："
+     },
+     {
+      "k": "li",
+      "t": "数码增距 1.4x: 开启 1.4x；关闭"
+     },
+     {
+      "k": "li",
+      "t": "数码增距 2.0x: 开启 2.0x；关闭"
+     },
+     {
+      "k": "li",
+      "t": "数码增距切换: 关闭 → 1.4x → 2.0x → 关闭；下一档"
+     },
+     {
+      "k": "p",
+      "t": "无需按住。1.4x 开启时按下 2.0x 键会直接切换到 2.0x，反之亦然。按键选择的倍率在相机待机后唤醒或关机再开机时都会保留，直到在菜单中另选倍率，或将模式拨盘转到 U1、U2、U3 或从这些档位转出为止。转动拨盘后恢复该档位保存的倍率。"
+     },
+     {
+      "k": "h",
+      "t": "使用条件"
+     },
+     {
+      "k": "li",
+      "t": "JPEG 和 NEF 的图像尺寸是两项设置，请都设为 L，否则同一张照片可能只有一个文件被裁切。选择 1:1 或 5:4 时不裁切，也没有数码增距遮幅，已选的取景区域遮幅会继续显示。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Image size Large with image area FX, DX, or 16:9.",
+     "At size M or S live view is still enlarged, but JPEGs are not cropped and keep the whole picture.",
+     "Touch AF and the touch shutter do not follow the enlarged picture yet and focus somewhere else."
+    ],
+    "zh": [
+     "图像尺寸 L，影像区域 FX、DX 或 16:9。",
+     "选择 M 或 S 时取景仍会放大，但 JPEG 不会被裁切，保留整个画面。",
+     "触摸对焦和触摸快门尚未跟随放大后的画面，会对焦到别的位置，请改用副选择器或多重选择器选择对焦点。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on a Z 7II (v0.44.0 and v0.45.0, host firmware r5). R2 was accepted on a Z 7 II using the v0.48.0 trial package.",
+    "zh": "已在 Z 7II 实机验证（v0.44.0 和 v0.45.0，宿主固件 r5）。R2 在 Z 7 II 上使用 v0.48.0 试用包验收。"
+   },
+   "where": {
+    "en": "Photo Shooting Menu; button in Custom Settings f2",
+    "zh": "照片拍摄菜单；按键在自定义设定 f2"
+   },
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/digital-teleconverter.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/digital-teleconverter.md",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/digital-teleconverter/live-view-off.jpg",
+     "alt": {
+      "en": "Live view with the teleconverter off",
+      "zh": "关闭数码增距时的取景画面"
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/digital-teleconverter/live-view-1.4x.jpg",
+     "alt": {
+      "en": "Live view at 1.4x with TC 1.4 at the left edge",
+      "zh": "1.4x 取景画面，左侧显示 TC 1.4"
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/digital-teleconverter/live-view-2.0x.jpg",
+     "alt": {
+      "en": "Live view at 2.0x with TC 2.0 at the left edge",
+      "zh": "2.0x 取景画面，左侧显示 TC 2.0"
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/digital-teleconverter/photo-shooting-menu.jpg",
+     "alt": {
+      "en": "Digital teleconverter in the Photo Shooting Menu",
+      "zh": "照片拍摄菜单中的「数码增距」"
      }
     }
    ]
@@ -3813,32 +4331,32 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/date-stamp.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/date-stamp.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/date-stamp.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/date-stamp.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/date-stamp/stamp-style.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/date-stamp/stamp-style.png",
      "alt": {
       "en": "Choice of the stamp style (Chinese menu)",
       "zh": "选择水印样式"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/date-stamp/edit-stamp.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/date-stamp/edit-stamp.png",
      "alt": {
       "en": "Size, position, margin and color (Chinese menu)",
       "zh": "大小、位置、边距和颜色"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/date-stamp/sample-orange-date.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/date-stamp/sample-orange-date.jpg",
      "alt": {
       "en": "Sample photo with an orange date",
       "zh": "带橙色日期的样张"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/date-stamp/sample-white-date-time-1.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/date-stamp/sample-white-date-time-1.jpg",
      "alt": {
       "en": "Sample photo with white date and time",
       "zh": "带白色日期和时间的样张"
@@ -3903,18 +4421,18 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/composition-reference.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/composition-reference.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/composition-reference.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/composition-reference.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-composition-reference-thumbnails.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-composition-reference-thumbnails.jpg",
      "alt": {
       "en": "Choosing a reference image from six slots",
       "zh": "从六个槽位中选择参考图"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-composition-reference-live-view.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-composition-reference-live-view.jpg",
      "alt": {
       "en": "Reference image over live view",
       "zh": "参考图叠加在取景画面上"
@@ -4029,7 +4547,7 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/wifi-settings.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/wifi-settings.md",
    "images": []
   },
   "z72_ftp_upload": {
@@ -4099,18 +4617,18 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/ftp-upload.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/ftp-upload.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/ftp-upload.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/ftp-upload.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-ftp-thumbnail-selection.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-ftp-thumbnail-selection.jpg",
      "alt": {
       "en": "Picking photos to upload from six thumbnails",
       "zh": "从六张缩略图中选择要上传的照片"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-ftp-4mib-transfer-status.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-ftp-4mib-transfer-status.jpg",
      "alt": {
       "en": "Upload status page",
       "zh": "上传时的「传输状态」页面"
@@ -4183,25 +4701,25 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/android-transfer.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/android-transfer.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/android-transfer.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/android-transfer.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/android-transfer/camera-search.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/android-transfer/camera-search.png",
      "alt": {
       "en": "Camera searching for nearby devices",
       "zh": "相机正在查找附近设备"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/android-transfer/camera-select.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/android-transfer/camera-select.png",
      "alt": {
       "en": "Camera showing the device it found",
       "zh": "相机显示找到的设备"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/android-transfer/camera-sent.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/android-transfer/camera-sent.png",
      "alt": {
       "en": "Camera reporting that the photo was sent",
       "zh": "相机提示照片已发送"
@@ -4272,25 +4790,25 @@
     "en": "Setup Menu",
     "zh": "设定菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/browser-gallery.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/browser-gallery.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/browser-gallery.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/browser-gallery.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-browser-gallery-cfexpress.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-browser-gallery-cfexpress.png",
      "alt": {
       "en": "Gallery with thumbnails and filters in a browser",
       "zh": "浏览器中的相册，带缩略图和筛选条件"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-browser-gallery-mobile.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-browser-gallery-mobile.jpg",
      "alt": {
       "en": "Gallery on a phone",
       "zh": "手机上的相册"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-browser-gallery-preview.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-browser-gallery-preview.png",
      "alt": {
       "en": "Full-frame preview with download buttons",
       "zh": "整幅照片预览和下载按钮"
@@ -4325,6 +4843,18 @@
      {
       "k": "p",
       "t": "In f2 → Custom controls → AF-area mode, you can assign Subject tracking to Fn1 or Fn2 and C1 or C2 to another button. If you use back-button focus, keep the native AF-ON assignment."
+     },
+     {
+      "k": "p",
+      "t": "This mode uses the Z 7II's native Auto-area AF subject tracking and lens drive."
+     },
+     {
+      "k": "h",
+      "t": "Movie subject tracking"
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, select Subject tracking in movie AF-C or AF-F. Position the reticle with the directional buttons. Press OK to lock onto the subject and press OK again to release it. Use W (Q) or switch AF areas to exit."
      }
     ],
     "zh": [
@@ -4347,6 +4877,14 @@
      {
       "k": "p",
       "t": "此模式使用 Z 7II 原厂自动区域 AF 的主体跟踪和镜头驱动。"
+     },
+     {
+      "k": "h",
+      "t": "视频主体跟踪"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，可在视频 AF-C 或 AF-F 下选择「主体跟踪」。用方向键定位起始框，按 OK 锁定主体，再按 OK 松开。用 W（Q）或切换 AF 区域退出。"
      }
     ]
    },
@@ -4360,21 +4898,21 @@
     "zh": "已在 Z 7II 实机验证。"
    },
    "where": {
-    "en": "Photo Shooting Menu or i menu, AF-area mode",
-    "zh": "照片拍摄菜单或 i 菜单的 AF 区域模式"
+    "en": "Photo or Movie Shooting Menu or i menu, AF-area mode",
+    "zh": "照片或视频的拍摄菜单或 i 菜单，AF 区域模式"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/subject-tracking.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/subject-tracking.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/subject-tracking.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/subject-tracking.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/subject-tracking/i-menu-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/subject-tracking/i-menu-en.jpeg",
      "alt": {
       "en": "Subject tracking in the i menu",
       "zh": "i 菜单中的「主体跟踪」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/subject-tracking/live-view-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/subject-tracking/live-view-en.jpeg",
      "alt": {
       "en": "Targeting reticle in live view",
       "zh": "取景画面中的瞄准框"
@@ -4396,7 +4934,7 @@
     "en": [
      {
       "k": "p",
-      "t": "At the bottom of the Photo Shooting Menu, scroll past Silent photography to Reacquire after occlusion, then choose ON or OFF."
+      "t": "At the bottom of the Photo Shooting Menu, scroll past Silent photography to Reacquire after occlusion, then choose ON or OFF. Starting with v0.47.0, the Movie Shooting Menu offers the same switch for Subject tracking in movie AF-C or AF-F."
      },
      {
       "k": "p",
@@ -4406,7 +4944,7 @@
     "zh": [
      {
       "k": "p",
-      "t": "在照片拍摄菜单底部的「静音拍摄」之后，打开「遮挡后找回主体」并选择 ON 或 OFF。"
+      "t": "在照片拍摄菜单底部的「静音拍摄」之后，打开「遮挡后找回主体」并选择 ON 或 OFF。从 v0.47.0 起，视频拍摄菜单也有这个开关，适用于视频 AF-C 或 AF-F 的主体跟踪。两个菜单共用设置。"
      },
      {
       "k": "p",
@@ -4424,10 +4962,10 @@
     "zh": "菜单、设置保存和匹配回退已通过离线检查。"
    },
    "where": {
-    "en": "Photo Shooting Menu",
-    "zh": "照片拍摄菜单"
+    "en": "Photo Shooting Menu and Movie Shooting Menu",
+    "zh": "照片拍摄菜单和视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/focus-improvements.md#reacquire-after-occlusion",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/focus-improvements.md#reacquire-after-occlusion",
    "images": []
   },
   "z72_people_af": {
@@ -4449,6 +4987,14 @@
      {
       "k": "p",
       "t": "In photo AF-S or AF-C, select Auto-area AF (people), Wide-area AF (L-people), or C1/C2 with Subject detection set to People. In wide-area modes, candidate centers must fall inside the active area."
+     },
+     {
+      "k": "h",
+      "t": "Movie mode"
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, Enhanced face detection is also available at the bottom of the Movie Shooting Menu. Use movie AF-S, AF-C or AF-F with People selected in Auto-area, Wide-area S/L or C1/C2. Camera tests verified supplemental head and eye output in standby and recording at 4K 29.97p in AF-F."
      }
     ],
     "zh": [
@@ -4459,6 +5005,14 @@
      {
       "k": "p",
       "t": "在照片模式下选择 AF-S 或 AF-C，可使用「自动区域 AF（人物）」「宽区域 AF（L－人物）」，或将 C1／C2 的「主体识别」设为「人物」。宽区域补检只接受中心位于当前对焦区域内的候选。"
+     },
+     {
+      "k": "h",
+      "t": "视频模式"
+     },
+     {
+      "k": "p",
+      "t": "在视频 AF-S、AF-C 或 AF-F 下选择人物自动区域、宽区域 S／L，或主体设为人物的 C1／C2。已在 4K 29.97p、AF-F 的待机与录像测试中验证头部补检和眼点写回。"
      }
     ]
    },
@@ -4472,21 +5026,21 @@
     "zh": "该方案已通过 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Photo Shooting Menu",
-    "zh": "照片拍摄菜单"
+    "en": "Photo Shooting Menu and Movie Shooting Menu",
+    "zh": "照片拍摄菜单和视频拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/enhanced-face-detection.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/enhanced-face-detection.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/enhanced-face-detection.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/enhanced-face-detection.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/enhanced-face-detection-z72s0030.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/enhanced-face-detection-z72s0030.png",
      "alt": {
       "en": "Eye box on a face in live view",
       "zh": "取景画面中，识别框标出人脸上的眼睛"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/enhanced-face-detection-z72s0031.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/enhanced-face-detection-z72s0031.png",
      "alt": {
       "en": "Face box in live view",
       "zh": "取景画面中，识别框标出人脸"
@@ -4521,12 +5075,16 @@
      {
       "k": "li",
       "t": "Half-press the shutter-release button or press AF-ON. Nikon candidates take priority."
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, the Movie Shooting Menu also offers Enhanced animal detection. In movie AF-S, AF-C or AF-F, select Animals in the bottom row of the i menu’s AF-area selector."
      }
     ],
     "zh": [
      {
       "k": "p",
-      "t": "在「照片拍摄菜单 → 增强动物识别」选择「开」，即可同时启用猫和狗的补检。v0.45.0 默认关闭。关闭后仍可使用原厂动物识别。"
+      "t": "在「照片拍摄菜单 → 增强动物识别」选择「开」，即可同时启用猫和狗的补检。默认关闭。关闭后仍可使用原厂动物识别。"
      },
      {
       "k": "li",
@@ -4539,6 +5097,10 @@
      {
       "k": "li",
       "t": "半按快门或按 AF-ON 对焦。原厂候选优先。"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频拍摄菜单底部也可开启「增强动物识别」。使用视频 AF-S、AF-C 或 AF-F，在 i 菜单下排选择「动物」。"
      }
     ]
    },
@@ -4552,12 +5114,105 @@
     "zh": "补检带来的对焦收益仍待验证。"
    },
    "where": {
+    "en": "Photo Shooting Menu and Movie Shooting Menu",
+    "zh": "照片拍摄菜单和视频拍摄菜单"
+   },
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/enhanced-animal-detection.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/enhanced-animal-detection.md",
+   "images": []
+  },
+  "z72_afc_tracking": {
+   "group": "af",
+   "name": {
+    "en": "AF-C tracking optimization",
+    "zh": "追焦优化"
+   },
+   "summary": {
+    "en": "Reduces focus box jumps between bird or aircraft detections in photo AF-C. Auto-area AF can also reacquire a bird’s head. Off by default.",
+    "zh": "照片 AF-C 拍鸟和飞机时减少对焦框回跳，自动区域还可尝试找回鸟头，默认关闭"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Starting with v0.48.0, select Photo Shooting Menu → AF-C tracking optimization → ON. The default is OFF. Bird and aircraft detection remain available when the option is off."
+     },
+     {
+      "k": "li",
+      "t": "Select AF-C in photo mode."
+     },
+     {
+      "k": "li",
+      "t": "In the i menu → AF-area mode, select Auto-area AF or Wide-area AF and choose Birds or Aircraft."
+     },
+     {
+      "k": "li",
+      "t": "Half-press the shutter-release button or hold AF-ON to track the subject. You can leave J-button subject tracking inactive."
+     },
+     {
+      "k": "p",
+      "t": "Between detections. The camera updates the subject position using the current frame. When reusing an older detection could pull the focus box back, the extension lets the camera keep tracking if it still has a reliable match for the same subject. Fresh detections continue to reach the camera."
+     },
+     {
+      "k": "p",
+      "t": "Bird head recovery. In Auto-area AF (birds), if both tracking and detection lose the subject, the extension checks the current frame near the last detected head. It submits a position only after a successful match. Wide-area AF keeps its existing search area. Long occlusions, rapid movement or birds crossing paths can still cause tracking to stop or switch targets."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "从 v0.48.0 起，在照片拍摄菜单 → 追焦优化中选择 ON 或 OFF。首次使用默认 OFF。关闭后，鸟类和飞机识别仍可使用。"
+     },
+     {
+      "k": "li",
+      "t": "在照片模式选择 AF-C。"
+     },
+     {
+      "k": "li",
+      "t": "在 i 菜单 → AF 区域模式中选择自动区域或宽区域，主体选鸟类或飞机。"
+     },
+     {
+      "k": "li",
+      "t": "半按快门或按住 AF-ON 跟拍。无需按 J 键启动主体跟踪。"
+     },
+     {
+      "k": "p",
+      "t": "连续跟踪。两次识别之间，原厂跟踪器会根据当前画面更新目标位置。如果同一次识别的旧坐标可能把对焦框拉回去，且原厂仍可靠地跟住同一目标，扩展会让原厂继续跟踪。新的识别结果仍会交给相机关联。"
+     },
+     {
+      "k": "p",
+      "t": "找回鸟头。使用自动区域 AF（鸟类）时，如果原厂和扩展都暂时没有找到目标，扩展会在最近识别到的鸟头附近再次核对当前画面。匹配通过后，才把位置交给相机。宽区域继续在所选区域内搜索。长时间遮挡、目标快速移出搜索范围或多只鸟交叉时，仍可能丢失或切换目标。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "This option applies only to birds and aircraft in photo AF-C."
+    ],
+    "zh": [
+     "此开关只影响照片 AF-C 的鸟类和飞机识别。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on a Z 7II.",
+    "zh": "已通过 Z 7II 实机验证。"
+   },
+   "where": {
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/enhanced-animal-detection.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/enhanced-animal-detection.md",
-   "images": []
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/afc-tracking.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/afc-tracking.md",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/afc-tracking/menu.png",
+     "alt": {
+      "en": "AF-C tracking optimization in the Photo Shooting Menu, ON (Chinese menu)",
+      "zh": "照片拍摄菜单中的「追焦优化」，设为 ON"
+     }
+    }
+   ]
   },
   "z72_subject_shield": {
    "group": "af",
@@ -4577,11 +5232,19 @@
      },
      {
       "k": "p",
-      "t": "Use AF-S or AF-C in photo mode with subject detection in Wide-area AF (including C1 and C2) or Auto-area AF. Supported subjects include people, animals, birds, aircraft, vehicles and USB detections. Plain AF areas, manually initiated subject tracking and video are unaffected."
+      "t": "Use AF-S or AF-C in photo mode with subject detection in Wide-area AF (including C1 and C2) or Auto-area AF. Supported subjects include people, animals, birds, aircraft, vehicles and USB detections. Plain AF areas and manually initiated subject tracking do not use the guard."
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, the Movie Shooting Menu offers the same setting for movie AF-S, AF-C and AF-F. The guard leaves phase-sample selection to the camera while a half-press locks AF-F."
      },
      {
       "k": "li",
       "t": "ON checks several phase-detection samples within the subject when a foreground object such as a branch or railing crosses the box. The guard keeps the selected subject and eye preference. It uses image detail and recent reliable readings to decide whether another sample in the current frame is more reliable. AF-C also checks consecutive frames during brief obstructions."
+     },
+     {
+      "k": "li",
+      "t": "OFF skips occlusion analysis and leaves phase selection to the camera. Subject detection, eye selection and live bird-head checks in wide-area AF-C remain active."
      }
     ],
     "zh": [
@@ -4591,7 +5254,11 @@
      },
      {
       "k": "p",
-      "t": "选择照片 AF-S 或 AF-C，再选择带主体识别的宽区域 AF（含 C1、C2）或自动区域 AF。支持人物、动物、鸟类、飞机、车辆及 USB 外接识别。普通区域、手动指定的主体跟踪和视频不受影响。"
+      "t": "选择照片 AF-S 或 AF-C，再选择带主体识别的宽区域 AF（含 C1、C2）或自动区域 AF。支持人物、动物、鸟类、飞机、车辆及 USB 外接识别。普通区域和手动指定的主体跟踪不使用防遮挡。"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频拍摄菜单也提供此开关，与照片菜单共用设置。支持视频 AF-S、AF-C 和 AF-F。半按快门锁定 AF-F 时，防遮挡暂停改选测距点。"
      },
      {
       "k": "li",
@@ -4617,14 +5284,17 @@
      "取景框变绿或回放显示小框都不能保证主体清晰，建议放大照片确认。"
     ]
    },
-   "state": "unknown",
-   "stateNote": {},
-   "where": {
-    "en": "Photo Shooting Menu",
-    "zh": "照片拍摄菜单"
+   "state": "partly",
+   "stateNote": {
+    "en": "Delivery of recognition feedback to the AF worker was verified on a Z 7 II in photo AF-C with People detection.",
+    "zh": "Z 7 II 照片 AF-C 人物模式已实机验证识别反馈能送达测距线程。"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/subject-af-shield.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/subject-af-shield.md",
+   "where": {
+    "en": "Photo Shooting Menu and Movie Shooting Menu",
+    "zh": "照片拍摄菜单和视频拍摄菜单"
+   },
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/subject-af-shield.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/subject-af-shield.md",
    "images": []
   },
   "z72_custom_wide_af": {
@@ -4692,32 +5362,32 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-wide-area-af.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/custom-wide-area-af.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-wide-area-af.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/custom-wide-area-af.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-wide-area-af/presets-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-wide-area-af/presets-en.jpeg",
      "alt": {
       "en": "Presets C1 and C2",
       "zh": "预设 C1 和 C2"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-wide-area-af/focus-area-size-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-wide-area-af/focus-area-size-en.jpeg",
      "alt": {
       "en": "Setting the size of the focus area",
       "zh": "设置对焦区域大小"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-wide-area-af/i-menu-picker-en.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-wide-area-af/i-menu-picker-en.jpeg",
      "alt": {
       "en": "C1 in the i menu",
       "zh": "i 菜单中的 C1"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/custom-wide-area-af/c1-live-view.jpeg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/custom-wide-area-af/c1-live-view.jpeg",
      "alt": {
       "en": "C1 frame in live view",
       "zh": "取景画面中的 C1 对焦区域框"
@@ -4748,6 +5418,14 @@
      {
       "k": "li",
       "t": "The yellow detection box appears in live view. Press AF-ON to focus on the detected bird. AF-S focuses once and AF-C focuses continuously. You can also assign the bird AF areas to the existing AF-area shortcuts under f2 Custom controls."
+     },
+     {
+      "k": "p",
+      "t": "Bird AF finds the body and head, then looks for an eye near the head. It keeps the head position when the eye confidence is low or the eye falls outside the focus area. The box follows the target in live view, and the camera resumes searching if it loses the target."
+     },
+     {
+      "k": "p",
+      "t": "In photo AF-C, enable Photo Shooting Menu → AF-C tracking optimization to let the camera continue tracking the same bird between detections. If Auto-area AF loses the bird, the extension also searches near the last detected head. This setting defaults to off."
      }
     ],
     "zh": [
@@ -4766,6 +5444,14 @@
      {
       "k": "p",
       "t": "鸟类 AF 先寻找鸟身和鸟头，再在鸟头附近定位眼睛。眼点置信度不足或超出对焦区域时沿用鸟头位置。识别框随取景更新，跟丢后重新搜索。"
+     },
+     {
+      "k": "p",
+      "t": "在照片 AF-C 下，可打开照片拍摄菜单 → 追焦优化，让原厂在两次识别之间继续跟踪同一只鸟。自动区域跟丢时，扩展还会在上次识别到的鸟头附近重新查找。默认关闭。"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频 AF-S、AF-C、AF-F 也可选择鸟类识别。用视频 i 菜单选择自动区域、宽区域 S／L 或 C1／C2，再在下排选「鸟类」。"
      }
     ]
    },
@@ -4783,28 +5469,28 @@
     "zh": "Z 7 II 实机验证通过。"
    },
    "where": {
-    "en": "Photo Shooting Menu or i menu, AF-area mode",
-    "zh": "照片拍摄菜单或 i 菜单的 AF 区域模式"
+    "en": "Photo or Movie Shooting Menu or i menu, AF-area mode",
+    "zh": "照片或视频的拍摄菜单或 i 菜单，AF 区域模式"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/bird-af.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/bird-af.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/bird-af.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/bird-af.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/bird-af/z72s0032.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/bird-af/z72s0032.png",
      "alt": {
       "en": "Yellow box near the bird's head in wide-area AF",
       "zh": "宽区域 AF 下，黄色识别框出现在鸟头附近"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/bird-af/z72s0034.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/bird-af/z72s0034.png",
      "alt": {
       "en": "Box on a bird's head among branches in auto-area AF",
       "zh": "自动区域 AF 下，识别框出现在枝叶间的鸟头上"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/bird-af/z72s0035.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/bird-af/z72s0035.png",
      "alt": {
       "en": "Yellow box on a bird by a boat in wide-area AF",
       "zh": "宽区域 AF 下，黄色识别框出现在船边的鸟身上"
@@ -4831,6 +5517,14 @@
      {
       "k": "p",
       "t": "The yellow box shows the aircraft detected in live view. Half-press the shutter-release button or press AF-ON to focus near its center."
+     },
+     {
+      "k": "p",
+      "t": "In photo AF-C, enable Photo Shooting Menu → AF-C tracking optimization to reduce jumps back to an older detection while the camera is still tracking the same aircraft. This setting defaults to off."
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, movie AF-S, AF-C and AF-F also offer Aircraft detection. In the movie i menu, choose Auto-area, Wide-area S/L or C1/C2, then select Aircraft in the subject row."
      }
     ],
     "zh": [
@@ -4841,6 +5535,14 @@
      {
       "k": "p",
       "t": "取景时黄色框标出模型检测到的飞机。半按快门或按 AF-ON 时，相机使用飞机中心附近的候选对焦。"
+     },
+     {
+      "k": "p",
+      "t": "在照片 AF-C 下，可打开照片拍摄菜单 → 追焦优化。当原厂仍跟住同一架飞机时，此选项可减少旧识别坐标造成的对焦框回跳。默认关闭。"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频 AF-S、AF-C、AF-F 也可选择飞机识别。用视频 i 菜单选择自动区域、宽区域 S／L 或 C1／C2，再在下排选「飞机」。"
      }
     ]
    },
@@ -4854,35 +5556,35 @@
     "zh": "Z 7 II 实机验证通过（1.70-r5，副核独立区 15 MiB）。"
    },
    "where": {
-    "en": "Photo Shooting Menu or i menu, AF-area mode",
-    "zh": "照片拍摄菜单或 i 菜单的 AF 区域模式"
+    "en": "Photo or Movie Shooting Menu or i menu, AF-area mode",
+    "zh": "照片或视频的拍摄菜单或 i 菜单，AF 区域模式"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/aircraft-af.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/aircraft-af.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/aircraft-af.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/aircraft-af.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/aircraft-af/i-menu.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/aircraft-af/i-menu.jpg",
      "alt": {
       "en": "Wide-area AF (aircraft) in the i menu (Chinese menu)",
       "zh": "i 菜单中的「宽区域 AF（飞机）」"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/aircraft-af/transport-aircraft.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/aircraft-af/transport-aircraft.jpg",
      "alt": {
       "en": "Box on a transport aircraft",
       "zh": "识别框标出运输机"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/aircraft-af/passenger-jet.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/aircraft-af/passenger-jet.jpg",
      "alt": {
       "en": "Box on a passenger jet",
       "zh": "识别框标出客机"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/aircraft-af/distant-aircraft-formation.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/aircraft-af/distant-aircraft-formation.jpg",
      "alt": {
       "en": "Distant aircraft in formation",
       "zh": "远处的飞机编队"
@@ -4909,6 +5611,10 @@
      {
       "k": "p",
       "t": "The yellow box shows the detected vehicle in live view. Half-press the shutter-release button or press AF-ON to focus near its center."
+     },
+     {
+      "k": "p",
+      "t": "Starting with v0.47.0, movie AF-S, AF-C and AF-F also offer Vehicles detection. In the movie i menu, choose Auto-area, Wide-area S/L or C1/C2, then select Vehicles in the subject row."
      }
     ],
     "zh": [
@@ -4919,6 +5625,10 @@
      {
       "k": "p",
       "t": "取景时黄色框标出模型检测到的车辆。半按快门或按 AF-ON 时，相机使用车辆中心附近的候选对焦。"
+     },
+     {
+      "k": "p",
+      "t": "从 v0.47.0 起，视频 AF-S、AF-C、AF-F 也可选择车辆识别。用视频 i 菜单选择自动区域、宽区域 S／L 或 C1／C2，再在下排选「车辆」。"
      }
     ]
    },
@@ -4932,35 +5642,35 @@
     "zh": "Z 7 II 实机验证通过（1.70-r5，副核独立区 15 MiB）。"
    },
    "where": {
-    "en": "Photo Shooting Menu or i menu, AF-area mode",
-    "zh": "照片拍摄菜单或 i 菜单的 AF 区域模式"
+    "en": "Photo or Movie Shooting Menu or i menu, AF-area mode",
+    "zh": "照片或视频的拍摄菜单或 i 菜单，AF 区域模式"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/vehicle-af.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/vehicle-af.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/vehicle-af.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/vehicle-af.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/vehicle-af/gt-race-side.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/vehicle-af/gt-race-side.jpg",
      "alt": {
       "en": "Box on a race car from the side",
       "zh": "识别框标出从侧面拍摄的赛车"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/vehicle-af/gt-race-front.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/vehicle-af/gt-race-front.jpg",
      "alt": {
       "en": "Box on a race car from the front",
       "zh": "识别框标出从正面拍摄的赛车"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/vehicle-af/formula-pack-front.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/vehicle-af/formula-pack-front.jpg",
      "alt": {
       "en": "Formula cars in a group",
       "zh": "成群的方程式赛车"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/vehicle-af/partly-obscured-race-car.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/vehicle-af/partly-obscured-race-car.jpg",
      "alt": {
       "en": "Partly covered race car",
       "zh": "部分被遮挡的赛车"
@@ -4982,7 +5692,7 @@
     "en": [
      {
       "k": "p",
-      "t": "Wide-area AF (external) and Auto-area AF (external) are available in photo AF-S and AF-C. ZBridge detects birds on the Android phone and sends the subject box back over USB. The camera handles autofocus. Wide-area AF uses detections whose centers fall inside the current focus area. Auto-area AF searches the full live-view frame."
+      "t": "Wide-area AF (external) and Auto-area AF (external) are available in photo AF-S and AF-C. Starting with v0.47.0, movie mode also offers these areas and External recognition in movie C1/C2. Use movie AF-S or AF-C with the current ZBridge client. ZBridge detects birds on the Android phone and sends the subject box back over USB. The camera handles autofocus. Wide-area AF uses detections whose centers fall inside the current focus area. Auto-area AF searches the full live-view frame."
      },
      {
       "k": "h",
@@ -4990,17 +5700,25 @@
      },
      {
       "k": "li",
-      "t": "Select photo AF-S or AF-C and set the camera's USB mode to MTP/PTP. Under AF-area mode in the Photo Shooting Menu or the i menu, select an external option marked with a USB plug. A closed frame indicates wide-area AF. Four corner marks indicate auto-area AF."
+      "t": "Select AF-S or AF-C in photo or movie mode and set the camera's USB mode to MTP/PTP. Under AF-area mode in that mode’s shooting menu or i menu, select an external option marked with a USB plug. A closed frame indicates wide-area AF. Four corner marks indicate auto-area AF."
      },
      {
       "k": "li",
       "t": "Connect the phone and camera with a USB OTG data cable. Start USB recognition in ZBridge, grant USB device access, and keep the app in the foreground."
+     },
+     {
+      "k": "li",
+      "t": "The phone and camera show the detected subject box. Half-press the shutter button or press AF-ON to focus. Tap the stop button in ZBridge when finished."
+     },
+     {
+      "k": "p",
+      "t": "The command dials and f2 AF-area shortcuts can select the external AF areas. For a resizable focus area, set Photo Shooting Menu → Custom wide-area AF → C1 or C2 → Subject detection to External recognition, then select that preset."
      }
     ],
     "zh": [
      {
       "k": "p",
-      "t": "照片 AF-S／AF-C 支持「宽区域 AF（外接）」和「自动区域 AF（外接）」。ZBridge 在 Android 手机上本地识鸟，通过 USB 把目标框传回相机，由相机执行对焦。宽区域只采用中心落在当前对焦框内的目标，自动区域搜索整幅取景画面。"
+      "t": "照片 AF-S／AF-C 支持「宽区域 AF（外接）」和「自动区域 AF（外接）」。从 v0.47.0 起，视频也可使用这两个区域，或将视频 C1／C2 的主体设为「外接识别」。连接当前版本的 ZBridge 时，请选择视频 AF-S 或 AF-C。ZBridge 在 Android 手机上本地识鸟，通过 USB 把目标框传回相机，由相机执行对焦。宽区域只采用中心落在当前对焦框内的目标，自动区域搜索整幅取景画面。"
      },
      {
       "k": "h",
@@ -5008,7 +5726,7 @@
      },
      {
       "k": "li",
-      "t": "在相机上选择照片 AF-S 或 AF-C，将 USB 模式设为 MTP/PTP。在照片拍摄菜单或 i 菜单的「AF 区域模式」选择带 USB 插头图标的外接选项。闭合边框表示宽区域，四角边框表示自动区域。"
+      "t": "在相机上选择照片或视频 AF-S／AF-C，将 USB 模式设为 MTP/PTP。在对应的拍摄菜单或 i 菜单的「AF 区域模式」选择带 USB 插头图标的外接选项。闭合边框表示宽区域，四角边框表示自动区域。"
      },
      {
       "k": "li",
@@ -5017,6 +5735,10 @@
      {
       "k": "li",
       "t": "手机与相机取景会显示识别框。半按快门或按 AF-ON 启动对焦。结束时在 ZBridge 点「停止 USB 识别」。"
+     },
+     {
+      "k": "p",
+      "t": "可用波轮或 f2 AF 区域快捷切换选择外接区域。要自定义搜索框大小，在「照片拍摄菜单 → 自定义宽区域 AF → C1 或 C2 → 主体识别」选「外接识别」，再启用对应预设。"
      }
     ]
    },
@@ -5034,14 +5756,14 @@
     "zh": "USB 图标和外接识别已于 2026-12-08 在 Z 7II 实机上验证。"
    },
    "where": {
-    "en": "Photo Shooting Menu or i menu, AF-area mode",
-    "zh": "照片拍摄菜单或 i 菜单的 AF 区域模式"
+    "en": "Photo or Movie Shooting Menu or i menu, AF-area mode",
+    "zh": "照片或视频的拍摄菜单或 i 菜单，AF 区域模式"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/usb-external-af.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/usb-external-af.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/usb-external-af.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/usb-external-af.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/usb-external-af/camera-i-menu.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/usb-external-af/camera-i-menu.jpg",
      "alt": {
       "en": "Auto-area AF (external) in the i menu (Chinese menu)",
       "zh": "i 菜单中的「自动区域 AF（外接）」"
@@ -5110,24 +5832,24 @@
     "en": "Setup Menu, Custom photo DISP and Custom movie DISP",
     "zh": "设定菜单，自定义照片 DISP 和自定义视频 DISP"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/battery-percent.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/battery-percent.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-battery-percentage-live-view.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-battery-percentage-live-view.png",
      "alt": {
       "en": "Battery percentage in photo live view",
       "zh": "照片取景画面中的电量百分比"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-battery-percentage-movie-recording.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-battery-percentage-movie-recording.jpg",
      "alt": {
       "en": "Battery percentage while recording",
       "zh": "录制时的电量百分比"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-battery-grip-live-view.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-battery-grip-live-view.jpg",
      "alt": {
       "en": "Battery A of the grip at 89%",
       "zh": "手柄 A 槽电池，电量 89%"
@@ -5149,7 +5871,7 @@
     "en": [
      {
       "k": "p",
-      "t": "Set Setup Menu → Control panel battery % to Enable to show the battery percentage to the left of the battery icon on the control panel (top display). The setting is off by default and separate from the rear-screen Battery percentage display."
+      "t": "Set Setup Menu → Operation improvements → Control panel battery % to Enable to show the battery percentage to the left of the battery icon on the control panel (top display). The setting is off by default and separate from the rear-screen Battery percentage display."
      },
      {
       "k": "li",
@@ -5163,7 +5885,7 @@
     "zh": [
      {
       "k": "p",
-      "t": "在「设定菜单 → 控制面板电量显示」中选择「启用」后，肩屏（控制面板）的电池图标左侧显示电量百分比。默认关闭，与后屏的电量百分比显示分别设置。"
+      "t": "在「设定菜单 → 操作改进 → 控制面板电量显示」中选择「启用」后，肩屏（控制面板）的电池图标左侧显示电量百分比。默认关闭，与后屏的电量百分比显示分别设置。"
      },
      {
       "k": "p",
@@ -5213,24 +5935,24 @@
     "zh": "本次实机验收确认了满电显示。"
    },
    "where": {
-    "en": "Setup Menu",
-    "zh": "设定菜单"
+    "en": "Setup Menu, Operation improvements, Control panel battery %",
+    "zh": "设定菜单，操作改进，控制面板电量显示"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/control-panel-battery.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/control-panel-battery.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/control-panel-battery.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/control-panel-battery.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-control-panel-battery-camera.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-control-panel-battery-camera.png",
      "alt": {
       "en": "Battery percentage on the top display",
       "zh": "肩屏上的电量百分比"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/z7ii-control-panel-battery-menu-en.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/z7ii-control-panel-battery-menu-en.png",
      "alt": {
-      "en": "Control panel battery % in the Setup Menu",
-      "zh": "设定菜单中的「控制面板电量显示」"
+      "en": "Control panel battery % in the Setup Menu of an older version",
+      "zh": "旧版设定菜单中的「控制面板电量显示」"
      }
     }
    ]
@@ -5262,7 +5984,7 @@
     "en": "Works by itself, no menu item",
     "zh": "自动生效，没有菜单项"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/inverted-playback.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/inverted-playback.md",
    "images": []
   },
   "z72_self_timer_lamp": {
@@ -5318,8 +6040,8 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/self-timer-lamp.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/self-timer-lamp.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/self-timer-lamp.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/self-timer-lamp.md",
    "images": []
   },
   "z72_auto_capture": {
@@ -5429,11 +6151,11 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/auto-capture.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/auto-capture.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/auto-capture.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/auto-capture.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/auto-capture-live-view.jpg",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/auto-capture-live-view.jpg",
      "alt": {
       "en": "Live view with Auto capture on, status icon A above the i button",
       "zh": "自动拍摄开启时的取景画面，i 按钮上方显示状态图标 A"
@@ -5486,10 +6208,10 @@
     "en": "Photo Shooting Menu",
     "zh": "照片拍摄菜单"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/advanced-pixel-shift/LENS_METADATA.md#filling-the-lens-brand-on-camera-lens_exif",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/advanced-pixel-shift/LENS_METADATA.md#filling-the-lens-brand-on-camera-lens_exif",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/lens-exif/fill-photo-lens-brand.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/lens-exif/fill-photo-lens-brand.png",
      "alt": {
       "en": "Fill photo lens brand in the Photo Shooting Menu (Chinese menu)",
       "zh": "照片拍摄菜单中的「补写照片镜头品牌」"
@@ -5509,14 +6231,14 @@
     "zh": "菜单惯性滚动"
    },
    "summary": {
-    "en": "Enable Elegant animation in the Setup Menu to flick through vertical lists and tap to stop. Off by default.",
-    "zh": "在设定菜单开启「优雅动画」后，竖向列表可连续滑动，轻触即可停下。默认关闭"
+    "en": "Enable Setup Menu → Operation improvements → Elegant animation to flick through vertical lists and tap to stop. Off by default.",
+    "zh": "在设定菜单 → 操作改进中开启「优雅动画」后，竖向列表可连续滑动，轻触即可停下。默认关闭。"
    },
    "about": {
     "en": [
      {
       "k": "p",
-      "t": "Enable Setup Menu → Elegant animation to use inertial scrolling. The option defaults to Off, which uses stock scrolling."
+      "t": "Enable Setup Menu → Operation improvements → Elegant animation to use inertial scrolling. The option defaults to Off, which uses stock scrolling."
      },
      {
       "k": "p",
@@ -5530,7 +6252,7 @@
     "zh": [
      {
       "k": "p",
-      "t": "在设定菜单 → 优雅动画中选择「启用」。此选项默认关闭，关闭时使用原厂滚动方式。"
+      "t": "在设定菜单 → 操作改进 → 优雅动画中选择「启用」。此选项默认关闭，关闭时使用原厂滚动方式。"
      },
      {
       "k": "li",
@@ -5560,17 +6282,17 @@
     "zh": "已在 Z 7 II 实机验证。"
    },
    "where": {
-    "en": "Setup Menu, Elegant animation",
-    "zh": "设定菜单，优雅动画"
+    "en": "Setup Menu, Operation improvements, Elegant animation",
+    "zh": "设定菜单，操作改进，优雅动画"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/menu-scroll.md#english",
-   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/menu-scroll.md",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/menu-scroll.md#english",
+   "guideZh": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/menu-scroll.md",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/menu-scroll/elegant-animation-on.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/operation-improvements-r4.png",
      "alt": {
-      "en": "Elegant animation in the Setup Menu (Chinese menu)",
-      "zh": "设定菜单中的「优雅动画」"
+      "en": "Elegant animation on the Operation improvements page (Chinese menu)",
+      "zh": "「操作改进」页面中的「优雅动画」"
      }
     }
    ]
@@ -5578,18 +6300,18 @@
   "z72_dynamic_area_af": {
    "group": "af",
    "name": {
-    "en": "Dynamic-area AF (S and M)",
-    "zh": "动态区域 AF（S 和 M）"
+    "en": "Dynamic-area AF (S, M and L)",
+    "zh": "动态区域 AF（S、M 和 L）"
    },
    "summary": {
-    "en": "Photo AF-C adds Dynamic-area AF (M).",
-    "zh": "照片 AF-C 新增动态区域 AF（M），辅助测距候选范围从 S 的 5 × 5 扩大到 7 × 7。"
+    "en": "In photo AF-C, choose M or L for more assistance when a subject moves away from the primary focus point.",
+    "zh": "照片 AF-C 下，主体容易偏离主对焦点时，可以用 M 或 L 扩大辅助范围。"
    },
    "about": {
     "en": [
      {
       "k": "p",
-      "t": "In photo AF-C, try Dynamic-area AF (M) if the subject occasionally moves off the primary focus point. Both sizes keep the same primary point and leave subject detection off."
+      "t": "Starting with v0.47.0, the i menu and the live-view AF-area dial both list S → M → L. All three sizes use the same primary point with subject detection off."
      },
      {
       "k": "li",
@@ -5597,7 +6319,11 @@
      },
      {
       "k": "li",
-      "t": "M: Expanded 7 × 7; 3 grid steps from the center. Dots outside the frame are hidden."
+      "t": "M: 7 × 7; 3 grid steps from the center. Dots outside the frame are hidden."
+     },
+     {
+      "k": "li",
+      "t": "L: 9 × 9; 4 grid steps from the center. Dots outside the frame are hidden."
      },
      {
       "k": "p",
@@ -5607,7 +6333,7 @@
     "zh": [
      {
       "k": "p",
-      "t": "照片 AF-C 下，如果主体偶尔偏离主对焦点，可用动态区域 AF（M）扩大辅助范围。主对焦点的位置和大小保持不变，两档均不使用主体识别。"
+      "t": "从 v0.47.0 起，i 菜单和取景对焦拨盘都按 S → M → L 排列。三档共用相同的主对焦点位置和大小，主体识别均为 OFF。"
      },
      {
       "k": "li",
@@ -5615,7 +6341,11 @@
      },
      {
       "k": "li",
-      "t": "M: 扩大至 7 × 7；距中心 3 格，超出画面的点隐藏"
+      "t": "M: 7 × 7；距中心 3 格，超出画面的点隐藏"
+     },
+     {
+      "k": "li",
+      "t": "L: 9 × 9；距中心 4 格，超出画面的点隐藏"
      },
      {
       "k": "p",
@@ -5628,36 +6358,46 @@
      "The camera returns to S after a power cycle if Dynamic-area AF is still selected."
     ],
     "zh": [
-     "M 的选择不跨关机保存，重新开机后动态区域使用 S。"
+     "M 和 L 的选择仅在本次开机内有效，重新开机时动态区域使用 S。"
     ]
    },
-   "state": "unknown",
-   "stateNote": {},
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on a Z 7II.",
+    "zh": "已通过 Z 7II 实机验证。"
+   },
    "where": {
     "en": "Photo Shooting Menu or i menu, AF-area mode",
     "zh": "照片拍摄菜单或 i 菜单的 AF 区域模式"
    },
-   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/0912623e351ef8ea5544fb4469b23a6789803601/docs/photo-af-area.md#dynamic-area-s-and-m",
+   "guide": "https://github.com/JKWTCN/z7ii-extensions/blob/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/photo-af-area.md#dynamic-area-s-m-and-l",
    "images": [
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/photo-af-area/dynamic-s-points.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/photo-af-area/dynamic-s-points.png",
      "alt": {
       "en": "Dynamic-area S: eight dots close to the focus point",
       "zh": "动态区域 S：八个点靠近对焦点"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/photo-af-area/dynamic-m.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/photo-af-area/dynamic-m.png",
      "alt": {
       "en": "Dynamic-area M: eight dots farther out",
       "zh": "动态区域 M：八个点离对焦点更远"
      }
     },
     {
-     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/0912623e351ef8ea5544fb4469b23a6789803601/docs/images/photo-af-area/single-point-areas.png",
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/photo-af-area/dynamic-l-live.png",
      "alt": {
-      "en": "Single-point, dynamic S and M, and Wide-area S in the i menu (Chinese menu)",
-      "zh": "i 菜单中的单点、动态区域 S、动态区域 M 和宽区域 S"
+      "en": "Dynamic-area L: eight dots farthest out",
+      "zh": "动态区域 L：八个点离对焦点最远"
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JKWTCN/z7ii-extensions/1fa538dfa0867c72c8a725fe98edb01467bad7a2/docs/images/photo-af-area/dynamic-l-picker.png",
+     "alt": {
+      "en": "S, M and L in the i menu (Chinese menu)",
+      "zh": "i 菜单中的 S、M 和 L"
      }
     }
    ]
