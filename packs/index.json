@@ -18,8 +18,8 @@
    "firmware": "C 1.70",
    "title": {"en": "tylermcm's version of z7ii-extensions", "zh": "tylermcm 的 z7ii-extensions 修改版"},
    "note": {
-    "en": "The original project plus a digital teleconverter and AF area + AF-ON while a button is held, with the settings in Nikon's own menu places. The merge with v0.46.0 has not been fully tested on a camera.",
-    "zh": "在原项目上增加数码增距，以及按住按键时切换 AF 区域并对焦，设置放在尼康原厂菜单的对应位置。与 v0.46.0 合并后的版本尚未完成实机测试。"
+    "en": "Based on v0.46.0 of the original project, without its newer features. Adds AF area + AF-ON while a button is held and puts the settings in Nikon's own menu places. The merge with v0.46.0 has not been fully tested on a camera.",
+    "zh": "基于原项目 v0.46.0，不含之后新增的功能。增加按住按键时切换 AF 区域并对焦，设置放在尼康原厂菜单的对应位置。与 v0.46.0 合并后的版本尚未完成实机测试。"
    },
    "path": "packs/z7ii-fork/"
   },
