@@ -1,0 +1,1038 @@
+{
+ "format": 1,
+ "groups": [
+  {
+   "id": "video",
+   "name": {
+    "en": "Video",
+    "zh": "视频"
+   }
+  },
+  {
+   "id": "exposure",
+   "name": {
+    "en": "Exposure and framing",
+    "zh": "曝光与构图"
+   }
+  },
+  {
+   "id": "screen",
+   "name": {
+    "en": "Screen and menus",
+    "zh": "屏幕与菜单"
+   }
+  }
+ ],
+ "features": {
+  "z62_raw_video": {
+   "group": "video",
+   "name": {
+    "en": "12-bit RAW video",
+    "zh": "12bit RAW 视频"
+   },
+   "summary": {
+    "en": "Records continuous RAW to ZRV v13; 12-bit 1080p60 is validated, both ZRV-only and simultaneous MOV recording work.",
+    "zh": "连续 RAW 录制为 ZRV v13；12bit 1080p60 已验证可用，单 ZRV 与同时录制 MOV 均正常。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "In the module menu confirm RAW video = 12-bit and ZRV card = A (CFB). Use Suppress MOV = On for ZRV-only recording; use Suppress MOV = Off to record MOV simultaneously."
+     },
+     {
+      "k": "p",
+      "t": "Enter 1080p60 movie mode and press record; after stopping, ZRV (and MOV in mixed mode) are written to the CFexpress card. The very first recording after installation scans existing ZRV files once and may start ZRV about 2 seconds after MOV; after the sequence is saved, ZRV and MOV start essentially together."
+     },
+     {
+      "k": "p",
+      "t": "4K, short clips: Select 2160p at 24p or 30p. Set RAW video = 12-bit, ZRV card = A (CFB) and Suppress MOV = On."
+     },
+     {
+      "k": "p",
+      "t": "ZRV v13 is a continuous RAW container, not DNG or a directly playable video."
+     },
+     {
+      "k": "p",
+      "t": "On a computer, the project's converter turns ZRV files into DNG pictures and WAV sound. It is on the releases page of the project (https://github.com/xioi/z6ii-cinematic/releases). Choose a converter archive from the project's GitHub Release assets for Windows x86_64, macOS Intel x86_64, or macOS Apple Silicon arm64."
+     },
+     {
+      "k": "p",
+      "t": "It does not create MOV/MP4, demosaic images, or apply automatic white-balance correction."
+     },
+     {
+      "k": "p",
+      "t": "The converter's downloads: Packages are currently unsigned and not notarized."
+     },
+     {
+      "k": "p",
+      "t": "The current GUI labels are Chinese."
+     },
+     {
+      "k": "p",
+      "t": "The RST file next to a ZRV file is for diagnosis: normal ZRV-to-DNG conversion does not require it."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "在模块菜单确认 RAW video = 12-bit、ZRV card = A (CFB)。只录 ZRV 选 Suppress MOV = On；同时录制 MOV 选 Suppress MOV = Off。"
+     },
+     {
+      "k": "p",
+      "t": "进入 1080p60 视频模式并按录像键录制；停止后 ZRV 和（混合模式下的）MOV 写入 CFexpress 卡。首次升级后的第一次录制会扫描一次已有 ZRV 文件，可能比 MOV 晚约 2 秒开始；之后序号持久化，ZRV 与 MOV 基本同时启动。"
+     },
+     {
+      "k": "p",
+      "t": "4K 短录：在视频菜单选择 2160p 24p 或 30p，在模块菜单选择 RAW video = 12-bit、ZRV card = A (CFB) 和 Suppress MOV = On。"
+     },
+     {
+      "k": "p",
+      "t": "ZRV v13 是相机写出的连续 RAW 容器，不是 DNG，也不是可直接播放的视频。"
+     },
+     {
+      "k": "p",
+      "t": "项目的转换器在电脑上把 ZRV 文件转成 DNG 图像序列和 WAV 音频。可在项目的发布页面（https://github.com/xioi/z6ii-cinematic/releases）下载：按电脑选择 Windows x86_64、macOS Intel x86_64 或 macOS Apple Silicon arm64 压缩包。"
+     },
+     {
+      "k": "p",
+      "t": "不会直接生成 MOV/MP4，也不会对画面做去马赛克或自动白平衡校正。"
+     },
+     {
+      "k": "p",
+      "t": "转换器的下载包：当前发布包未签名或公证。"
+     },
+     {
+      "k": "p",
+      "t": "ZRV 旁边的 RST 文件用于诊断：普通 ZRV 转 DNG 不需要 RST。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Compression varies with the scene, so make a short test and inspect the files before important use.",
+     "1080p60 was tested with a CFexpress card in slot A. With an SD card there are only earlier results: 1080p24 / 1080p30.",
+     "With Suppress MOV = On there may be no movie file at all if the ZRV recording fails to start. To get a MOV file as well: use Suppress MOV = Off to record MOV simultaneously.",
+     "4K RAW video: Frames may tear or fail to decode. Use only for testing.",
+     "4K RAW video: Short tests cannot establish safe writes in high-noise or highly detailed scenes.",
+     "4K with a CFexpress card, earlier version: the first clip stopped early, the next two recorded normally. The cause of the early stop is still under investigation.",
+     "4K with only an SD card: A previous build showed pink noise and froze after a 4K 30p recording with only an SD card inserted.",
+     "4K with only an SD card, newer version: Only 33 of 90 timeline positions contained images, about 10.99 fps. Avoid relying on this setup for production work."
+    ],
+    "zh": [
+     "压缩率随画面变化，正式拍摄前仍应短时试录并检查文件。",
+     "1080p60 用 A 卡槽的 CFexpress 卡测试。SD 卡只有较早的测试结果：1080p24 / 1080p30。",
+     "Suppress MOV = On 时不生成 MOV 文件：若 ZRV 启动失败可能同时没有 MOV 文件。",
+     "录制 4K RAW：画面可能撕裂或无法解码，请勿用于正式拍摄。",
+     "录制 4K RAW：短测结果不能保证高噪声或高细节场景下的写入安全。",
+     "CFexpress 卡录 4K，较早的版本：第一段提前停止，随后两段正常：早停原因待查。",
+     "仅插 SD 卡录 4K：旧版曾在只插 SD 卡录制 4K 30p 后出现粉色噪声和卡死。",
+     "仅插 SD 卡录 4K，较新的版本：90 个时间线位置仅 33 个有画面，约 10.99 fps。请勿依赖该组合正式拍摄。"
+    ]
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "1080p60 12-bit: validated and usable. Simultaneous MOV/MP4 recording: validated and usable. 4K has only had short tests: the packaged release, long recordings and simultaneous 4K MOV recording still need camera testing.",
+    "zh": "1080p60 12bit：已验证可用。同时录制 MOV/MP4：已验证可用。4K 只做过短测：发布包、长录和 4K 混录 MOV 仍待真机验证。"
+   },
+   "where": {
+    "en": "Setup Menu, RAW video recording",
+    "zh": "设定菜单，RAW video recording"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/raw-video.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/raw-video.md",
+   "images": []
+  },
+  "z62_exposure_index": {
+   "group": "video",
+   "name": {
+    "en": "Exposure index (EI)",
+    "zh": "曝光指数（EI）"
+   },
+   "summary": {
+    "en": "Brightens the preview for RAW video and notes the offset in the file: ISO 100 group EI 100–400, ISO 800 group EI 800–3200, 1/3-stop steps.",
+    "zh": "让 RAW 视频的预览变亮，并把偏移量写入文件：ISO100 组 EI 100–400、ISO800 组 EI 800–3200，1/3 挡步进。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "For example, EI 200 at ISO 100 underexposes the RAW by 1 stop and brightens the preview by +1 stop; develop it +1 EV later."
+     },
+     {
+      "k": "p",
+      "t": "It does not change sensor sensitivity or add dynamic range."
+     },
+     {
+      "k": "p",
+      "t": "Set the camera movie ISO to 100 or 800 and enter movie mode."
+     },
+     {
+      "k": "p",
+      "t": "If Live waveform is included too: The video shooting screen shows a persistent EI xxx indicator at the top left."
+     },
+     {
+      "k": "p",
+      "t": "If the current video ISO is not 100 or 800, preview gain is not applied and a yellow circular exclamation badge appears next to the EI indicator; it disappears when returning to ISO 100/800."
+     },
+     {
+      "k": "p",
+      "t": "The module brightens the live preview by the EI offset, and records that offset in the ZRV header metadata so DNG conversion writes BaselineExposure automatically."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "例如：ISO 100 下选择 EI 200，RAW 实际欠曝 1 档、预览按 +1 档提亮，后期按 +1 EV 显影；ISO 800 下选择 EI 1600 同理。"
+     },
+     {
+      "k": "p",
+      "t": "它不是提高传感器灵敏度，也不是新增动态范围。"
+     },
+     {
+      "k": "p",
+      "t": "把相机的视频 ISO 设为 100 或 800，进入视频模式（待机或录像均可）。"
+     },
+     {
+      "k": "p",
+      "t": "同时包含“实时波形图”时：视频拍摄界面左上角会常驻显示 EI xxx 指示。"
+     },
+     {
+      "k": "p",
+      "t": "当前视频 ISO 不是 100 或 800 时，EI 预览增益不会应用，指示右下角出现黄色圆形感叹号警告徽标；切回 ISO 100/800 后自动恢复。"
+     },
+     {
+      "k": "p",
+      "t": "模块让预览随 EI 变亮，并把这档偏移记录到 ZRV 头元数据，后期转 DNG 时自动写入 BaselineExposure。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "RAW video only: no EI preview gain in photo mode, non-RAW recording, when RAW video is off, or at video ISOs other than 100/800.",
+     "Highlight headroom: selecting EI above the base ISO intentionally underexposes the RAW to protect highlights; shadow signal-to-noise ratio drops and noise becomes more visible after lifting.",
+     "Metadata reflects the EI at recording start: change EI before recording; mid-recording changes are not updated per frame in the ZRV header.",
+     "4K RAW is not supported; only the 12-bit 1080p RAW path is available."
+    ],
+    "zh": [
+     "只影响 RAW 视频录制：照片模式、非 RAW 录制、RAW 视频关闭或视频 ISO 非 100/800 时，不应用 EI 预览增益。",
+     "保留高光：选择高于基准 ISO 的 EI 会让 RAW 有意识地欠曝，从而为高光留出余量；代价是暗部信噪比下降，后期需要提亮，噪点会更明显。",
+     "元数据按录制开始时的 EI 写入：需要改变 EI 时请在开录前调整；录制中调整不会逐帧更新 ZRV 文件头。",
+     "4K RAW 不支持：当前仅 12bit 1080p RAW 路径可用。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "zh": "2026-12-15：用户确认 EI 预览与显示正常、达到预期效果。2026-12-29：模式切换与 EI 未出现卡顿或录像中断。",
+    "en": "December 15, 2026: the user confirmed that the EI preview and display work as intended. December 29, 2026: no stutter and no interrupted recording while changing modes and using EI."
+   },
+   "where": {
+    "en": "Setup Menu, Exposure index",
+    "zh": "设定菜单，Exposure index"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/exposure-index.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/exposure-index.md",
+   "images": [],
+   "translated": [
+    "stateNote.en"
+   ]
+  },
+  "z62_opengate": {
+   "group": "video",
+   "name": {
+    "en": "OpenGate video",
+    "zh": "OpenGate 视频"
+   },
+   "summary": {
+    "en": "OpenGate 24p/25p/30p/50p/60p video modes with 3:2 full-frame preview and 2016×1344 MOV recording.",
+    "zh": "OpenGate 24p/25p/30p/50p/60p 视频档位，3:2 全画幅预览与 MOV 2016×1344 录制。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Enter movie mode, open MENU → Movie Shooting Menu → Frame size/frame rate, and choose the required OpenGate 24p/25p/30p/50p/60p entry between the normal 1080p rates and slow-motion entries."
+     },
+     {
+      "k": "p",
+      "t": "ZRV RAW only: Setup menu RAW video recording = 12-bit, Suppress MOV = On."
+     },
+     {
+      "k": "p",
+      "t": "ZRV + MOV simultaneously: RAW video recording = 12-bit, Suppress MOV = Off."
+     },
+     {
+      "k": "p",
+      "t": "MOV only: RAW video recording = Off, then record OpenGate MOV normally."
+     },
+     {
+      "k": "p",
+      "t": "ZRV RAW video: full-frame 2022×1346 12-bit frames written to ZRV v13, compatible with EI."
+     },
+     {
+      "k": "p",
+      "t": "MOV video: 2016×1344 H.264 recording with in-camera playback (displayed as 3:2 when entering playback)."
+     },
+     {
+      "k": "p",
+      "t": "To leave OpenGate, open Frame size/frame rate again and select a normal 1080p/4K entry, or switch shooting mode; the module restores the original geometry and page state."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "进入视频模式，打开 MENU → 拍摄菜单 → 画面尺寸/帧频，在 1080p 常速档位与慢动作档位之间选择所需的 OpenGate 24p/25p/30p/50p/60p。"
+     },
+     {
+      "k": "p",
+      "t": "仅 ZRV RAW：设定菜单 RAW video recording = 12-bit，Suppress MOV = On。"
+     },
+     {
+      "k": "p",
+      "t": "ZRV + MOV 同时录制：RAW video recording = 12-bit，Suppress MOV = Off。"
+     },
+     {
+      "k": "p",
+      "t": "仅 MOV：RAW video recording = Off，使用普通录像写入 OpenGate MOV。"
+     },
+     {
+      "k": "p",
+      "t": "ZRV RAW 视频：全幅 2022×1346、12bit 写入 ZRV v13，可配合 EI 使用。"
+     },
+     {
+      "k": "p",
+      "t": "MOV 视频：2016×1344 H.264 录制，支持机内回放（进入播放后按 3:2 显示）。"
+     },
+     {
+      "k": "p",
+      "t": "需要退出 OpenGate 时，重新进入「画面尺寸/帧频」选择普通 1080p/4K 档位，或切换拍摄模式；模块会恢复原厂几何与页面状态。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Recording interrupts or behaves abnormally: verify card speed and use a validated 1080p OpenGate rate; do not try OpenGate in 4K mode.",
+     "An OpenGate RAW frame is about 4.09 MB, so sufficient CFexpress write bandwidth is required.",
+     "In-camera thumbnails/covers remain 16:9 while playback opens as 3:2; 4K RAW is unsupported.",
+     "Residual preview/menu state or mode-switch problems: switch back to a normal movie entry or photo mode so the module restores native pages; restart if needed."
+    ],
+    "zh": [
+     "录制提示中断或异常：确认存储卡速度满足要求，并使用已验证的 1080p OpenGate 档位；不要尝试在 4K 模式使用 OpenGate。",
+     "OpenGate 的 RAW 帧约 4.09MB/帧，需要足够的 CFexpress 写入带宽。",
+     "机内缩略图/封面仍为 16:9，进入回放后为 3:2；4K RAW 不支持。",
+     "画面/菜单残留或模式切换异常：切回普通视频档位或照片模式，让模块恢复原厂页面；必要时重启相机。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Recording at 24p–60p, 3:2 preview, framing guides, and hiding the native 16:9 frame have been validated on camera.",
+    "zh": "该功能已在真机测试 24p–60p 录制、3:2 预览、画幅辅助线与原厂 16:9 画框隐藏。"
+   },
+   "where": {
+    "en": "Movie Shooting Menu, Frame size/frame rate",
+    "zh": "视频拍摄菜单，画面尺寸／帧频"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/opengate.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/opengate.md",
+   "images": []
+  },
+  "z62_movie_limit": {
+   "group": "video",
+   "name": {
+    "en": "Longer movie recording",
+    "zh": "解除录像时长限制"
+   },
+   "summary": {
+    "en": "Normal internal MOV/MP4 recording is no longer constrained by the native 29 min 59 s configuration limit.",
+    "zh": "普通内录 MOV/MP4 不再受原厂 29 分 59 秒配置上限限制。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "The display is capped at 999 min 59 sec, while the recording task keeps the actual capacity-based value."
+     },
+     {
+      "k": "p",
+      "t": "With RAW video recording switched on: the duration estimate uses the compressed 12-bit RAW rate."
+     },
+     {
+      "k": "p",
+      "t": "ZRV and MOV at the same time: recording both files to the same card uses the combined data rate."
+     },
+     {
+      "k": "p",
+      "t": "Split recording uses the shorter of the two card estimates. For RAW on A (CFexpress) and MOV on B (SD), A counts ZRV data alone and B uses the native MOV estimate. This has passed simulation and awaits camera testing."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "界面最多显示 999分59秒，录像任务后台仍保留真实容量计算值。"
+     },
+     {
+      "k": "p",
+      "t": "开启 RAW 视频录制时：时长估算改用压缩 12bit RAW 码率。"
+     },
+     {
+      "k": "p",
+      "t": "同时录制 ZRV 和 MOV：两路写同一张卡时，按两路合计码率估算。"
+     },
+     {
+      "k": "p",
+      "t": "分卡混录时，两张卡分别计算，显示较短的可录时间。例如 RAW 写 A（CFexpress）、MOV 写 B（SD）时，A 只计 ZRV，B 使用原厂 MOV 时长。此逻辑已通过模拟，真机待测。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Storage space, file count, battery, and thermal protection still apply. The displayed time is a capacity estimate, not a guarantee of write speed, continuous duration, or thermal conditions.",
+     "Special paths such as 100/120p are outside its scope.",
+     "For first use, record a short clip to confirm start, stop, file splitting, and playback before increasing duration."
+    ],
+    "zh": [
+     "存储空间、文件数量、电池和过热保护仍然有效；显示的可录时长是容量估算，不保证实际写入速度、连续录制时长或温度条件。",
+     "100/120p 等特殊录像路径不在功能范围内。",
+     "首次使用建议先做短片测试，确认正常开始、停止、分段及回放，再逐步增加录制时长。"
+    ]
+   },
+   "state": "partly",
+   "stateNote": {
+    "zh": "用 512 GB 卡在真机上发现剩余时间显示有误，之后已修改：真机大容量卡的显示和实际录像仍需验收。超过 29 分 59 秒的录像：最终仍需真机录像验证。",
+    "en": "A camera test with a 512 GB card showed wrong remaining times, which were corrected afterwards: the display with a large card and real recordings still have to be checked on a camera. Recordings longer than 29 min 59 s: still to be confirmed by recording on a camera."
+   },
+   "where": {
+    "en": "Works by itself, no menu item",
+    "zh": "自动生效，没有菜单项"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/recording-duration.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/recording-duration.md",
+   "images": [],
+   "translated": [
+    "stateNote.en"
+   ]
+  },
+  "z62_video_rotation": {
+   "group": "video",
+   "name": {
+    "en": "Video orientation",
+    "zh": "视频方向"
+   },
+   "summary": {
+    "en": "For clips shot in portrait orientation: Writes camera orientation at file creation into MOV/MP4 track metadata.",
+    "zh": "用于竖拍视频：将开档时的机身姿态写入 MOV/MP4 视频轨元数据。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Rotating the camera during recording does not change the current file's orientation. Native splitting samples orientation again for the next file."
+     },
+     {
+      "k": "p",
+      "t": "The module does not re-encode video or rotate pixels. Playback orientation depends on the player reading video track orientation metadata."
+     },
+     {
+      "k": "p",
+      "t": "RAW video (ZRV) and OpenGate geometry are handled by their own features; this feature targets normal MOV/MP4 orientation metadata."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "录制期间旋转相机不会改变当前已打开文件的方向；原厂分段打开下一个文件时重新读取姿态。"
+     },
+     {
+      "k": "p",
+      "t": "模块不重编码视频，也不旋转实际像素；播放方向依赖播放器读取视频轨方向元数据。"
+     },
+     {
+      "k": "p",
+      "t": "RAW 视频（ZRV）和 OpenGate 视频的几何由各自功能处理；本功能主要针对普通 MOV/MP4 方向元数据。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Some players or transcode tools ignore track orientation metadata and may show landscape."
+    ],
+    "zh": [
+     "部分播放器或转码软件不读取轨道方向元数据，可能仍显示为横向；请使用支持轨道方向信息的播放器/工具确认。"
+    ]
+   },
+   "state": "offline",
+   "stateNote": {
+    "zh": "只在模拟器中检查过：尚未覆盖 Z6II 真机 MOV/MP4 文件、机内回放和电脑播放器。机内回放仍按原厂横向显示。",
+    "en": "Only checked in an emulator: MOV/MP4 files from a real Z6II, playback in the camera and players on a computer are not covered yet. Playback in the camera still shows the clips in landscape orientation."
+   },
+   "where": {
+    "en": "Works by itself, no menu item",
+    "zh": "自动生效，没有菜单项"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/video-orientation.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/video-orientation.md",
+   "images": [],
+   "translated": [
+    "stateNote.en"
+   ]
+  },
+  "z62_waveform": {
+   "group": "exposure",
+   "name": {
+    "en": "Live waveform",
+    "zh": "实时波形图"
+   },
+   "summary": {
+    "en": "View brightness distribution across the frame on the rear LCD in photo and movie modes.",
+    "zh": "在照片和视频模式下，用后屏查看画面各位置的明暗分布。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "On a Nikon Z 6II running C 1.70, the waveform replaces the histogram on the existing DISP page."
+     },
+     {
+      "k": "p",
+      "t": "In photo mode open MENU → Photo shooting menu → Histogram display and choose HIST, WAVE, or RGB, then press OK. In movie mode open MENU → Movie shooting menu → Histogram display and choose HIST, WAVE, RGB, RAW LIN(REC), or RAW LOG(REC), then press OK."
+     },
+     {
+      "k": "p",
+      "t": "Return to live view and press DISP until you reach the histogram page."
+     },
+     {
+      "k": "p",
+      "t": "Horizontal position follows the image from left to right."
+     },
+     {
+      "k": "p",
+      "t": "Height represents luminance. Shadows sit near the bottom and highlights near the top."
+     },
+     {
+      "k": "p",
+      "t": "RGB shows red, green and blue at the same time. This reflects the displayed image after white balance, Picture Control, and display mapping, not RAW sensor values."
+     },
+     {
+      "k": "p",
+      "t": "RAW LIN(REC) and RAW LOG(REC) in the movie menu sample the RAW 12-bit source while RAW video is recording."
+     },
+     {
+      "k": "p",
+      "t": "When no RAW video is being recorded: both options temporarily fall back to live-view luminance."
+     },
+     {
+      "k": "p",
+      "t": "Select HIST in the corresponding menu to restore the Nikon histogram."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "波形占用原厂直方图的位置，切换显示方式不会增加 DISP 页面。"
+     },
+     {
+      "k": "p",
+      "t": "照片模式打开 MENU → 照片拍摄菜单 → Histogram display，进入二级菜单选择 HIST、WAVE 或 RGB 并按 OK；视频模式打开 MENU → 视频拍摄菜单 → Histogram display，选择 HIST、WAVE、RGB、RAW LIN(REC) 或 RAW LOG(REC) 并按 OK。"
+     },
+     {
+      "k": "p",
+      "t": "返回拍摄画面，按 DISP 切到原厂直方图所在的页面。"
+     },
+     {
+      "k": "p",
+      "t": "左右位置对应取景画面的左右位置。"
+     },
+     {
+      "k": "p",
+      "t": "上下高度表示亮度。暗部靠下，高光靠上。"
+     },
+     {
+      "k": "p",
+      "t": "RGB 同时显示红、绿、蓝三个通道：它反映的是经过白平衡、优化校准和显示映射后的画面颜色，不是 RAW 传感器数值。"
+     },
+     {
+      "k": "p",
+      "t": "视频菜单的 RAW LIN(REC) 和 RAW LOG(REC) 会在 RAW 视频录制期间从 RAW 12bit 源采样波形。"
+     },
+     {
+      "k": "p",
+      "t": "未录制或未启用 RAW 视频时这两个选项会临时回退到实时取景亮度波形。"
+     },
+     {
+      "k": "p",
+      "t": "要恢复原厂直方图，在对应模式的菜单选择 HIST。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Only on the rear screen, held in landscape orientation: EVF waveform display is currently unsupported.",
+     "The luminance waveform alone cannot establish whether the RAW file or an individual color channel has clipped."
+    ],
+    "zh": [
+     "只在后屏横向取景时显示：当前版本未适配 EVF 波形显示。",
+     "亮度波形本身无法判断 RAW 文件是否已经过曝或单个颜色通道是否溢出。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "zh": "用户真机反馈：在照片模式已显示波形。视频模式正常。2026-12-29 录制时使用 RAW LOG 波形：用户反馈这些功能均正常。",
+    "en": "Feedback from a user’s camera: the waveform is shown in photo mode. Movie mode works. December 29, 2026, recording with the RAW LOG waveform: the user reported that all of these functions worked."
+   },
+   "where": {
+    "en": "Photo or Movie Shooting Menu, Histogram display",
+    "zh": "照片或视频拍摄菜单，Histogram display"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/waveform.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/waveform.md",
+   "images": [],
+   "translated": [
+    "stateNote.en"
+   ]
+  },
+  "z62_framing_guide": {
+   "group": "exposure",
+   "name": {
+    "en": "Framing guides",
+    "zh": "画幅辅助线"
+   },
+   "summary": {
+    "en": "Composition guide lines for 1:1, 4:3, 2:1, 2.35:1, and 3:1 on the rear LCD live view in photo and movie modes.",
+    "zh": "照片和视频模式后屏实时取景叠加 1:1、4:3、2:1、2.35:1、3:1 构图辅助线。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Select Off, 1:1, 4:3, 2:1, 2.35:1, or 3:1 in the submenu and press OK."
+     },
+     {
+      "k": "p",
+      "t": "The selected aspect ratio is saved and restored after restart. Select Off to hide the guides."
+     },
+     {
+      "k": "p",
+      "t": "2.35:1, 2:1, 3:1: two horizontal lines mark the top and bottom crop boundaries."
+     },
+     {
+      "k": "p",
+      "t": "4:3, 1:1: two vertical lines mark the left and right crop boundaries."
+     },
+     {
+      "k": "p",
+      "t": "The guides are visible in movie standby and while recording."
+     },
+     {
+      "k": "p",
+      "t": "In the OpenGate modes the lines follow the 3:2 picture: OpenGate movie mode uses the full 3:2 display."
+     },
+     {
+      "k": "p",
+      "t": "The guides can be used together with the live luminance waveform."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "在二级菜单选择 Off、1:1、4:3、2:1、2.35:1 或 3:1，按 OK 保存。"
+     },
+     {
+      "k": "p",
+      "t": "所选画幅会自动保存，重新开机后保持。选择 Off 可关闭辅助线。"
+     },
+     {
+      "k": "p",
+      "t": "2.35:1、2:1、3:1：显示上下两条水平线，标记宽幅裁切的上、下边界。"
+     },
+     {
+      "k": "p",
+      "t": "4:3、1:1：显示左右两条竖线，标记较窄画幅的左、右边界。"
+     },
+     {
+      "k": "p",
+      "t": "视频待机和录像中都可以看到辅助线。"
+     },
+     {
+      "k": "p",
+      "t": "使用 OpenGate 档位时，辅助线按 3:2 画面计算：OpenGate 视频模式为 3:2 全屏画面。"
+     },
+     {
+      "k": "p",
+      "t": "辅助线可以和实时亮度波形图同时使用。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "The guides are drawn only on the rear LCD preview. They do not crop photos, MOV/MP4, or ZRV RAW files and do not change recorded dimensions or metadata.",
+     "The guides are hidden in menus, playback, and the EVF."
+    ],
+    "zh": [
+     "辅助线只绘制在后屏实时预览上，不会裁切照片、MOV/MP4 或 ZRV RAW 文件，也不改变文件的画幅或元数据。",
+     "菜单、回放和 EVF 中不显示辅助线。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "It has been tested on camera.",
+    "zh": "该功能已在真机测试正常。"
+   },
+   "where": {
+    "en": "Setup Menu, Framing guide",
+    "zh": "设定菜单，Framing guide"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/framing-guide.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/framing-guide.md",
+   "images": []
+  },
+  "z62_grid": {
+   "group": "exposure",
+   "name": {
+    "en": "Framing grid",
+    "zh": "取景网格"
+   },
+   "summary": {
+    "en": "Nikon's framing grid in a choice of styles: 4x4, 3x3, Golden ratio.",
+    "zh": "原厂取景网格可选择样式：4x4、3x3、Golden ratio。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Open MENU and enter the stock framing-grid setup page (the page that originally had only On/Off)."
+     },
+     {
+      "k": "p",
+      "t": "Select a style and press OK, then return to live view to see the overlay."
+     },
+     {
+      "k": "p",
+      "t": "At startup: when the native switch is Off the grid starts from Off; when it is On and a valid saved style exists that style is restored, otherwise the default is 4x4."
+     },
+     {
+      "k": "p",
+      "t": "Framing guides and framing grid: both can be used together."
+     },
+     {
+      "k": "p",
+      "t": "The framing grid does not crop photos, MOV/MP4, or ZRV RAW files and does not change recorded dimensions or metadata."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "打开 MENU，进入原厂的取景网格设置页（即原本只有「开/关」两行的那一页）。"
+     },
+     {
+      "k": "p",
+      "t": "选中样式按 OK 保存，返回实时取景查看叠加效果。"
+     },
+     {
+      "k": "p",
+      "t": "开机时：原生为「关」时从 Off 启动；原生为「开」且存在有效的已存样式时恢复该样式，否则默认 4x4。"
+     },
+     {
+      "k": "p",
+      "t": "画幅辅助线与取景网格：两者可同时使用。"
+     },
+     {
+      "k": "p",
+      "t": "取景网格不裁切照片、MOV/MP4 或 ZRV RAW 文件，也不改变文件的画幅或元数据。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [],
+    "zh": []
+   },
+   "state": "camera",
+   "stateNote": {
+    "en": "Verified on camera (2026-12-22, user confirmation).",
+    "zh": "真机验证已通过（2026-12-22，用户确认）。"
+   },
+   "where": {
+    "en": "Custom Settings, Framing grid display",
+    "zh": "自定义设定，取景网格显示"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/grid-guide.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/grid-guide.md",
+   "images": []
+  },
+  "z62_portrait": {
+   "group": "screen",
+   "name": {
+    "en": "Portrait display",
+    "zh": "竖屏界面"
+   },
+   "summary": {
+    "en": "When the camera is turned to portrait orientation, the module rotates rear-LCD shooting information and supported menus, and updates touch regions on supported shooting screens.",
+    "zh": "相机转为竖拍方向后，模块会旋转后屏拍摄信息和已适配的菜单，并同步部分拍摄界面的触控区域。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Turn the camera on, rotate it to portrait orientation (either left or right), and wait for the rear LCD to refresh."
+     },
+     {
+      "k": "p",
+      "t": "Rotates rear-LCD shooting information (shutter speed, aperture, ISO, exposure scale, battery, and similar indicators) with camera orientation."
+     },
+     {
+      "k": "p",
+      "t": "Rotates supported menus, including the Setup root menu, some secondary pages, and the i menu (4×3 layout)."
+     },
+     {
+      "k": "p",
+      "t": "The scene image itself keeps its original orientation. The physical MENU, playback pages, and unsupported overlays retain their native layout."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "开机后把相机转为竖拍方向（左转或右转均可），等待后屏刷新。"
+     },
+     {
+      "k": "p",
+      "t": "根据机身方向旋转后屏的拍摄信息（快门、光圈、ISO、曝光标尺、电量等）。"
+     },
+     {
+      "k": "p",
+      "t": "旋转已适配的菜单，包括设定根菜单及部分二级页面、i 菜单（支持 4×3 布局）。"
+     },
+     {
+      "k": "p",
+      "t": "场景图像本身保持原方向；实体 MENU、回放页面及尚未适配的覆盖层仍保持原厂布局。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "The EVF, playback, and unsupported pages keep the native layout.",
+     "Unsupported pages retain native touch mapping."
+    ],
+    "zh": [
+     "EVF、回放及未适配页面保持原厂布局。",
+     "未适配页面的触控仍按原厂布局工作。"
+    ]
+   },
+   "state": "camera",
+   "stateNote": {
+    "zh": "2026-12-05 用户确认：拍照旋转正常。视频模式的音量指示不旋转：音量条仍未修复。",
+    "en": "Confirmed by a user on December 5, 2026: the rotation in photo mode works. In movie mode the audio level does not rotate: the level bar is not fixed yet."
+   },
+   "where": {
+    "en": "Works by itself, no menu item",
+    "zh": "自动生效，没有菜单项"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/portrait-ui.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/portrait-ui.md",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/xioi/z6ii-cinematic/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/images/z62-portrait-rows.png",
+     "alt": {
+      "en": "Rear screen with the shooting information turned for portrait orientation (emulator picture)",
+      "zh": "后屏拍摄信息已按竖拍方向旋转（模拟器画面）"
+     }
+    }
+   ],
+   "translated": [
+    "stateNote.en"
+   ]
+  },
+  "z62_battery": {
+   "group": "screen",
+   "name": {
+    "en": "Battery percentage",
+    "zh": "电量百分比"
+   },
+   "summary": {
+    "en": "Shows battery percentage beside the rear-LCD battery icon.",
+    "zh": "后屏电池图标旁显示电量百分比。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "Select Setup menu → Battery percent → On. The default is Off."
+     },
+     {
+      "k": "p",
+      "t": "Starting a recording hides the percentage only if the camera hides its battery icon."
+     },
+     {
+      "k": "p",
+      "t": "Sampling runs roughly once per second."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "打开「设定菜单 → Battery percent → On」。默认 Off。"
+     },
+     {
+      "k": "p",
+      "t": "原厂电池图标因按下录像键或切换 DISP 而消失时，百分比也应消失。"
+     },
+     {
+      "k": "p",
+      "t": "可见期间约每秒采样一次。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Experimental: Avoid critical shoots with this build.",
+     "Choose Off or restore the backup if anything looks wrong."
+    ],
+    "zh": [
+     "Z6II C 1.70 实验功能。",
+     "如出现残影或异常，关闭功能或断电后换回备份。"
+    ]
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "The tester reported a successful Z6II hardware test of the synchronized overlay. Coverage of grip labels, rotation, low battery warnings and card persistence was not reported.",
+    "zh": "用户已反馈同步版在 Z6II 真机测试通过。未提供逐项测试记录，竖屏、手柄 A/B、低电量警告和配置持久化的覆盖范围尚未确认。"
+   },
+   "where": {
+    "en": "Setup Menu, Battery percent",
+    "zh": "设定菜单，Battery percent"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/battery-percent.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/battery-percent.md",
+   "images": []
+  },
+  "z62_focal_length": {
+   "group": "screen",
+   "name": {
+    "en": "Focal length display",
+    "zh": "焦距显示"
+   },
+   "summary": {
+    "en": "The stock focal length field shows readings such as 35mm or 24.5mm in photo live view, movie standby and recording when the display page permits it.",
+    "zh": "照片取景、视频待机和录制时，原厂页面允许显示焦距的位置会出现 35mm 或 24.5mm 等读数。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "On the Nikon Z6II running C 1.70, select Setup menu → Focal length → On and turn the zoom ring on an electronically coupled lens."
+     },
+     {
+      "k": "p",
+      "t": "The setting defaults to Off."
+     },
+     {
+      "k": "p",
+      "t": "If no reading appears, check the setting, lens connection and DISP page."
+     },
+     {
+      "k": "p",
+      "t": "Power zoom uses the stock display."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "打开设定菜单 → Focal length → On，用可通信的变焦镜头转动变焦环。"
+     },
+     {
+      "k": "p",
+      "t": "开关默认关闭。"
+     },
+     {
+      "k": "p",
+      "t": "若没有读数，先检查菜单开关、镜头通信和 DISP 页面。"
+     },
+     {
+      "k": "p",
+      "t": "电动变焦沿用原厂显示。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "The default release omits this feature.",
+     "Adapters that fail to report disconnection may leave stale values."
+    ],
+    "zh": [
+     "默认 Release 不含此功能。",
+     "部分转接环无法报告断开，可能留下旧读数。"
+    ]
+   },
+   "state": "partly",
+   "stateNote": {
+    "en": "The tester reported a successful camera test without separate results for lens model, flicker, EVF or wake from standby.",
+    "zh": "测试者反馈 V7 真机测试通过，未逐项报告镜头型号、闪烁、取景器与休眠唤醒结果。"
+   },
+   "where": {
+    "en": "Setup Menu, Focal length",
+    "zh": "设定菜单，Focal length"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/focal-length.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/focal-length.md",
+   "images": []
+  },
+  "z62_menu_locale": {
+   "group": "screen",
+   "name": {
+    "en": "Module menus in Chinese",
+    "zh": "模块菜单中文显示"
+   },
+   "summary": {
+    "en": "The menu items of these features in the camera's language: Simplified and Traditional Chinese use the catalog translations; other languages fall back to English.",
+    "zh": "这些功能的菜单项跟随机身语言：简体中文和繁体中文使用词表译文，其他语言回退英文。"
+   },
+   "about": {
+    "en": [
+     {
+      "k": "p",
+      "t": "There is no separate language switch; labels follow the camera language."
+     },
+     {
+      "k": "p",
+      "t": "Still in English: the OpenGate size/frame-rate menu."
+     }
+    ],
+    "zh": [
+     {
+      "k": "p",
+      "t": "没有额外的语言开关，跟随机身设定菜单的语言。"
+     },
+     {
+      "k": "p",
+      "t": "仍为英文：OpenGate 片幅/帧率菜单。"
+     }
+    ]
+   },
+   "warnings": {
+    "en": [
+     "Experimental Z6II C 1.70 feature, disabled by default.",
+     "The module needs about twice as much memory with it: the loader's memory budget and coexistence with other large modules are unverified.",
+     "The Chinese translations were not proofread line by line."
+    ],
+    "zh": [
+     "Z6II C 1.70 实验功能，默认关闭。",
+     "模块占用的内存约为原来的两倍：加载器可用的内存上限以及与其他大模块共存的能力尚未验证。",
+     "中文译文：未逐条人工校对。"
+    ]
+   },
+   "state": "partly",
+   "stateNote": {
+    "zh": "2026-12-29 的真机反馈：三语显示效果良好。使用说明中仍写着：尚未真机验证。",
+    "en": "Feedback from a camera on December 29, 2026: all three languages are displayed well. The guide still says: not yet verified on a camera."
+   },
+   "where": {
+    "en": "Works by itself, no menu item",
+    "zh": "自动生效，没有菜单项"
+   },
+   "guide": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/menu-localization.md#english",
+   "guideZh": "https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/docs/menu-localization.md",
+   "images": [],
+   "translated": [
+    "stateNote.en"
+   ]
+  }
+ }
+}

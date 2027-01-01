@@ -120,7 +120,8 @@ builds of this page only; it stands before the project's own warnings. `hint` is
 `parts` are pieces that several features share and that do nothing alone (the JPEG pipeline, for example). Nobody chooses them, so
 they are not in `features` and not in links: they are in as soon as a feature under `for` is. The numbers are the bytes the part
 brings for that feature. The page shows them under each of these features, BUILD.TXT lists them. `together` groups are switched on and off as one.
-`fixed` features are always in. `default: false` is only for a feature that would stop the others from working.
+`fixed` features are always in. `default: false` is only for a feature that would stop the others from working, or that the
+project leaves out of its own release file. Its first warning says why.
 `card` files with `when` are added if one of the named features is in. `info: true` marks files that are not for the camera
 (licences, notes): they go into the folder CUSTOM-BUILDER-INFO on the card and in the ZIP, together with BUILD.TXT and
 SHA256SUMS. `optional: true` marks files the camera also works without (sample sounds): they are in the ZIP and in

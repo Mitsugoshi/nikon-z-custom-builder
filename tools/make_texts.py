@@ -26,14 +26,16 @@ Map, top level
 Map, per feature ("..." = search string for whole sentences; "A >> B" = sentence with B in the paragraph with A;
 "=..." = exactly these words, "Label: =..." with own words before them)
     row       title of the README row                name     {en, zh} when no row gives it
-    summary   [file, "en", "zh"] instead of the row  zh       own short translation of the summary
+    summary   [file, "en", "zh", more of these three] instead of the row
+    zh        own short translation of the summary
     guide     guide file, or "file#anchor"           sec      {en: [heading], zh: [heading]} parts to use
     tables    true: option tables become list items  max      {en, zh} characters
     cut       ["..."] paragraphs to leave out        skip     ["..."] sentences to leave out
     about     [[file, "en", "zh"]] chosen sentences instead of the guide's parts, or false
     warn      [[file, "en", "zh"]]                   state    [state, file, "en", "zh", more of these three]
     where     key or {en, zh}, or [key or {en, zh}, file, "proof"]
-    images    ["name.jpg" or ["name.jpg", "alt"]]    group    group id when no row gives it
+    images    ["name.jpg" or ["name.jpg", "alt"]], the whole path for a picture that no guide shows
+    group     group id when no row gives it
 """
 import argparse, ast, difflib, json, os, re, sys
 from pathlib import Path
@@ -393,6 +395,8 @@ class Texts:
         for want in chosen or found:
             file, alt = want if isinstance(want, (list, tuple)) else (want, None)
             hit = next(((p, a) for p, a in found if p == file or p.endswith('/' + file)), None)
+            if not hit and '/' in file and (self.root / file).is_file():
+                hit = file, ''
             if not hit:
                 self.lose(f'{i}: picture {file} not in {name}')
                 continue
@@ -470,10 +474,10 @@ class Texts:
         out['name'] = {k: name[k] for k in LANGS if name.get(k)}
         summary = {}
         if f.get('summary'):
-            file, *finds = f['summary']
-            for k, s in zip(LANGS, finds):
-                if s:
-                    summary[k] = self.quote(file, s, k, f'{i}: summary')
+            for n in range(0, len(f['summary']), 3):
+                for k, s in zip(LANGS, f['summary'][n + 1:n + 3]):
+                    if s:
+                        summary[k] = self.quote(f['summary'][n], s, k, f'{i}: summary')
         elif r:
             summary = {k: r[k]['text'] for k in LANGS}
         if f.get('zh'):

@@ -14,7 +14,7 @@ your own risk.
 
 1. Install the *camera host* of the project once. The files made here do nothing on a camera without it. For the Z 7, the page
    [Camera host for the Nikon Z 7](https://mitsugoshi.github.io/nikon-z-custom-builder/z7-host.html) makes it and shows how to
-   install it. For the Z 7II, follow the project's own guide; the page links to it.
+   install it. For the Z 7II and the Z 6II, follow the project's own guide; the page links to it.
 2. Open the page and choose your camera. Every feature shows what it does, where it is in the menu and whether it was tested
    on a camera. A press on a name shows details and pictures.
 3. Everything is on at the start. Press ON to switch off what you do not want. If another feature needs it, the page says what
@@ -38,6 +38,7 @@ To go back, put the old files back or delete the `.BIN` files from the card.
 | `z7ii-upstream` | Nikon Z 7II, C 1.70 | [JKWTCN/z7ii-extensions](https://github.com/JKWTCN/z7ii-extensions) | parts are joined in the page |
 | `z7ii-fork` | Nikon Z 7II, C 1.70 | [tylermcm/z7ii-extensions](https://github.com/tylermcm/z7ii-extensions): based on v0.46.0 of the project above, plus a digital teleconverter, AF area + AF-ON while a button is held, native menus and a RAW zoom fix | parts are joined in the page |
 | `z7-tylermcm` | Nikon Z 7, C 3.80 | [tylermcm/nikon-z7-extensions](https://github.com/tylermcm/nikon-z7-extensions) | ready-made files for every selection |
+| `z6ii-xioi` | Nikon Z 6II, C 1.70 | [xioi/z6ii-cinematic](https://github.com/xioi/z6ii-cinematic), for noncommercial use only | ready-made files for every selection |
 
 For other cameras the page links to the projects that support them.
 
@@ -67,15 +68,16 @@ highlights (zebra stripes)". That one needs a newer host, which should not be in
 
     python3 tools/make_single.py -o nikon-z-custom-builder.html --home https://<your page>/
 
-makes one HTML file with everything in it (about 37 MB). It needs no network and can be sent by chat. `--packs z7ii-upstream`
-makes a file for one camera, about 5 MB for the Z 7II and 27 MB for the Z 7. The published page also offers them as
-`one-file/<pack id>.html`. `--page z7-host` packs the page that makes the host for the Z 7 (about 0.1 MB).
+makes one HTML file with everything in it (about 68 MB). It needs no network and can be sent by chat. `--packs z7ii-upstream`
+makes a file for one camera, about 5 MB for the Z 7II, 27 MB for the Z 7 and 31 MB for the Z 6II. The published page also
+offers them as `one-file/<pack id>.html`. `--page z7-host` packs the page that makes the host for the Z 7 (about 0.1 MB).
 
 ## How it works
 
 No compiler runs in the page. A script compiles each source file of a project release once and stores the object files in a
 **pack**. The page joins the ones a selection needs with a small linker (`core/link.js`) and writes the build id into the
-version string. For the Z 7, whose module is a single source file, the pack holds one ready-made file per possible selection.
+version string. For the Z 7 and the Z 6II, whose modules are compiled in one piece, the pack holds one ready-made file per
+possible selection.
 [docs/DESIGN.md](docs/DESIGN.md) describes the files, formats and functions.
 
 ### Make a pack again
@@ -85,8 +87,9 @@ version string. For the Z 7, whose module is a single source file, the pack hold
     python3 tools/make_texts.py <source tree> --map tools/feature_map/z7ii.json --commit <40 hex digits> \
         --repo JKWTCN/z7ii-extensions --out packs/z7ii-upstream/texts.json
 
-This needs clang and ld.lld 20 for the Z 7II, and Zig 0.15.2 for the Z 7 (`tools/make_pack_z7.py`). The help text of each script
-lists its options. A pack is pinned to a commit. The workflow "Look for new releases" checks once a day, builds the new release,
+This needs clang and ld.lld 20 for the Z 7II, Zig 0.15.2 for the Z 7 (`tools/make_pack_z7.py`), and clang 19 and
+arm-none-eabi-ld for the Z 6II (`tools/make_pack_z6ii.py`). The help text of each script lists its options. A pack is pinned
+to a commit. For the original Z 7II project, the workflow "Look for new releases" checks once a day, builds the new release,
 compares the full build with the release files byte for byte, runs all tests and opens a pull request. A person decides.
 
 The recipe for the Z 7 host, `packs/z7-tylermcm/host.json`, comes from `tools/make_z7_host.py`. That needs Zig 0.15.2 and
@@ -127,7 +130,7 @@ files. The page lists them with every build, and the ZIP and "Save to card" cont
 
 ### 使用方法
 
-1. 先安装一次**宿主固件**，没有它，此处生成的文件不起作用。Z 7 可在[尼康 Z 7 宿主固件](https://mitsugoshi.github.io/nikon-z-custom-builder/z7-host.html)页面生成，页面上有安装步骤；Z 7II 请按项目自己的指南安装（页面有链接）。
+1. 先安装一次**宿主固件**，没有它，此处生成的文件不起作用。Z 7 可在[尼康 Z 7 宿主固件](https://mitsugoshi.github.io/nikon-z-custom-builder/z7-host.html)页面生成，页面上有安装步骤；Z 7II 和 Z 6II 请按项目自己的指南安装（页面有链接）。
 2. 打开网页并选择相机。每项功能都写明用途、菜单位置和是否经过实机测试，点功能名称可查看详细说明和图片。
 3. 所有功能默认开启。点 ON 即可关闭不需要的功能。如果其他功能依赖它，页面会说明哪些功能会一起关闭。在电脑上，左侧栏会列出已关闭的功能。
 4. 点“生成”，然后选择“写入存储卡”（电脑，以及支持写入文件夹的手机浏览器）、“保存文件”或 ZIP。
@@ -155,7 +158,7 @@ files. The page lists them with every build, and the ZIP and "Save to card" cont
 
 ### 单文件版本
 
-`python3 tools/make_single.py -o nikon-z-custom-builder.html` 会生成一个包含全部内容的 HTML 文件（约 37 MB），无需网络，可以通过聊天软件发送。
+`python3 tools/make_single.py -o nikon-z-custom-builder.html` 会生成一个包含全部内容的 HTML 文件（约 68 MB），无需网络，可以通过聊天软件发送。
 加上 `--packs z7ii-upstream` 可只包含一台相机（约 5 MB）。
 
 ### 许可证

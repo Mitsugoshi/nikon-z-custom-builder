@@ -33,6 +33,17 @@
     "zh": "实验性项目。星光视图、像素变化拍摄、陷阱对焦、快门声音、网格和倒置照片已在一台相机上测试，其余功能大多只在电脑上检查过。"
    },
    "path": "packs/z7-tylermcm/"
+  },
+  {
+   "id": "z6ii-xioi",
+   "camera": "Nikon Z 6II",
+   "firmware": "C 1.70",
+   "title": {"en": "z6ii-cinematic by xioi", "zh": "xioi 的 z6ii-cinematic"},
+   "note": {
+    "en": "For filming: 12-bit RAW video, OpenGate, waveform and more. Free for noncommercial use only. The project tested most features on a camera; each feature shows its own state.",
+    "zh": "面向视频拍摄：12 位 RAW 视频、OpenGate、波形图等。仅限非商业用途。项目已对大部分功能进行实机测试，每项功能都标出了测试状态。"
+   },
+   "path": "packs/z6ii-xioi/"
   }
  ],
  "elsewhere": [
@@ -84,16 +95,6 @@
    "note": {
     "en": "WonderLantern's own build for the Z 7, version 2.1. One fixed set of card files and a loader that is flashed once. The project says its features were checked on a Z 7.",
     "zh": "WonderLantern 自己为 Z 7 制作的版本，版本号 2.1。固定的一套存储卡文件，加载器只需刷入一次。据项目说明，其功能已在 Z 7 上检查过。"
-   }
-  },
-  {
-   "camera": "Nikon Z 6II",
-   "firmware": "C 1.70",
-   "project": "xioi/z6iifw_patch",
-   "url": "https://github.com/xioi/z6iifw_patch",
-   "note": {
-    "en": "Makes one card file. The features are chosen with switches in its build script, there is no picker. The loader is flashed once. The project says its 4K RAW video is untested.",
-    "zh": "生成一个存储卡文件。功能通过构建脚本中的开关选择，没有选择界面。加载器只需刷入一次。据项目说明，4K RAW 视频尚未测试。"
    }
   },
   {

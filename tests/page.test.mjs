@@ -788,6 +788,24 @@ test('published packs: Z 7 zebras need another camera host, and "All on" leaves 
   await finish(page);
 }));
 
+test('published packs: Z 6II starts with the author\'s own file, other selections say that no camera has run them', site, () => onSite(async () => {
+  const page = await visit('#z6ii-xioi', pc);
+  await opened(page);
+  assert.match(await text(page, '#hint'), /^Everything except Focal length display and Module menus in Chinese is on at the start\. .*Other selections have not been tried on a camera\.$/);
+  await page.locator('#build').click();
+  await done(page);
+  assert.match(await text(page, '#result'), /The project’s own release files, unchanged/);
+  await flip(page, 'OpenGate video').click();
+  await page.locator('#build').click();
+  await done(page);
+  assert.doesNotMatch(await text(page, '#result'), /unchanged/);
+  await flip(page, '12-bit RAW video').click();
+  assert.equal(await flip(page, 'Exposure index (EI)').isChecked(), false);
+  await chinese(page).click();
+  assert.match(await text(page, '#hint'), /^除「焦距显示」和「模块菜单中文显示」外.*其他组合尚未经过实机测试。$/);
+  await finish(page);
+}));
+
 test('published packs: the first view with visible scrollbars, as on Windows', site, () => onSite(async () => {
   const usual = browser;
   browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
@@ -820,7 +838,7 @@ test('published packs: the first view with visible scrollbars, as on Windows', s
 }));
 
 test('published packs: on a phone the search is in the first view, and what is folded can be opened', site, () => onSite(async () => {
-  for (const id of ['z7ii-upstream', 'z7ii-fork', 'z7-tylermcm']) {
+  for (const id of ['z7ii-upstream', 'z7ii-fork', 'z7-tylermcm', 'z6ii-xioi']) {
     const page = await visit(`#${id}`);
     await opened(page);
     const y = async s => page.locator(s).evaluate(e => e.getBoundingClientRect().bottom);
@@ -828,7 +846,7 @@ test('published packs: on a phone the search is in the first view, and what is f
     assert.ok(await page.locator('#about-pack h3').isVisible() && !await page.getByText('Commit').isVisible());
     await page.getByText('Host, version and licence').click();
     assert.ok(await page.getByText('Commit').isVisible() && await page.locator('.about-note').isVisible());
-    assert.equal(await page.locator('#about-pack a', { hasText: 'NOTICE' }).count(), id === 'z7-tylermcm' ? 0 : 1);
+    assert.equal(await page.locator('#about-pack a', { hasText: 'NOTICE' }).count(), id.startsWith('z7ii') ? 1 : 0);
     await chinese(page).click();
     assert.ok(await page.locator('.about-note').isVisible(), 'stays open');
     await finish(page);

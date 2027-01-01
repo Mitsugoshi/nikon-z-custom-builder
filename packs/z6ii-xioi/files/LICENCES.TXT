@@ -1,0 +1,21 @@
+Z62APP.BIN: licences and credits
+
+The features for the Nikon Z 6II are the work of xioi and the contributors of z6ii-cinematic:
+https://github.com/xioi/z6ii-cinematic
+Commit 0ca27cdc689d5875c5521f77e4b9cd2845a3da51
+
+Required Notice: Copyright (c) 2026 Yorei Puewwoc
+
+PolyForm Noncommercial License 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0
+The full text is in LICENSE-PolyForm.txt. Noncommercial use only: you may not sell this file or use it commercially.
+
+Parts ported from JKWTCN/z7ii-extensions are under the MIT licence, Copyright (c) 2026 JKWTCN. The text is in LICENSE-MIT.txt.
+
+With all features of the project's release on, Z62APP.BIN is the author's own file, unchanged. Every other selection was
+compiled for the Nikon Z custom builder from the same, unchanged source code with the switches of the project's build script.
+Such a file is not an official release of the project and was not tried on a camera. Please do not report problems with it
+to the author before you have seen them with the author's own file.
+
+It holds no Nikon firmware. Not made, checked or supported by Nikon. No warranty. Read the project's disclaimer:
+https://github.com/xioi/z6ii-cinematic/blob/0ca27cdc689d5875c5521f77e4b9cd2845a3da51/README.en.md#disclaimer

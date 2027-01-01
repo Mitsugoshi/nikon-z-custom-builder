@@ -43,6 +43,7 @@ function p(tag, v, props = {}) {
 const title = id => say(texts.features?.[id]?.name) || id;
 const quote = lang => id => lang === 'zh' ? `「${title(id)}」` : title(id);
 const names = (ids, most = ids.length, more = T.more) => ids.slice(0, most).map(quote(lang)).join(lang === 'zh' ? '、' : ', ') + (ids.length > most ? more(ids.length - most) : '');
+const inText = ids => new Intl.ListFormat(lang === 'zh' ? 'zh-Hans' : 'en-GB').format(ids.map(quote(lang)));   // "A, B and C", inside a sentence
 // for the search: AF-ON, AF\u2011ON and "af on" are the same
 const flat = t => t.normalize('NFKC').toLowerCase().replace(/[\s\u2010\u2011-]+/g, ' ');
 const bytes = n => n < 1000 ? `${n} B` : n < 1e6 ? `${Math.round(n / 1000)} KB` : `${(n / 1e6).toFixed(n < 1e7 ? 2 : 1)} MB`;
@@ -234,7 +235,7 @@ function drawFeatures() {
   fill($('features'));
   fill($('jump'));
   const off = pack.features.filter(f => f.default === false).map(f => f.id);
-  $('hint').textContent = T.hint(off.length ? names(off) : '') + (has(pack.hint) ? (lang === 'zh' ? '' : ' ') + say(pack.hint) : '');
+  $('hint').textContent = T.hint(off.length ? inText(off) : '') + (has(pack.hint) ? (lang === 'zh' ? '' : ' ') + say(pack.hint) : '');
   for (const g of list) {
     const inside = pack.features.filter(f => groupOf(f) === g.id);
     if (!inside.length) continue;
@@ -517,7 +518,7 @@ function setMany(ids, on, whole, from) {
       sum.added.push(...r.added.filter(a => !ids.includes(a.id)));
     }
     const rest = ids.filter(x => !next.has(x));
-    sum.head = () => (whole ? T.allOn : T.groupOn)(names(rest));
+    sum.head = () => (whole ? T.allOn : T.groupOn)(rest.length ? inText(rest) : '');
   } else {
     sum.head = () => (whole ? T.allOff : T.groupOff)(fixed);
     for (const x of ids) {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // The texts of the packs: complete, clean, pinned to one commit and really taken from the projects.
-// SOURCES=<folder with the trees z7ii-upstream, z7ii-fork and z7> also compares them with the projects' own files.
+// SOURCES=<folder with the trees z7ii-upstream, z7ii-fork, z7 and z6ii> also compares them with the projects' own files.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { HOST, TEXT } from '../text.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const json = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const sources = process.env.SOURCES;
-const TREE = { 'z7-tylermcm': 'z7' };   // folder in SOURCES when it is not the pack id
+const TREE = { 'z7-tylermcm': 'z7', 'z6ii-xioi': 'z6ii' };   // folder in SOURCES when it is not the pack id
 const LANGS = ['en', 'zh'], STATES = ['camera', 'partly', 'offline', 'unknown'];
 const index = json('packs/index.json'), words = json('tools/translations.json');
 const loose = !!process.env.ONE_LANGUAGE_OK;   // a new release may have texts that nobody has translated yet; its pull request lists them

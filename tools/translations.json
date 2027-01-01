@@ -306,9 +306,16 @@
   "Version page with module version, host firmware revision and the card that was loaded": "版本页面：模块版本、宿主固件版本和加载模块的存储卡",
   "Focal length page, lens 01 set to 90.0 mm": "焦距编辑页，镜头编号 01 设为 90.0 mm",
   "Feature modules in the Setup Menu": "设定菜单中的功能开关",
-  "Enable all, Disable all and the feature list": "开启全部、关闭全部和功能列表"
+  "Enable all, Disable all and the feature list": "开启全部、关闭全部和功能列表",
+  "Rear screen with the shooting information turned for portrait orientation (emulator picture)": "后屏拍摄信息已按竖拍方向旋转（模拟器画面）"
  },
  "en": {
-  "2026-12-24，R7 通过 Z 7 II 实机验证。": "R7 passed the test on a Z 7 II on December 24, 2026."
+  "2026-12-24，R7 通过 Z 7 II 实机验证。": "R7 passed the test on a Z 7 II on December 24, 2026.",
+  "2026-12-15：用户确认 EI 预览与显示正常、达到预期效果。2026-12-29：模式切换与 EI 未出现卡顿或录像中断。": "December 15, 2026: the user confirmed that the EI preview and display work as intended. December 29, 2026: no stutter and no interrupted recording while changing modes and using EI.",
+  "用 512 GB 卡在真机上发现剩余时间显示有误，之后已修改：真机大容量卡的显示和实际录像仍需验收。超过 29 分 59 秒的录像：最终仍需真机录像验证。": "A camera test with a 512 GB card showed wrong remaining times, which were corrected afterwards: the display with a large card and real recordings still have to be checked on a camera. Recordings longer than 29 min 59 s: still to be confirmed by recording on a camera.",
+  "只在模拟器中检查过：尚未覆盖 Z6II 真机 MOV/MP4 文件、机内回放和电脑播放器。机内回放仍按原厂横向显示。": "Only checked in an emulator: MOV/MP4 files from a real Z6II, playback in the camera and players on a computer are not covered yet. Playback in the camera still shows the clips in landscape orientation.",
+  "用户真机反馈：在照片模式已显示波形。视频模式正常。2026-12-29 录制时使用 RAW LOG 波形：用户反馈这些功能均正常。": "Feedback from a user’s camera: the waveform is shown in photo mode. Movie mode works. December 29, 2026, recording with the RAW LOG waveform: the user reported that all of these functions worked.",
+  "2026-12-05 用户确认：拍照旋转正常。视频模式的音量指示不旋转：音量条仍未修复。": "Confirmed by a user on December 5, 2026: the rotation in photo mode works. In movie mode the audio level does not rotate: the level bar is not fixed yet.",
+  "2026-12-29 的真机反馈：三语显示效果良好。使用说明中仍写着：尚未真机验证。": "Feedback from a camera on December 29, 2026: all three languages are displayed well. The guide still says: not yet verified on a camera."
  }
 }

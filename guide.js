@@ -53,6 +53,10 @@ const PRESS = {
   z7_af_on_function: { afon: /While AF-ON is held/ },
   z7_subselector_nav: { sub: /sub-selector/ },
   z7_screenshot: { fn1: /hold Fn1/, afon: /press AF-ON/ },
+  z62_raw_video: { rec: /press record/ },
+  z62_waveform: { ok: /press OK/, disp: /press DISP/ },
+  z62_framing_guide: { ok: /press OK/ },
+  z62_grid: { ok: /press OK/ },
 };
 
 export function buttons(id, texts) {
