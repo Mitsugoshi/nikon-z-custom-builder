@@ -11,7 +11,7 @@ import { crc32, gunzipSync } from 'node:zlib';
 import { all, resolve, untick } from '../core/select.js';
 import { build } from '../core/build.js';
 
-const root = new URL('../packs/z6ii-xioi/', import.meta.url);
+const root = new URL('../packs/z6ii-cinematic/', import.meta.url);
 const read = async path => new Uint8Array(await readFile(new URL(path, root)));
 const pack = JSON.parse(await readFile(new URL('pack.json', root), 'utf8'));
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -40,7 +40,7 @@ function loaderAccepts(raw) {
 }
 
 test('pack.json is complete', () => {
-  assert.deepEqual([pack.format, pack.id, pack.kind, pack.firmware], [1, 'z6ii-xioi', 'prebuilt', 'C 1.70']);
+  assert.deepEqual([pack.format, pack.id, pack.kind, pack.firmware], [1, 'z6ii-cinematic', 'prebuilt', 'C 1.70']);
   assert.match(pack.source.commit, /^[0-9a-f]{40}$/);
   assert.equal(pack.source.licence, 'PolyForm Noncommercial 1.0.0');
   assert.deepEqual(pack.features.map(f => f.id), switches);
@@ -94,6 +94,7 @@ test('licence, notice and credit come with every download', async () => {
   for (const picked of [all(pack), new Set(), resolve(pack, ['z62_battery']).picked]) {
     const out = (await build(pack, picked, read)).files, info = name => String(Buffer.from(out.find(f => f.name.endsWith(name)).data));
     assert.match(info('LICENCES.TXT'), /Required Notice: Copyright \(c\) 2026 Yorei Puewwoc/);
+    assert.match(info('LICENCES.TXT'), /the work of Yorei Puewwoc/);
     assert.match(info('LICENCES.TXT'), /github\.com\/xioi\/z6ii-cinematic/);
     assert.match(info('LICENSE-PolyForm.txt'), /^# PolyForm Noncommercial License 1\.0\.0[^]*Required Notice: Copyright \(c\) 2026 Yorei Puewwoc/);
     assert.match(info('LICENSE-MIT.txt'), /Copyright \(c\) 2026 JKWTCN/);

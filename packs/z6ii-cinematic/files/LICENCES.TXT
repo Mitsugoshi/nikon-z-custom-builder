@@ -1,6 +1,6 @@
 Z62APP.BIN: licences and credits
 
-The features for the Nikon Z 6II are the work of xioi and the contributors of z6ii-cinematic:
+The features for the Nikon Z 6II are the work of Yorei Puewwoc and the contributors of z6ii-cinematic:
 https://github.com/xioi/z6ii-cinematic
 Commit 0ca27cdc689d5875c5521f77e4b9cd2845a3da51
 

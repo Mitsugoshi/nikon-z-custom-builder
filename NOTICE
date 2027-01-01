@@ -25,12 +25,13 @@ packs/z7-tylermcm     tylermcm/nikon-z7-extensions, module sources MIT, Copyrigh
                       compiled for this page. host.json holds the compiled camera host of the same project
                       (MIT) and the positions where it goes. It was made without Nikon firmware.
 
-packs/z6ii-xioi       xioi/z6ii-cinematic, PolyForm Noncommercial License 1.0.0.
+packs/z6ii-cinematic  z6ii-cinematic by Yorei Puewwoc (https://github.com/xioi/z6ii-cinematic),
+                      PolyForm Noncommercial License 1.0.0.
                       Required Notice: Copyright (c) 2026 Yorei Puewwoc
                       Noncommercial use only: everything in this folder, and every file made from it, may not be sold or used
                       commercially. Parts ported from JKWTCN/z7ii-extensions are MIT, Copyright (c) 2026 JKWTCN. Added here
-                      with the consent of the project's owner. official/ is the project's own file; variants/ was compiled
-                      for this page from the same, unchanged sources. packs/z6ii-xioi/files/ has both licences and the
+                      with the consent of the author. official/ is the project's own file; variants/ was compiled
+                      for this page from the same, unchanged sources. packs/z6ii-cinematic/files/ has both licences and the
                       credits. They come with every build. The project's loader is not in this repository.
 
 The names, descriptions, warnings and pictures of the features come from the documentation of these projects at the named

@@ -781,13 +781,15 @@ function fromLink() {
   return { id, code };
 }
 
+const packOf = id => index?.packs.find(x => x.id === id || x.was?.includes(id));   // an old link still opens the pack
+
 async function start() {
   fill($('cameras'), h('p', {}, T.loading));
   try { index = await readJson('packs/index.json'); } catch {
     fill($('cameras'), failure(start));
     return;
   }
-  const want = fromLink(), found = index.packs.find(x => x.id === (want?.id ?? store.get('camera')));
+  const want = fromLink(), found = packOf(want?.id ?? store.get('camera'));
   if (found) entry = found;
   unfold(!found);
   drawCameras();
@@ -836,6 +838,6 @@ $('features').addEventListener('keydown', e => {
   else { next.more.focus(); if (wide.matches) { next.fold(true); look('feature'); } }
 });
 $('view-feature').addEventListener('keydown', e => { if (e.key === 'Escape') rows.get([...open].at(-1))?.more.focus(); });
-addEventListener('hashchange', () => { const want = fromLink(), x = index?.packs.find(e => e.id === want?.id); if (x) choose(x, want.code); else if (want && index) lost(want.id); });
+addEventListener('hashchange', () => { const want = fromLink(), x = packOf(want?.id); if (x) choose(x, want.code); else if (want && index) lost(want.id); });
 draw();
 start();

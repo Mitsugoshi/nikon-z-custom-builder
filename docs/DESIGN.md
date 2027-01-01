@@ -89,7 +89,7 @@ in sight.
 
 ## packs/index.json
     { "format": 1,
-      "packs": [ { "id": "z7ii-upstream", "camera": "Nikon Z 7II", "firmware": "C 1.70",
+      "packs": [ { "id": "z7ii-upstream", "was": ["an older id, for old links"] | absent, "camera": "Nikon Z 7II", "firmware": "C 1.70",
                    "title": {"en": "...", "zh": "..."}, "note": {"en": "...", "zh": "..."}, "path": "packs/z7ii-upstream/" } ],
       "elsewhere": [ { "camera": "Nikon Z 30", "firmware": "C 1.20", "project": "WonderLantern/wonder-lantern-z30",
                        "url": "https://...", "note": {"en": "...", "zh": "..."} } ] }

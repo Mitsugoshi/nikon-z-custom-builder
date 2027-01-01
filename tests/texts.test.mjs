@@ -11,7 +11,7 @@ import { HOST, TEXT } from '../text.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const json = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const sources = process.env.SOURCES;
-const TREE = { 'z7-tylermcm': 'z7', 'z6ii-xioi': 'z6ii' };   // folder in SOURCES when it is not the pack id
+const TREE = { 'z7-tylermcm': 'z7', 'z6ii-cinematic': 'z6ii' };   // folder in SOURCES when it is not the pack id
 const LANGS = ['en', 'zh'], STATES = ['camera', 'partly', 'offline', 'unknown'];
 const index = json('packs/index.json'), words = json('tools/translations.json');
 const loose = !!process.env.ONE_LANGUAGE_OK;   // a new release may have texts that nobody has translated yet; its pull request lists them
@@ -128,7 +128,7 @@ for (const { id, path } of index.packs) {
   });
 
   test(`${id}: links are pinned to one commit`, () => {
-    if (pack) assert.deepEqual([pack.source.name, pack.source.commit], [repo, commit]);
+    if (pack) assert.deepEqual([pack.source.url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)(?:\/tree\/[0-9a-f]{40})?$/)?.[1], pack.source.commit], [repo, commit]);
     for (const [i, f] of features) {
       for (const g of [f.guide, f.guideZh].filter(Boolean)) assert.ok(g.startsWith(`https://github.com/${repo}/blob/${commit}/`), `${i}: ${g}`);
       assert.ok(f.images.length <= 4 && new Set(f.images.map(x => x.url)).size === f.images.length, `${i}: pictures`);

@@ -1,16 +1,16 @@
 {
   "format": 1,
-  "id": "z6ii-xioi",
+  "id": "z6ii-cinematic",
   "camera": "Nikon Z 6II",
   "firmware": "C 1.70",
   "kind": "prebuilt",
   "source": {
-    "name": "xioi/z6ii-cinematic",
+    "name": "z6ii-cinematic by Yorei Puewwoc",
     "url": "https://github.com/xioi/z6ii-cinematic/tree/0ca27cdc689d5875c5521f77e4b9cd2845a3da51",
     "version": "2026-12-30",
     "commit": "0ca27cdc689d5875c5521f77e4b9cd2845a3da51",
     "licence": "PolyForm Noncommercial 1.0.0",
-    "author": "xioi",
+    "author": "Yorei Puewwoc",
     "released": true
   },
   "host": {
@@ -53,8 +53,8 @@
       "size": 32592,
       "settings": ["Z62MOD.CFG"],
       "note": {
-        "en": "Without Longer movie recording, RAW clips also stop after 29 min 59 s. If you leave RAW video out, the Setup Menu shows “Module config: ready” in its place. That row does nothing.",
-        "zh": "未选入「解除录像时长限制」时，RAW 视频同样会在 29 分 59 秒停止。不选 RAW 视频时，设定菜单中的对应位置显示“Module config: ready”，该行没有作用。"
+        "en": "4K RAW video is not supported yet, the author says. Do not record in 4K while RAW video is switched on. Without Longer movie recording, RAW clips also stop after 29 min 59 s. If you leave RAW video out, the Setup Menu shows “Module config: ready” in its place. That row does nothing.",
+        "zh": "据作者说明，目前尚不支持 4K RAW 视频。开启 RAW 视频时，请勿使用 4K 录制。未选入「解除录像时长限制」时，RAW 视频同样会在 29 分 59 秒停止。不选 RAW 视频时，设定菜单中的对应位置显示“Module config: ready”，该行没有作用。"
       }
     },
     {"id": "z62_exposure_index", "settings": ["Z62MOD.CFG"]},
@@ -87,7 +87,7 @@
   "conflicts": [],
   "start": "Z62APP.BIN",
   "card": [
-    {"name": "LICENCES.TXT", "file": "files/LICENCES.TXT", "sha256": "88257663a2b7ab82e93ad17dfd1a915216798ae1797558062e8fac6acb90e6a5", "info": true},
+    {"name": "LICENCES.TXT", "file": "files/LICENCES.TXT", "sha256": "aea187356dedb3a3e7a556e7ebc6ebda537db48b48a392903a793d20398f722e", "info": true},
     {
       "name": "LICENSE-PolyForm.txt",
       "file": "files/LICENSE-PolyForm.txt",

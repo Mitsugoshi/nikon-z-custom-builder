@@ -38,7 +38,7 @@ To go back, put the old files back or delete the `.BIN` files from the card.
 | `z7ii-upstream` | Nikon Z 7II, C 1.70 | [JKWTCN/z7ii-extensions](https://github.com/JKWTCN/z7ii-extensions) | parts are joined in the page |
 | `z7ii-fork` | Nikon Z 7II, C 1.70 | [tylermcm/z7ii-extensions](https://github.com/tylermcm/z7ii-extensions): based on v0.46.0 of the project above, plus a digital teleconverter, AF area + AF-ON while a button is held, native menus and a RAW zoom fix | parts are joined in the page |
 | `z7-tylermcm` | Nikon Z 7, C 3.80 | [tylermcm/nikon-z7-extensions](https://github.com/tylermcm/nikon-z7-extensions) | ready-made files for every selection |
-| `z6ii-xioi` | Nikon Z 6II, C 1.70 | [xioi/z6ii-cinematic](https://github.com/xioi/z6ii-cinematic), for noncommercial use only | ready-made files for every selection |
+| `z6ii-cinematic` | Nikon Z 6II, C 1.70 | [z6ii-cinematic](https://github.com/xioi/z6ii-cinematic) by Yorei Puewwoc, for noncommercial use only | ready-made files for every selection |
 
 For other cameras the page links to the projects that support them.
 

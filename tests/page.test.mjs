@@ -789,8 +789,11 @@ test('published packs: Z 7 zebras need another camera host, and "All on" leaves 
 }));
 
 test('published packs: Z 6II starts with the author\'s own file, other selections say that no camera has run them', site, () => onSite(async () => {
-  const page = await visit('#z6ii-xioi', pc);
+  const page = await visit('#z6ii-xioi=', pc);
   await opened(page);
+  assert.equal(new URL(page.url()).hash, '#z6ii-cinematic=');   // the older link still works
+  assert.match(await text(page, '#chosen'), /z6ii-cinematic by Yorei Puewwoc/);
+  assert.doesNotMatch(await page.locator('body').innerText(), /xioi/, 'the author does not want this name');
   assert.match(await text(page, '#hint'), /^Everything except Focal length display and Module menus in Chinese is on at the start\. .*Other selections have not been tried on a camera\.$/);
   await page.locator('#build').click();
   await done(page);
@@ -838,7 +841,7 @@ test('published packs: the first view with visible scrollbars, as on Windows', s
 }));
 
 test('published packs: on a phone the search is in the first view, and what is folded can be opened', site, () => onSite(async () => {
-  for (const id of ['z7ii-upstream', 'z7ii-fork', 'z7-tylermcm', 'z6ii-xioi']) {
+  for (const id of ['z7ii-upstream', 'z7ii-fork', 'z7-tylermcm', 'z6ii-cinematic']) {
     const page = await visit(`#${id}`);
     await opened(page);
     const y = async s => page.locator(s).evaluate(e => e.getBoundingClientRect().bottom);

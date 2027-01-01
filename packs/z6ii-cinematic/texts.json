@@ -46,10 +46,6 @@
      },
      {
       "k": "p",
-      "t": "4K, short clips: Select 2160p at 24p or 30p. Set RAW video = 12-bit, ZRV card = A (CFB) and Suppress MOV = On."
-     },
-     {
-      "k": "p",
       "t": "ZRV v13 is a continuous RAW container, not DNG or a directly playable video."
      },
      {
@@ -84,10 +80,6 @@
      },
      {
       "k": "p",
-      "t": "4K 短录：在视频菜单选择 2160p 24p 或 30p，在模块菜单选择 RAW video = 12-bit、ZRV card = A (CFB) 和 Suppress MOV = On。"
-     },
-     {
-      "k": "p",
       "t": "ZRV v13 是相机写出的连续 RAW 容器，不是 DNG，也不是可直接播放的视频。"
      },
      {
@@ -112,28 +104,18 @@
     "en": [
      "Compression varies with the scene, so make a short test and inspect the files before important use.",
      "1080p60 was tested with a CFexpress card in slot A. With an SD card there are only earlier results: 1080p24 / 1080p30.",
-     "With Suppress MOV = On there may be no movie file at all if the ZRV recording fails to start. To get a MOV file as well: use Suppress MOV = Off to record MOV simultaneously.",
-     "4K RAW video: Frames may tear or fail to decode. Use only for testing.",
-     "4K RAW video: Short tests cannot establish safe writes in high-noise or highly detailed scenes.",
-     "4K with a CFexpress card, earlier version: the first clip stopped early, the next two recorded normally. The cause of the early stop is still under investigation.",
-     "4K with only an SD card: A previous build showed pink noise and froze after a 4K 30p recording with only an SD card inserted.",
-     "4K with only an SD card, newer version: Only 33 of 90 timeline positions contained images, about 10.99 fps. Avoid relying on this setup for production work."
+     "With Suppress MOV = On there may be no movie file at all if the ZRV recording fails to start. To get a MOV file as well: use Suppress MOV = Off to record MOV simultaneously."
     ],
     "zh": [
      "压缩率随画面变化，正式拍摄前仍应短时试录并检查文件。",
      "1080p60 用 A 卡槽的 CFexpress 卡测试。SD 卡只有较早的测试结果：1080p24 / 1080p30。",
-     "Suppress MOV = On 时不生成 MOV 文件：若 ZRV 启动失败可能同时没有 MOV 文件。",
-     "录制 4K RAW：画面可能撕裂或无法解码，请勿用于正式拍摄。",
-     "录制 4K RAW：短测结果不能保证高噪声或高细节场景下的写入安全。",
-     "CFexpress 卡录 4K，较早的版本：第一段提前停止，随后两段正常：早停原因待查。",
-     "仅插 SD 卡录 4K：旧版曾在只插 SD 卡录制 4K 30p 后出现粉色噪声和卡死。",
-     "仅插 SD 卡录 4K，较新的版本：90 个时间线位置仅 33 个有画面，约 10.99 fps。请勿依赖该组合正式拍摄。"
+     "Suppress MOV = On 时不生成 MOV 文件：若 ZRV 启动失败可能同时没有 MOV 文件。"
     ]
    },
    "state": "partly",
    "stateNote": {
-    "en": "1080p60 12-bit: validated and usable. Simultaneous MOV/MP4 recording: validated and usable. 4K has only had short tests: the packaged release, long recordings and simultaneous 4K MOV recording still need camera testing.",
-    "zh": "1080p60 12bit：已验证可用。同时录制 MOV/MP4：已验证可用。4K 只做过短测：发布包、长录和 4K 混录 MOV 仍待真机验证。"
+    "en": "1080p60 12-bit: validated and usable. Simultaneous MOV/MP4 recording: validated and usable.",
+    "zh": "1080p60 12bit：已验证可用。同时录制 MOV/MP4：已验证可用。"
    },
    "where": {
     "en": "Setup Menu, RAW video recording",

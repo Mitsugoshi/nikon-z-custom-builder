@@ -35,15 +35,16 @@
    "path": "packs/z7-tylermcm/"
   },
   {
-   "id": "z6ii-xioi",
+   "id": "z6ii-cinematic",
+   "was": ["z6ii-xioi"],
    "camera": "Nikon Z 6II",
    "firmware": "C 1.70",
-   "title": {"en": "z6ii-cinematic by xioi", "zh": "xioi 的 z6ii-cinematic"},
+   "title": {"en": "z6ii-cinematic by Yorei Puewwoc", "zh": "Yorei Puewwoc 的 z6ii-cinematic"},
    "note": {
-    "en": "For filming: 12-bit RAW video, OpenGate, waveform and more. Free for noncommercial use only. The project tested most features on a camera; each feature shows its own state.",
-    "zh": "面向视频拍摄：12 位 RAW 视频、OpenGate、波形图等。仅限非商业用途。项目已对大部分功能进行实机测试，每项功能都标出了测试状态。"
+    "en": "For filming: 12-bit RAW video in 1080p, OpenGate, waveform and more. Free for noncommercial use only. The project tested most features on a camera; each feature shows its own state.",
+    "zh": "面向视频拍摄：1080p 12 位 RAW 视频、OpenGate、波形图等。仅限非商业用途。项目已对大部分功能进行实机测试，每项功能都标出了测试状态。"
    },
-   "path": "packs/z6ii-xioi/"
+   "path": "packs/z6ii-cinematic/"
   }
  ],
  "elsewhere": [

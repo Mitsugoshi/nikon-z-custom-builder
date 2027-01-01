@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Makes packs/z6ii-xioi: every allowed selection for the Nikon Z 6II, compiled once.
+"""Makes packs/z6ii-cinematic: every allowed selection for the Nikon Z 6II, compiled once.
 
     python3 tools/make_pack_z6ii.py SOURCE_TREE --work FOLDER [--clang clang-19] [--jobs 3] [--repeat 6]
 
@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 REPO = Path(__file__).resolve().parents[1]
-PACK = REPO / 'packs/z6ii-xioi'
+PACK = REPO / 'packs/z6ii-cinematic'
 PROJECT = 'xioi/z6ii-cinematic'
 COMMIT = '0ca27cdc689d5875c5521f77e4b9cd2845a3da51'
 VERSION = '2026-12-30'      # day of the release file; newer than the tag v0.9.0
@@ -34,8 +34,8 @@ RAW = ('--raw12-video --raw12-video-source-trace --raw12-video-queue-trace --raw
 CFG = {'settings': ['Z62MOD.CFG']}
 NOT_IN_FILE = {'default': False}
 # What depends on the other picked features, found by reading the code. The project's own warnings are in texts.json.
-RAW_NOTE = {'en': 'Without Longer movie recording, RAW clips also stop after 29 min 59 s. If you leave RAW video out, the Setup Menu shows “Module config: ready” in its place. That row does nothing.',
-            'zh': '未选入「解除录像时长限制」时，RAW 视频同样会在 29 分 59 秒停止。不选 RAW 视频时，设定菜单中的对应位置显示“Module config: ready”，该行没有作用。'}
+RAW_NOTE = {'en': '4K RAW video is not supported yet, the author says. Do not record in 4K while RAW video is switched on. Without Longer movie recording, RAW clips also stop after 29 min 59 s. If you leave RAW video out, the Setup Menu shows “Module config: ready” in its place. That row does nothing.',
+            'zh': '据作者说明，目前尚不支持 4K RAW 视频。开启 RAW 视频时，请勿使用 4K 录制。未选入「解除录像时长限制」时，RAW 视频同样会在 29 分 59 秒停止。不选 RAW 视频时，设定菜单中的对应位置显示“Module config: ready”，该行没有作用。'}
 FOCAL_NOTE = {'en': 'With OpenGate video: switch Focal length on before you select an OpenGate mode. If no reading appears, turn the camera off and on.',
               'zh': '与 OpenGate 视频同时使用时：请先开启 Focal length，再选择 OpenGate 档位。如果没有显示焦距，请关机后重新开机。'}
 
@@ -205,8 +205,8 @@ def main():
             for n in ('LICENCES.TXT', 'LICENSE-PolyForm.txt', 'LICENSE-MIT.txt')]
     pack = {
         'format': 1, 'id': PACK.name, 'camera': 'Nikon Z 6II', 'firmware': 'C 1.70', 'kind': 'prebuilt',
-        'source': {'name': PROJECT, 'url': f'https://github.com/{PROJECT}/tree/{COMMIT}', 'version': VERSION, 'commit': COMMIT,
-                   'licence': 'PolyForm Noncommercial 1.0.0', 'author': 'xioi', 'released': True},
+        'source': {'name': 'z6ii-cinematic by Yorei Puewwoc', 'url': f'https://github.com/{PROJECT}/tree/{COMMIT}', 'version': VERSION, 'commit': COMMIT,
+                   'licence': 'PolyForm Noncommercial 1.0.0', 'author': 'Yorei Puewwoc', 'released': True},
         'host': HOST, 'install': INSTALL, 'hint': HINT, 'features': features, 'menu': [], 'menuItems': {},
         'together': TOGETHER, 'conflicts': [], 'start': 'Z62APP.BIN', 'card': info,
         'official': {'Z62APP.BIN': {'file': files[full]['file'], 'sha256': OFFICIAL}}, 'prebuilt': {'name': 'Z62APP.BIN', 'switches': IDS, 'files': files}}
@@ -249,7 +249,7 @@ def licences(tree):
     assert required, 'the Required Notice line of the licence is gone'
     return f'''Z62APP.BIN: licences and credits
 
-The features for the Nikon Z 6II are the work of xioi and the contributors of z6ii-cinematic:
+The features for the Nikon Z 6II are the work of Yorei Puewwoc and the contributors of z6ii-cinematic:
 https://github.com/{PROJECT}
 Commit {COMMIT}
 
