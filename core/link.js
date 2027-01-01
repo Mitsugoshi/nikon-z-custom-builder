@@ -61,6 +61,12 @@ function parse(objects, number, name) {
   return parsed.get(bytes);
 }
 
+// The picked features with the shared parts they use in this image.
+export function withServices(image, picked) {
+  const users = Object.entries(image.services ?? {});
+  return new Set([...picked, ...users.filter(([, ids]) => ids.some(id => picked.has(id))).map(([id]) => id)]);
+}
+
 // What the selection means for one image.
 function selection(image, picked) {
   const out = ids => new Set(ids.filter(id => !picked.has(id)));
@@ -78,6 +84,7 @@ const SPECIAL = ['__module_base', '__image_end', '__memory_end'];
 
 // The units a selection takes, in link order: [{ name, number (of the object file), object }]
 export function chooseUnits(image, objects, picked) {
+  picked = withServices(image, picked);
   const { on, empty, zero } = selection(image, picked);
   const owner = new Map(Object.entries(image.features ?? {}).flatMap(([id, units]) => units.map(n => [n, id])));
   const answers = new Map(Object.entries(image.absent ?? {}).map(([id, n]) => [n, id]));
@@ -185,7 +192,7 @@ const mib = bytes => `${(bytes / (1 << 20)).toFixed(2)} MiB`;
 // image: pack.link.images[name]; objects: [Uint8Array], the parts of objects.bin; picked: Set of feature ids, complete
 // (select.js); marker: { text, encodings, value }, value is the build id. Returns the card file.
 export function linkImage(image, objects, picked, { marker } = {}) {
-  picked = new Set(picked);
+  picked = withServices(image, new Set(picked));
   const units = chooseUnits(image, objects, picked), { on, empty, zero } = selection(image, picked);
   const { address, code, record, imageSize, memorySize } = layout(units, empty.size ? image.empty.size : 0);
   const limit = image.limit;

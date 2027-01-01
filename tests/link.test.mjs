@@ -80,9 +80,10 @@ for (const id of ['z7ii-upstream', 'z7ii-fork']) {
   test(`${id}: sizes`, () => {
     const none = only(pack), base = link(main, none).length;
     for (const f of pack.features) {
-      if (f.fixed || f.needs.length || pack.together.flat().includes(f.id)) continue;
+      if (f.fixed || f.needs.length || f.needsOne || pack.together.flat().includes(f.id)) continue;
       const real = link(main, only(pack, f.id.slice(4))).length - base + link(slave, only(pack, f.id.slice(4))).length - link(slave, none).length;
-      assert.ok(Math.abs(real - f.size) < 2048 + f.size / 50, `${f.id}: ${f.size} given, ${real} linked`);
+      const given = f.size + Object.values(pack.parts ?? {}).reduce((n, x) => n + (x.for[f.id] ?? 0), 0);   // with the shared parts
+      assert.ok(Math.abs(real - given) < 2048 + given / 50, `${f.id}: ${given} given, ${real} linked`);
     }
   });
 

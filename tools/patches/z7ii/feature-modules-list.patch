@@ -1,0 +1,147 @@
+Feature modules: features that were left out of the build have no row in the list and count as switched off. The module IDs stay the same, so choices saved by another build keep their meaning.
+
+--- extensions/sdk/core/modules.c
++++ extensions/sdk/core/modules.c
+@@ -19,6 +19,7 @@
+ const struct z72_services *const z72_services=&services;
+ static const struct z72_feature unregistered={0};
+ static u32 pending[WORDS]; /* Set bits disable modules. */
++static u32 built[WORDS]; /* Set bits: the module is in this build. */
+ static struct extension_settings_file config=Z72_EXTENSION_SETTINGS("MODULES",0x31444f4du,0);
+ 
+ static int valid(const u32 *words,u32 count)
+@@ -36,7 +37,7 @@
+ {
+     if (!condition) return 1;
+     for (u32 w=0;w<WORDS;++w)
+-        if (any_of[condition][w]&~pending[w]) return 1;
++        if (any_of[condition][w]&built[w]&~pending[w]) return 1;
+     return 0;
+ }
+ 
+@@ -45,8 +46,26 @@
+     return z72_feature_registry[index]!=&unregistered;
+ }
+ 
++/* A feature that was left out of the build has a record without content. */
++static int in_build(const struct z72_feature *feature)
++{
++    const u32 *words=(const u32 *)feature;
++    for (u32 i=0;i<sizeof(*feature)/sizeof(u32);++i)
++        if (words[i]) return 1;
++    return 0;
++}
++
++int z72_module_in_build(u32 row)
++{
++    return disabled(built,modules[row].id);
++}
++
+ void z72_modules_register(void)
+ {
++    for (u32 i=0;i<Z72_FEATURE_COUNT;++i) {
++        u32 bit=owners[i].id-1u;
++        if (owners[i].id && in_build(z72_feature_catalog[i])) built[bit/32]|=1u<<(bit%32);
++    }
+     u32 saved[WORDS]={0};
+     u32 count=extension_settings_load_record(&config,saved,WORDS,valid);
+     for (u32 w=0;w<WORDS;++w) pending[w]=count==WORDS ? saved[w] : 0;
+@@ -59,7 +78,7 @@
+ 
+     /* Publish once. Pending changes never modify callbacks on a running camera. */
+     for (u32 i=0;i<Z72_FEATURE_COUNT;++i) {
+-        int enabled=!disabled(pending,owners[i].id) && available(owners[i].condition);
++        int enabled=!disabled(pending,owners[i].id) && available(owners[i].condition) && in_build(z72_feature_catalog[i]);
+         z72_feature_registry[i]=enabled ? z72_feature_catalog[i] : &unregistered;
+     }
+     for (u32 i=0;i<Z72_FEATURE_COUNT;++i) {
+@@ -107,6 +126,6 @@
+         mask[bit/32]|=1u<<(bit%32);
+     }
+     for (u32 w=0;w<WORDS;++w)
+-        next[w]=enabled ? pending[w]&~mask[w] : pending[w]|mask[w];
++        next[w]=enabled ? pending[w]&~(mask[w]&built[w]) : pending[w]|(mask[w]&built[w]);
+     return save_pending(next);
+ }
+--- extensions/sdk/core/modules.h
++++ extensions/sdk/core/modules.h
+@@ -9,6 +9,7 @@
+ #define z72_feature_active(name) z72_feature_registered(Z72_INDEX_##name)
+ int z72_feature_registered(z72_u32 index);
+ int z72_module_available_next_boot(z72_u32 row);
++int z72_module_in_build(z72_u32 row);
+ 
+ void z72_modules_register(void);
+ const unsigned short *z72_module_label(z72_u32 row,z72_u32 language);
+--- extensions/plugins/module_menu/menu.c
++++ extensions/plugins/module_menu/menu.c
+@@ -18,6 +18,8 @@
+ } items;
+ static z72_open_setup_choice open_page;
+ static u32 first_label,root_selected,module_selected;
++static unsigned char shown[Z72_MODULE_COUNT]; /* Rows of the modules in this build. */
++static u32 shown_count;
+ 
+ static const unsigned short *label(u32 language,u32 offset)
+ {
+@@ -45,8 +47,8 @@
+ 
+ static void refresh_checklist(void)
+ {
+-    for (u32 i=0;i<Z72_MODULE_COUNT;++i)
+-        z72_value_image(items.rows[ROOT_ROWS+i],z72_module_enabled_next_boot(i) ? CHECKED : UNCHECKED);
++    for (u32 i=0;i<shown_count;++i)
++        z72_value_image(items.rows[ROOT_ROWS+i],z72_module_enabled_next_boot(shown[i]) ? CHECKED : UNCHECKED);
+ }
+ 
+ static u32 open(u32 a,u32 b,u32 c,u32 d)
+@@ -80,8 +82,9 @@
+         root.title[0]=first_label+(z72_modules_set_all_next_boot(row==ENABLE_ALL) ? TITLE : SAVE_FAILED);
+         return z72_setup_menu_show_child(root.header,root.header,root.callbacks);
+     }
+-    if (header!=(u32)checklist.header || row>=Z72_MODULE_COUNT) return 1;
++    if (header!=(u32)checklist.header || row>=shown_count) return 1;
+     module_selected=row;
++    row=shown[row];
+     u32 message=!z72_module_available_next_boot(row) ? NEEDS_AF :
+                 z72_module_toggle_next_boot(row) ? FIRST_ACTION+MODULE_LIST : SAVE_FAILED;
+     checklist.title[0]=first_label+message;
+@@ -116,11 +119,11 @@
+     first_label=text;
+     open_page=opener;
+     prepare_page(&root,&choice,0,ROOT_ROWS,root_init);
+-    prepare_page(&checklist,&choice,ROOT_ROWS,Z72_MODULE_COUNT,checklist_init);
+-    for (u32 row=0;row<ROWS;++row) {
++    prepare_page(&checklist,&choice,ROOT_ROWS,shown_count,checklist_init);
++    for (u32 row=0;row<ROOT_ROWS+shown_count;++row) {
+         u32 *item=items.rows[row];
+         for (u32 i=0;i<7;++i) item[i]=((const u32 *)parent[3])[i];
+-        item[0]=text+FIRST_ACTION+row;
++        item[0]=text+FIRST_ACTION+(row<ROOT_ROWS ? row : ROOT_ROWS+shown[row-ROOT_ROWS]);
+         item[1]=item[2]=Z72_HELP_NONE;
+         item[3]=0;
+         item[4]=row<ROOT_ROWS ? 0x1000u : Z72_VALUE_KIND_IMAGE;
+@@ -143,6 +146,14 @@
+     return (struct z72_menu_page){root.header,root.callbacks};
+ }
+ 
++static int visible(void)
++{
++    if (!shown_count)
++        for (u32 row=0;row<Z72_MODULE_COUNT;++row)
++            if (z72_module_in_build(row)) shown[shown_count++]=row;
++    return shown_count!=0;
++}
++
+ static u32 status(void) { return Z72_VALUE_NONE; }
+ static const unsigned short font_labels[]={
+     FIRST_MODULE+Z72_MODULE_ROW_shoulder_countdown,
+@@ -164,7 +175,7 @@
+ static const struct z72_feature_setup setup={
+     .group=Z72_SETUP_BOTTOM_GROUP,.labels={u"Feature modules",u"功能开关",u"功能開關"},
+     .label_count=FIRST_MODULE+Z72_MODULE_COUNT,.label=label,.menu_font=&font,
+-    .open=open,.value=status,.bind_page=bind_page,
++    .open=open,.value=status,.bind_page=bind_page,.visible=visible,
+     .help_text={
+         u"Choose which extensions load at\nstartup. Turn the camera off and\nreinsert the battery to apply\nchanges.",
+         u"选择开机时加载的扩展功能。\n保存后关机并重新装入电池，\n即可应用更改。",

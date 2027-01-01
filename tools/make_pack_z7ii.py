@@ -33,34 +33,53 @@ CARD = [("Z72APP.BIN", None, False), ("Z72SLV.BIN", None, False), ("Z72NPCAL.BIN
         *((f"SHUTTER{i}.WAV", ["z72_shutter_sound"], False) for i in range(1, 6)),
         *((name, None, True) for name in ("README.md", "LICENSE", "LICENSE-BearSSL.txt", "LICENSE-Menu-Font.txt", "NOTICE"))]
 # settings files that settings_of() cannot find, and files a person puts on the card
-SETTINGS = {"z72_pixel_shift": ["PC04DEV.CFG", "PC08DEV.CFG", "PC16DEV.CFG", "PC32DEV.CFG"], "z72_burst_playback": ["BURST.IDX"]}
+SETTINGS = {"z72_pixel_shift": ["PC04DEV.CFG", "PC08DEV.CFG", "PC16DEV.CFG", "PC32DEV.CFG"], "z72_burst_playback": ["BURST.IDX"],
+            "z72_photo_xpan": ["XPANCROP.CFG", "XPANVIEW.CFG"], "z72_subject_boxes": ["G2AF.CFG"], "z72_g2_controls": ["G2AF.CFG"],
+            "z72_module_menu": ["MODULES.CFG"],
+            **{f"z72_{f}": ["LUTTIMER.CFG"] for f in ("flexible_color", "film_simulation", "soft_glow", "skin_softening", "date_stamp")}}
 # Rows in Custom Settings: labels of the camera's own rows that extra rows stand behind, and features inside a row of the camera.
 CUSTOM_ROWS = {"0x26c": ("d", 2)}
 INSIDE = {"z72_framing_grid": ("d", 12)}
 OWN_FILES = {"z72_flexible_color": ["CUSTOMPC/*.NP3", "LUT/*.LUT", "LUT/*.Y3D"], "z72_date_stamp": ["STAMPSTY.TXT"],
              "z72_composition_reference": [f"Z72REF{i}.RFG" for i in range(1, 7)]}
-HOST = {"en": "The camera needs the project's host firmware 1.70-r5 once. If Setup Menu > Custom firmware version shows it, you "
-              "are ready. If not, follow the project's guide first. This page cannot make the host.",
-        "zh": "相机需要先安装该项目的 1.70-r5 宿主固件，只需安装一次。「设定菜单 → 自定义固件版本」显示该版本时可直接继续，否则请先按项目指南安装。"
-              "本页不能生成宿主固件。"}
+HOST = {"en": "The camera needs the project's host firmware once. For a first installation use 1.70-r5.1. If Setup Menu > Custom "
+              "firmware version shows 1.70-r5, you can keep it when this build is on a CFexpress or XQD card. For an SD card the project "
+              "recommends the upgrade to r5.1. This page cannot make the host: follow the project's guide.",
+        "zh": "相机需要先安装该项目的宿主固件，只需安装一次。首次安装请使用 1.70-r5.1。「设定菜单 → 自定义固件版本」显示 1.70-r5 时，"
+              "从 CFexpress 或 XQD 卡加载无需升级，从 SD 卡加载则建议按项目说明升级到 r5.1。本页不能生成宿主固件，请按项目指南操作。"}
 INSTALL = {
     "en": ["Wait until the camera has finished writing, turn it off and take the battery out.",
            "Back up the files with the same names on the card. Keep the folder EXTENSIONS (or Z72EXT): your settings are in it.",
-           "Copy all files of this build to the root of one card. If both cards hold Z72APP.BIN, the camera takes the SD card.",
+           "Copy all files of this build to the root of one card. If both cards hold Z72APP.BIN, host r5.1 takes the CFexpress or XQD "
+           "card and host r5 the SD card.",
            "Put the card and the battery back, turn the camera on and open Setup Menu > Custom firmware version. "
            "A custom build shows \"custom\" and its build id there. From an SD card the menus can take up to 10 seconds to appear.",
            "To go back, take the battery out again and put the old files back, or delete the BIN files that start with Z72."],
     "zh": ["等待相机写卡结束，关机并取出电池。",
            "备份卡上的同名文件。保留 EXTENSIONS（或 Z72EXT）文件夹，设置保存在其中。",
-           "将本次生成的全部文件复制到同一张卡的根目录。两张卡都有 Z72APP.BIN 时，相机优先从 SD 卡加载。",
+           "将本次生成的全部文件复制到同一张卡的根目录。两张卡都有 Z72APP.BIN 时，r5.1 宿主优先从 CFexpress 或 XQD 卡加载，r5 宿主优先从 SD 卡加载。",
            "装回卡和电池，开机后打开「设定菜单 → 自定义固件版本」。自选功能的版本会显示 custom 和生成编号。从 SD 卡加载时，菜单最多可能需要 10 秒才出现。",
            "要恢复原样，请再次取出电池，放回旧文件，或删除以 Z72 开头的 BIN 文件。"]}
+
+# Beside the list of features, when the camera has a list of its own.
+HINT = {"en": "Since v0.49.0 the camera can also switch features off itself, in Setup Menu, Feature modules. They then stay in your files. A feature you leave out here is not in your files, which makes them smaller, and it is not in the camera’s list either.",
+        "zh": "从 v0.49.0 起，也可以在相机的「设定菜单 → 功能开关」中停用功能，但这些功能仍在文件中。在本页关闭的功能不会写入文件，文件更小，相机的列表中也没有对应条目。"}
+
+
+def services_of(scripts):
+    """Entries of the project's list that nobody chooses: {entry: features}. They are in when one of these features is in."""
+    found = {f"z72_{s}": [f"z72_{c}" for c in clients] for s, clients in scripts.module_registry.SERVICES.items()}
+    found.update({s: clients for s, clients in rules.PARTS.items() if s in scripts.FEATURES})
+    if not found.keys() <= scripts.FEATURES.keys() or any(c not in scripts.FEATURES or c in found for cs in found.values() for c in cs):
+        raise SystemExit("The services do not fit the list of features. Look at module_registry.py and tools/z7ii/rules.py")
+    return found
 
 
 class Rules:
     """The parts of rules.py that apply to this tree."""
-    def __init__(self, tree, features):
-        self.features = list(features)
+    def __init__(self, tree, features, services):
+        features = {f: sources for f, sources in features.items() if f not in services}
+        self.features, self.services = list(features), services
         self.needs = {f: list(rules.NEEDS.get(f, [])) for f in features}
         def uses(f, function):
             folders = {(tree / "extensions/plugins" / s).parent for s in features.get(f, ())}
@@ -68,13 +87,18 @@ class Rules:
         for f, function, need in rules.NEEDS_IF_USED:
             if uses(f, function):
                 self.needs[f].append(need)
-        for page, switches in rules.SWITCHES.items():
-            for f, function in switches.items():
-                if f in features and uses(page, function):
-                    self.needs[f].append(page)
+        extra = [x for part, x in rules.WITH_PART.items() if part in services]
+        for f, names in ((f, names) for x in extra for f, names in x["needs"].items() if f in features):
+            self.needs[f] += names
+        one, notes = dict(rules.NEEDS_ONE_OF), dict(rules.NOTES)
+        for x in extra:
+            one.update(x["one"])
+            notes.update(x["notes"])
+        self.any = {f: one[f] for f in features if f in one}
+        self.notes = {f: notes[f] for f in features if f in notes}
         known = lambda names: [n for n in names if n in features]
         for f in features:
-            if known(self.needs[f]) != self.needs[f]:
+            if known(self.needs[f] + self.any.get(f, [])) != self.needs[f] + self.any.get(f, []):
                 raise SystemExit(f"{f} needs a feature this tree does not have")
         self.together = [g for g in rules.TOGETHER if known(g)]
         self.fixed = {f: rules.FIXED[f] for f in features if f in rules.FIXED}
@@ -87,10 +111,20 @@ class Rules:
                 if f not in picked:
                     picked.add(f)
                     todo.append(f)
+            if not todo:   # like core/select.js: the first one, when none of them is in
+                for f, names in self.any.items():
+                    if f in picked and not picked & set(names):
+                        picked.add(names[0])
+                        todo.append(names[0])
         return picked
 
-    def closed(self, on, names):
-        return self.close(on) & set(names) == on
+    def clients(self, image, name):
+        """The features that bring a service into an image; of a feature, the feature itself."""
+        return [*self.services[name], *rules.USERS[image].get(name, [])] if name in self.services else [name]
+
+    def entries(self, image, picked):
+        """The picked features with the services they bring."""
+        return set(picked) | {s for s in self.services if set(picked) & set(self.clients(image, s))}
 
 
 def patched_tree(tree, out, version):
@@ -121,11 +155,11 @@ def patched_tree(tree, out, version):
 def units_of(compiler, commands, image, owners, spec, objects, known):
     """Compile one image and describe it for the page."""
     check_switches(commands, image)
-    listed = compiler.parallel(lambda c: compiler.variants(c, image, choices(image, spec.closed, owners(compiler.name(c)) or ())),
+    listed = compiler.parallel(lambda c: compiler.variants(c, image, choices(image, spec, owners(compiler.name(c)) or ())),
                                commands)
     built = iter(compiler.compile([line for _, found in listed for line in found.values()]))
     # The main image has a record of every feature, also of those that share the sources of another one.
-    units, features = [], {f: [] for f in spec.features} if image == "main" else {}
+    units, features = [], {f: [] for f in [*spec.features, *spec.services]} if image == "main" else {}
     for number, (command, (by, found)) in enumerate(zip(commands, listed)):
         name = compiler.name(command)
         numbers = {key: add(objects, known, next(built)) for key in found}
@@ -150,7 +184,7 @@ def add(objects, known, data):
 def neutral(compiler, command, tree, work, spec, image, objects, known):
     """Neutral answers, one unit per feature, taken when something still calls into a feature that is left out."""
     names, lines = [], []
-    for f in spec.features:
+    for f in [*spec.features, *spec.services]:
         own = set()
         for n in image["features"].get(f, ()):
             unit = image["units"][n]
@@ -172,6 +206,7 @@ def neutral(compiler, command, tree, work, spec, image, objects, known):
 
 def linked(image, picked, parsed):
     """The units a selection takes, like core/link.js. Returns (units, problems)."""
+    picked = picked | {s for s, clients in image["services"].items() if picked & set(clients)}
     on = {s: all(f in picked for f in fs) for s, fs in image["defines"].items()}
     pick = lambda u: u["obj"] if "obj" in u else u["objs"].get("".join("01"[on[s]] for s in u["by"]))
     chosen = [pick(u) for u in image["units"]]
@@ -286,12 +321,13 @@ def main():
     patched_tree(tree, work / "custom", version)
 
     scripts = load(tree)
-    spec = Rules(tree, scripts.FEATURES)
+    spec = Rules(tree, scripts.FEATURES, services_of(scripts))
     commands = {MAIN: capture(scripts, scripts.build, work / "generated-main"),
                 SLAVE: capture(scripts, scripts.build_slave, work / "generated-slave")}
     print({k: len(v) for k, v in commands.items()}, "sources")
     compiler, objects, known, images = Compiler(tree, work / "custom", work, args.jobs), [], {}, {}
     owner = {"plugins/" + s: [f] for f, sources in scripts.FEATURES.items() for s in sources}
+    owner.update({s: [f] for s, f in rules.OWNERS.items()})
 
     def slave_owner(name):
         """None: always in. A list with several names, or an empty one: taken when a symbol is missing."""
@@ -304,7 +340,8 @@ def main():
         images[name] = {"magic": "Z72M" if name == MAIN else "Z72S", "target": scripts.module.TARGET, "entry": "z72_main",
                         "limit": LIMITS[name], **({"marked": True} if name == MAIN else {}),
                         "defines": {**rules.DEFINES[image], "ALL": spec.features}, **found, "absent": {}, "zero": {},
-                        "registry": spec.features if name == MAIN else []}
+                        "services": {s: spec.clients(image, s) for s in spec.services},
+                        "registry": [*spec.features, *spec.services] if name == MAIN else []}
         print(name, len(found["units"]), "units", sum("by" in u for u in found["units"]), "with variants",
               len(objects), "objects so far")
     neutral(compiler, commands[MAIN][0], tree, work, spec, images[MAIN], objects, known)
@@ -339,13 +376,16 @@ def main():
     release = args.tree / "releases/latest"   # not in the working copy
     released = all((release / n).is_file() and (release / n).read_bytes() == (args.card_set / n).read_bytes() for n in images)
 
-    size = dict.fromkeys(spec.features, 0)
+    size, parts = dict.fromkeys(spec.features, 0), {s: {"for": dict.fromkeys(clients, 0)} for s, clients in spec.services.items()}
     for name, image in images.items():
         for number, u in enumerate(image["units"]):
             who = owner.get(u["name"]) if name == MAIN else slave_owner(u["name"])
             if who:
                 best = u["obj"] if "obj" in u else u["objs"][max(u["objs"])]
-                size[who[0]] += parsed[best].card_bytes
+                if who[0] in size:
+                    size[who[0]] += parsed[best].card_bytes
+                for f in image["services"].get(who[0], ()):   # what this feature brings along
+                    parts[who[0]]["for"][f] = parts[who[0]]["for"].get(f, 0) + parsed[best].card_bytes
     index, position = [], 0
     for o in objects:
         index.append([position, len(o)])
@@ -355,21 +395,24 @@ def main():
         del image["registry"]
     url = f"https://github.com/{args.project}"
     menu, items = menu_rows(args.tree, spec.features)
-    features = [{"id": f, "needs": spec.needs[f], "size": size[f], **({"fixed": spec.fixed[f]} if f in spec.fixed else {}),
+    features = [{"id": f, "needs": spec.needs[f], **({"needsOne": spec.any[f]} if f in spec.any else {}), "size": size[f], **({"fixed": spec.fixed[f]} if f in spec.fixed else {}),
+                 **({"note": spec.notes[f]} if f in spec.notes else {}),
                  "settings": sorted(settings_of(tree, scripts.FEATURES[f]) | set(SETTINGS.get(f, []))),
                  **({"ownFiles": OWN_FILES[f]} if f in OWN_FILES else {})} for f in spec.features]
     pack = {
         "format": 1, "id": args.id, "camera": "Nikon Z 7II", "firmware": "C 1.70", "kind": "link",
         "source": {"name": args.project, "url": url, "version": version, "commit": args.commit, "licence": "MIT",
                    "author": args.project.split("/")[0], **({"released": True} if released else {})},
-        "host": {"needs": "1.70-r5", "guide": f"{url}/blob/{args.commit}/docs/quick-start.md#install-the-host-firmware",
+        "host": {"needs": {"en": "1.70-r5.1 or r5", "zh": "1.70-r5.1 或 r5"}, "guide": f"{url}/blob/{args.commit}/docs/quick-start.md#install-the-host-firmware",
                  "guideZh": f"{url}/blob/{args.commit}/docs/quick-start.md#{quote('刷入宿主固件')}", "text": HOST},
+        **({"hint": HINT} if "z72_module_menu" in spec.features else {}),
         "install": INSTALL, "features": features, "together": spec.together, "conflicts": [],
+        "parts": parts,
         "menu": menu, "menuItems": items,
         "start": "Z72APP.BIN", "card": card, "official": official,
         "link": {"objects": "objects.bin.gz", "sha256": digest, "index": index,
                  "marker": {"text": MARKER, "encodings": ["ascii", "utf16le"]}, "images": images}}
-    lines = [f'"{k}": {dump(v, 4 if k == "link" else 1 if k in ("features", "menu", "card", "official") else 0)}' for k, v in pack.items()]
+    lines = [f'"{k}": {dump(v, 4 if k == "link" else 1 if k in ("features", "parts", "menu", "card", "official") else 0)}' for k, v in pack.items()]
     (out / "pack.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", "utf-8")
     json.loads((out / "pack.json").read_text("utf-8"))
     print(f"{args.id} {version}: {len(spec.features)} features, {len(objects)} objects, {position} bytes, "

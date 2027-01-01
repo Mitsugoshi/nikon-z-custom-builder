@@ -98,10 +98,12 @@ in sight.
     { "format": 1, "id": "...", "camera": "Nikon Z 7II", "firmware": "C 1.70", "kind": "link" | "prebuilt",
       "source": { "name": "JKWTCN/z7ii-extensions", "url": "https://github.com/...", "version": "v0.46.0", "commit": "<40 hex>",
                   "licence": "MIT", "author": "JKWTCN", "released": true | absent },
-      "host": { "needs": "1.70-r5", "page": "z7-host.html" | absent, "guide": "https://...", "text": {"en": "...", "zh": "..."} },
+      "host": { "needs": "1.70-r5" | {"en", "zh"}, "page": "z7-host.html" | absent, "guide": "https://...", "text": {"en": "...", "zh": "..."} },
       "install": { "en": ["step", ...], "zh": [...] },
-      "features": [ { "id": "z72_x", "needs": ["z72_y"], "size": 2016, "fixed": {"en": "...", "zh": "..."} | absent,
+      "hint": {"en": "...", "zh": "..."} | absent,
+      "features": [ { "id": "z72_x", "needs": ["z72_y"], "needsOne": ["z72_v", "z72_w"] | absent, "note": {"en", "zh"} | absent, "size": 2016, "fixed": {"en": "...", "zh": "..."} | absent,
                       "settings": ["X.CFG"], "ownFiles": ["Y.WAV"] | absent, "default": false | absent } ],
+      "parts": { "z72_p": { "for": {"z72_x": 7578} } } | absent,
       "together": [["z72_a", "z72_b", "z72_c"]],
       "conflicts": [["z72_a", "z72_b"]],
       "menu": [ {"feature": "z72_c", "group": "d", "after": 14}, {"feature": "z72_grid", "group": "d", "item": 12} ],
@@ -112,7 +114,12 @@ in sight.
       "official": { "Z72MAIN.BIN": { "file": "official/Z72MAIN.BIN.gz", "sha256": "..." } },
       "link": { ... } | absent, "prebuilt": { ... } | absent }
 
-`features` keeps the project's own order. `needs` lists direct needs only. `together` groups are switched on and off as one.
+`features` keeps the project's own order. `needs` lists direct needs only. `needsOne` is for a feature that works with any one of
+several others: the first one is added when none is in, and the feature goes with the last one. `note` is a warning that holds for
+builds of this page only; it stands before the project's own warnings. `hint` is added to the line above the list.
+`parts` are pieces that several features share and that do nothing alone (the JPEG pipeline, for example). Nobody chooses them, so
+they are not in `features` and not in links: they are in as soon as a feature under `for` is. The numbers are the bytes the part
+brings for that feature. The page shows them under each of these features, BUILD.TXT lists them. `together` groups are switched on and off as one.
 `fixed` features are always in. `default: false` is only for a feature that would stop the others from working.
 `card` files with `when` are added if one of the named features is in. `info: true` marks files that are not for the camera
 (licences, notes): they go into the folder CUSTOM-BUILDER-INFO on the card and in the ZIP, together with BUILD.TXT and
@@ -139,17 +146,21 @@ full build of this version. `official` is what the normal selection gives. Leave
                           "core": [unit numbers always linked], "features": { "z72_x": [unit numbers] },
                           "absent": { "z72_framing_grid": unit number of its neutral answers },
                           "empty": { "size": 212 } | absent,                   // shared empty record for left-out features
+                          "services": { "z72_p": ["z72_x"] } | absent,         // the parts of this image and the features that use them
                           "zero": { "z72_bird_af": "z72_bird_af_infer" } } } }  // symbol becomes a null pointer when left out
 
 Units in `core` are always linked, those in `features` when the feature is in. Units in neither list (shared helpers) and in
 `absent` (of features that are out) are added when a symbol is missing. `features` of an image with `empty` lists every
 feature id, also with no units: the ids are the names of the records, and a left-out one becomes the empty record.
+`services` are handled like features: the linker adds those that have a picked user before it chooses the units.
 A key of `objs` has one character per name in `by`, 1 for on. The build id takes the place of the marker text before the CRC is
 made; a shorter one is filled up with zeros. `limit.memory` counts image and BSS; with `staged` the rounded file size counts
 too, because the camera keeps the file next to the image while it loads. The number of buttons, menu rows and so on needs no
 limit: leaving features out only makes them fewer.
 `ALL` separates the project's own objects from those of custom builds (version with the build id, patches in
 `tools/patches/`). A pack is only written when every feature alone, and everything without it, has all its symbols.
+`tools/z7ii/rules.py` says what the code cannot say itself: which shared parts there are, what a feature needs to be of use, and
+what has to be answered when a feature is out.
 Line 1 of a patch says what it is for. Line 2 can limit it: `Only for trees with: PATH` or `Only for trees without: PATH`.
 When patches no longer fit, the tool names all of them. The daily job shows the names as errors.
 
@@ -177,7 +188,8 @@ edit replaces are not written down.
                     "state": "camera" | "partly" | "offline" | "unknown", "stateNote": {"en","zh"},
                     "where": {"en","zh"} | absent, "zhBy": "builder" | absent, "translated": ["about.zh"] | absent,
                     "guide": "https://github.com/...", "guideZh": "https://github.com/..." | absent,
-                    "images": [ {"url": "https://raw.githubusercontent.com/...", "alt": {"en","zh"}} ] } } }
+                    "images": [ {"url": "https://raw.githubusercontent.com/...", "alt": {"en","zh"}} ] } },
+      "parts": { "z72_p": { "name": {"en","zh"}, "text": {"en","zh"} } } | absent }      // the shared parts of pack.json
 The page needs this file: without it there is no list, because the warnings are in it. A pack without texts has empty `groups` and `features`.
 Texts are taken from the project at the pinned commit. A missing text is left out, never invented. What a project has in one language
 only is translated in `tools/translations.json` (`{"zh": {English: Chinese}, "en": {Chinese: English}}`); `translated` names those parts.

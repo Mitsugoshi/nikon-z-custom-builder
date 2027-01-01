@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
-import { chooseUnits, linkImage } from '../core/link.js';
+import { chooseUnits, linkImage, withServices } from '../core/link.js';
 import { resolve, untick } from '../core/select.js';
 
 export function openPack(folder) {
@@ -40,9 +40,18 @@ export function cases(pack) {
     'no-horizon': without(pack, 'new_horizon', 'battery_percent', 'framing_grid'),
     'no-merge': without(pack, 'pixel_merge'),
     'no-scroll': without(pack, 'menu_scroll'),   // almost everything, but already a custom build
-    switches: only(pack, 'operation_improvements'),   // the page with the switches of other features, without them
-    'no-switches': without(pack, 'operation_improvements'),
+    switches: only(pack, 'lcd_hold'),   // the page with the switches of other features, without them
+    'no-switches': without(pack, 'lcd_hold', 'menu_scroll', 'iso_double_click', 'portrait_display', 'release_mode', 'burst_playback', 'control_panel_battery'),
     'one-switch': only(pack, 'iso_double_click'),
+    'one-network': only(pack, 'wifi_settings'),
+    'no-network': without(pack, 'wifi_settings', 'ftp_upload', 'android_mta_send', 'browser_gallery'),
+    'no-jpeg': without(pack, 'flexible_color', 'film_simulation', 'soft_glow', 'skin_softening', 'date_stamp', 'photo_xpan', 'digital_teleconverter'),
+    'no-release': without(pack, 'trap_focus', 'auto_capture'),
+    grid: only(pack, 'g2_controls'),
+    'no-grid': without(pack, 'f2_controls', 'g2_controls'),
+    'auto-subject': only(pack, 'unified_af'),   // brings one of the five subjects along
+    'c-series': only(pack, 'c_series'),
+    'no-c-series': without(pack, 'c_series'),
     zoom: only(pack, 'digital_teleconverter'),
     'no-zoom': without(pack, 'digital_teleconverter'),
     'no-wide': without(pack, 'custom_wide_af'),
@@ -66,7 +75,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const result = `${name}-${file}`;
     fs.writeFileSync(path.join(out, result), linkImage(image, objects, picked));   // the placeholder stays, ld.lld cannot stamp it
     jobs.push({ name, file, result, objects: chooseUnits(image, objects, picked).map(u => u.number), features: picked.size,
-      empty: image.empty ? [...everything(pack)].filter(id => !picked.has(id)) : [], emptySize: image.empty?.size ?? 0,
+      empty: image.empty ? [...everything(pack), ...Object.keys(image.services ?? {})].filter(id => !withServices(image, picked).has(id)) : [], emptySize: image.empty?.size ?? 0,
       zero: Object.entries(image.zero).filter(([id]) => !picked.has(id)).map(([, symbol]) => symbol),
       magic: image.magic, target: image.target, entry: image.entry });
   }

@@ -1,13 +1,13 @@
-Pixel shift: no In-camera merging row when pixel merge is left out.
+Pixel shift: no rows for in-camera merging, earlier merges and their import when pixel merge is left out.
 
 --- extensions/plugins/pixel_shift/menu.c
 +++ extensions/plugins/pixel_shift/menu.c
-@@ -14,11 +14,16 @@
+@@ -15,11 +15,16 @@
  
- enum { ROOT, MODE, COUNT, DELAY, GAP, CALIBRATION, X_STEP, Y_STEP, VIEW_COUNT };
- enum { ROW_ID=0x34a0u, ROW_COUNT=7, ROOT_MERGE_ROW=5 };
+ enum { ROOT, MODE, COUNT, DELAY, GAP, CALIBRATION, AUTO_IMPORT, X_STEP, Y_STEP, VIEW_COUNT };
+ enum { ROW_ID=0x34a0u, ROOT_MERGE_ROW=5, ROOT_EARLIER_ROW, ROOT_AUTO_ROW, ROW_COUNT };
 +#ifdef Z72_PIXEL_MERGE_PEER
-+enum { ROOT_ROWS=ROOT_MERGE_ROW+1 };
++enum { ROOT_ROWS=ROW_COUNT };
 +#else
 +enum { ROOT_ROWS=ROOT_MERGE_ROW };
 +#endif
@@ -15,8 +15,8 @@ Pixel shift: no In-camera merging row when pixel merge is left out.
  static const struct {
      u32 layout,title,count,labels[ROW_COUNT];
  } pages[VIEW_COUNT]={
--    {0,PIXEL_TITLE,ROOT_MERGE_ROW+1,{PIXEL_MODE_TITLE,PIXEL_COUNT_TITLE,PIXEL_DELAY_TITLE,PIXEL_GAP_TITLE,PIXEL_CAL_TITLE}},
-+    {0,PIXEL_TITLE,ROOT_ROWS,{PIXEL_MODE_TITLE,PIXEL_COUNT_TITLE,PIXEL_DELAY_TITLE,PIXEL_GAP_TITLE,PIXEL_CAL_TITLE}},
+-    {0,PIXEL_TITLE,ROW_COUNT,{PIXEL_MODE_TITLE,PIXEL_COUNT_TITLE,PIXEL_DELAY_TITLE,PIXEL_GAP_TITLE,
++    {0,PIXEL_TITLE,ROOT_ROWS,{PIXEL_MODE_TITLE,PIXEL_COUNT_TITLE,PIXEL_DELAY_TITLE,PIXEL_GAP_TITLE,
+                               PIXEL_CAL_TITLE,[ROOT_AUTO_ROW]=PIXEL_AUTO_IMPORT_TITLE}},
      {0x1187c510u,PIXEL_MODE_TITLE,3,{PIXEL_REPEAT_TEXT,PIXEL_ONE_TEXT,PIXEL_OFF_TEXT}},
      {0x1187c530u,PIXEL_COUNT_TITLE,4,{PIXEL_4_TEXT,PIXEL_8_TEXT,PIXEL_16_TEXT,PIXEL_32_TEXT}},
-     {0x1187c550u,PIXEL_DELAY_TITLE,6,{PIXEL_OFF_TEXT,PIXEL_1S,PIXEL_2S,PIXEL_3S,PIXEL_5S,PIXEL_10S}},

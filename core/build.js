@@ -101,7 +101,7 @@ const WORDS = {
     custom: (n, of) => `custom selection, ${n} of ${of} features`,
     together: 'The files of one build belong together. Do not mix them with files of another build.',
     check: command => `To check them, open the root of the card and run: ${command}`,
-    inside: n => `Features in this build (${n})`, left: n => `Left out (${n})`, none: 'none',
+    inside: n => `Features in this build (${n})`, left: n => `Left out (${n})`, none: 'none', shared: 'Parts that several features share, in by themselves',
     numbers: 'Numbers in Custom Settings',
     moved: ({ from, to }) => `Nikon's own ${span(from, ' to ')} ${from[0] === from[1] ? 'is' : 'are'} ${span(to, ' to ')} in this build.`,
     guide: 'They close up when a feature is left out, so a guide can show other numbers.',
@@ -116,7 +116,7 @@ const WORDS = {
     custom: (n, of) => `自选功能，${of} 项中的 ${n} 项`,
     together: '同一次生成的文件必须成套使用，请勿与其他版本或另一次生成的文件混用。',
     check: command => `如需校验，请在存储卡根目录运行：${command}`,
-    inside: n => `包含的功能（${n}）`, left: n => `未选的功能（${n}）`, none: '无',
+    inside: n => `包含的功能（${n}）`, left: n => `未选的功能（${n}）`, none: '无', shared: '多项功能共用的部分，自动加入',
     numbers: '自定义设定中的编号',
     moved: ({ from, to }) => `原厂的 ${span(from, ' 至 ')} 在此版本中为 ${span(to, ' 至 ')}。`,
     guide: '去掉某项功能后，后面的编号会依次前移，因此可能与说明文档中的编号不同。',
@@ -127,6 +127,7 @@ function describe(pack, picked, { id, official, names, page, words: w, lang }) {
   const s = pack.source, line = (k, v) => v ? w.line(w[k], v) : null;
   const list = features => features.map(f => `  ${f.id}${names[f.id] ? '  ' + names[f.id] : ''}`);
   const inside = pack.features.filter(f => picked.has(f.id)), left = pack.features.filter(f => !picked.has(f.id));
+  const shared = Object.entries(pack.parts ?? {}).filter(([, x]) => Object.keys(x.for).some(id => picked.has(id))).map(([id]) => ({ id }));
   return [
     w.title, '',
     line('camera', w.model(pack)),
@@ -143,6 +144,7 @@ function describe(pack, picked, { id, official, names, page, words: w, lang }) {
     w.inside(inside.length), ...list(inside), '',
     ...numbers(pack, picked, names, w),
     w.left(left.length), ...(left.length ? list(left) : ['  ' + w.none]), '',
+    ...(shared.length ? [w.shared, ...list(shared), ''] : []),
   ].filter(x => x !== null).join('\n');
 }
 

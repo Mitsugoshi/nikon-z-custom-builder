@@ -2,22 +2,28 @@ Custom DISP: no rows for features that are left out. Turning such a row on made 
 
 --- extensions/plugins/custom_disp/menu.c
 +++ extensions/plugins/custom_disp/menu.c
-@@ -34,2 +34,34 @@
+@@ -5,6 +5,7 @@
+ #include "setup_switch.h"
+ #include "photo_grid_layout.h"
+ #include "menu_font.h"
++#include "modules.h"
+ #include "glyphs.h"
  
-+/* A left-out feature has an empty record. Without it these rows change nothing. */
-+#define PEER(name) extern __attribute__((visibility("hidden"))) const struct z72_feature name
-+PEER(z72_focal_length); PEER(z72_ev_display); PEER(z72_battery_percent); PEER(z72_new_horizon);
-+PEER(z72_histogram_horizon); PEER(z72_framing_grid); PEER(z72_photo_highlights);
+ typedef z72_u32 u32;
+@@ -32,6 +33,34 @@
+ } pan;
+ static void stop_scroll(void);
+ 
 +static int has(u32 f)
 +{
 +    switch (f) {
-+    case FOCAL: return z72_focal_length.prepare_hooks!=0;
-+    case EV: return z72_ev_display.update_live!=0;
-+    case BATTERY: return z72_battery_percent.prepare_hooks!=0;
-+    case LEVEL: return z72_new_horizon.prepare_hooks!=0;
-+    case GRAPH: return z72_histogram_horizon.prepare_hooks!=0;
-+    case GRID: return z72_framing_grid.load_settings!=0;
-+    case HIGHLIGHTS: return z72_photo_highlights.prepare_hooks!=0;
++    case FOCAL: return z72_feature_active(focal_length);
++    case EV: return z72_feature_active(ev_display);
++    case BATTERY: return z72_feature_active(battery_percent);
++    case LEVEL: return z72_feature_active(new_horizon);
++    case GRAPH: return z72_feature_active(histogram_horizon);
++    case GRID: return z72_feature_active(framing_grid);
++    case HIGHLIGHTS: return z72_feature_active(photo_highlights);
 +    }
 +    return 1;
 +}
@@ -37,12 +43,20 @@ Custom DISP: no rows for features that are left out. Turning such a row on made 
 +}
 +
  static const unsigned short *label(u32 language,u32 offset)
-@@ -108,3 +140,3 @@
+ {
+     static const unsigned short *const names[][LABEL_COUNT]={
+@@ -106,7 +135,7 @@
+         screen.offset=0;
+     }
      if (!editing) screen.page=field()<DISP_LIVE_PAGES ? field() : EDIT_NATIVE;
 -    screen.layout=disp_draft[1+screen.page];
 +    screen.layout=disp_draft[1+screen.page]&~without_owner();
      screen.flags=disp_draft[0];
-@@ -132,5 +164,5 @@
+     editor.title[1][0]=text(screen.error ? screen.error : field());
+     editor.title[3][0]=text(editing ? EDIT_HINT : OVERVIEW_HINT);
+@@ -130,9 +159,9 @@
+     u32 n=0;
+     for (u32 f=0;f<FIELD_COUNT;++f) {
          if (!editing) {
 -            if (f>NATIVE || (f==INFO_APP && screen.target!=DISP_LCD)) continue;
 +            if (f>NATIVE || (f==INFO_APP && screen.target!=DISP_LCD) || (f==NATIVE && !has_native_page())) continue;
@@ -50,10 +64,16 @@ Custom DISP: no rows for features that are left out. Turning such a row on made 
 -            if (f<=NATIVE || (f==BATTERY && side==DISP_EVF)) continue;
 +            if (f<=NATIVE || (f==BATTERY && side==DISP_EVF) || !has_row(f,screen.page==EDIT_NATIVE)) continue;
              if (screen.page==EDIT_NATIVE) {
-@@ -174,2 +206,6 @@
+                 if (f!=FOCAL && f!=EV && f!=BATTERY && f!=LEVEL && f!=GRAPH) continue;
+             } else if (mode==DISP_PHOTO ? (f==AUDIO || f==MOVIE_INFO) : (f==HIGHLIGHTS || f==RELEASE)) continue;
+@@ -172,6 +201,10 @@
+         /* Off, follow d12, 2x2, 3x3, 4x4 and golden ratio. */
+         static const unsigned char next[]={5,3,1,0,2,4};
          *word=(v&~DISP_GRID_MASK)|((u32)next[z72_lcd_grid_style(v)]<<Z72_LCD_GRID_SHIFT);
 +    } else if (f==LEVEL && !has(f)) {
 +        *word=(v&~Z72_LCD_LEVEL_MASK)^DISP_HORIZON;
 +    } else if (f==GRAPH && !has(f)) {
 +        *word=(v&~Z72_LCD_WAVEFORM)^DISP_HISTOGRAM;
      } else if (f==LEVEL) {
+         u32 style=(v&Z72_LCD_LEVEL_MASK)>>Z72_LCD_LEVEL_SHIFT;
+         *word=v&~(DISP_HORIZON|Z72_LCD_LEVEL_MASK);

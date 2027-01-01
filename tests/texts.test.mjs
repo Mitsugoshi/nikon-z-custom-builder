@@ -114,6 +114,16 @@ for (const { id, path } of index.packs) {
       for (const f of pack.features) assert.ok(texts.features[f.id], `${f.id}: in pack.json, but it has no texts`);
       for (const f of pack.features) if (f.default === false) assert.ok(texts.features[f.id].warnings.en.length, `${f.id}: no reason why it is off`);
       assert.equal(features.length, pack.features.length);
+      for (const [part, x] of Object.entries(pack.parts ?? {})) {   // shared parts are no features, but they have a name and a text
+        const t = texts.parts?.[part];
+        for (const k of LANGS) assert.ok(t?.name[k] && t.text[k], `${part}: ${k}`);
+        for (const f of Object.keys(x.for)) assert.ok(texts.features[f], `${part}: ${f}`);
+      }
+      assert.deepEqual(Object.keys(texts.parts ?? {}).sort(), Object.keys(pack.parts ?? {}).sort());
+      clean(texts.parts ?? {}, 'parts');
+      for (const x of [pack.hint, pack.host?.needs, pack.host?.text, ...pack.features.map(f => f.note)]) {
+        if (x && typeof x === 'object') for (const k of LANGS) assert.ok(x[k]?.length, JSON.stringify(x));
+      }
     }
   });
 
@@ -136,7 +146,7 @@ for (const { id, path } of index.packs) {
       const block = readFileSync(list, 'utf8').match(/^FEATURES\s*=\s*[{([]([\s\S]*?)^[})\]]/m)[1];
       const ids = [...block.matchAll(/^ {4}["'](z72_\w+)["']/gm)].map(m => m[1]);
       assert.ok(ids.length > 60, 'FEATURES not read');
-      assert.deepEqual(ids.filter(i => !texts.features[i]), [], 'features of the project without texts');
+      assert.deepEqual(ids.filter(i => !texts.features[i] && !texts.parts?.[i]), [], 'features of the project without texts');
     }
     const files = readdirSync(tree, { recursive: true }).filter(f => /\.md$/.test(f) && !/^(\.git|node_modules)\//.test(f));
     // Letters and digits only: marks, line breaks and spaces do not matter.

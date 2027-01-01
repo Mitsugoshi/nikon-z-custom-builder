@@ -163,15 +163,17 @@ def decisive(table):
     return by
 
 
-def choices(image, closed, when=()):
-    """All switch settings a selection can lead to. `closed` tells whether a set of features obeys the rules."""
-    names = sorted({f for fs in DEFINES[image].values() for f in fs} | set(when))
+def choices(image, spec, when=()):
+    """All switch settings a selection can lead to."""
+    names = {f for fs in DEFINES[image].values() for f in fs} | set(when)
+    names = sorted({c for f in names for c in spec.clients(image, f)})
     found = []
     for bits in itertools.product((False, True), repeat=len(names)):
-        on = {n for n, b in zip(names, bits) if b}
-        if set(when) <= on and closed(on, names):
+        picked = spec.close({n for n, b in zip(names, bits) if b})
+        on = spec.entries(image, picked)
+        if set(when) <= on:
             choice = {s: all(f in on for f in fs) for s, fs in DEFINES[image].items()}
-            for full in (False, True) if len(on) == len(names) else (False,):
+            for full in (False, True) if picked.issuperset(names) else (False,):
                 if {**choice, "ALL": full} not in found:
                     found.append({**choice, "ALL": full})
     return found

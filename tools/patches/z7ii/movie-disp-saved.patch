@@ -2,18 +2,21 @@ Custom movie DISP: its saved pages no longer change the movie screens when only 
 
 --- extensions/plugins/custom_disp/cycle.c
 +++ extensions/plugins/custom_disp/cycle.c
-@@ -67,10 +67,14 @@
-     return DISP_WORD(0x1094aa24u+4*widget)+12*bank+((target&1) ? 12u : 4u);
- }
- 
-+/* Without Custom movie DISP its saved pages stay unread, so the movie screens are the camera's own. */
-+extern __attribute__((visibility("hidden"))) const struct z72_feature z72_custom_movie_disp;
-+
+@@ -7,6 +7,7 @@
+ #include "display_state.h"
+ #include "photo_status.h"
+ #include "inline_call.h"
++#include "modules.h"
+ #define DISP_WORD(a) (*(volatile z72_u32 *)(a))
+ #define DISP_BYTE(a) (*(volatile unsigned char *)(a))
+ #define DISP_CALL(a,r,...) ((r (*)(__VA_ARGS__))(a))
+@@ -74,7 +75,9 @@
  static void disp_load_settings(void)
  {
      disp_load_defaults();
 -    for (enum disp_target target=DISP_LCD;target<DISP_TARGETS;++target) {
-+    const enum disp_target end=z72_custom_movie_disp.setup ? DISP_TARGETS : DISP_MOVIE_LCD;
++    /* Without Custom movie DISP its saved pages stay unread, so the movie screens are the camera's own. */
++    const enum disp_target end=z72_feature_active(custom_movie_disp) ? DISP_TARGETS : DISP_MOVIE_LCD;
 +    for (enum disp_target target=DISP_LCD;target<end;++target) {
          struct selection *sel=&selections[target];
          sel->stored=disp_load(target);

@@ -43,6 +43,21 @@ test('tick takes out what cannot be combined', () => {
   assert.deepEqual(r.errors, []);
 });
 
+test('one of several: the first one comes along, and the last one takes the feature out', () => {
+  const some = { id: 'q', features: [{ id: 'a', needs: [] }, { id: 'b', needs: [] }, { id: 'c', needs: ['d'] }, { id: 'd', needs: [] },
+    { id: 'x', needs: [], needsOne: ['b', 'c'] }, { id: 'y', needs: [], needsOne: ['c', 'b'] }] };
+  const r = resolve(some, new Set(['x']));
+  assert.equal(list(r.picked), 'b x');
+  assert.deepEqual(r.added, [{ id: 'b', because: ['x'], how: 'needs' }]);
+  assert.equal(list(resolve(some, new Set(['x', 'c'])).picked), 'c d x');
+  assert.equal(list(resolve(some, new Set(['y', 'x'])).picked), 'b x y', 'one is enough for both');
+  const without = untick(some, all(some), 'b');
+  assert.equal(list(without.picked), 'a c d x y');
+  const none = untick(some, without.picked, 'd');
+  assert.equal(list(none.picked), 'a');
+  assert.deepEqual(none.why.x, { how: 'needs', because: 'c' });
+});
+
 test('links: round trip, unknown ids, left-out features win', () => {
   for (const s of [all(pack), new Set(always(pack)), tick(pack, all(pack), 'd').picked, untick(pack, all(pack), 'x').picked]) {
     const d = decode(pack, encode(pack, s));

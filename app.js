@@ -234,7 +234,7 @@ function drawFeatures() {
   fill($('features'));
   fill($('jump'));
   const off = pack.features.filter(f => f.default === false).map(f => f.id);
-  $('hint').textContent = T.hint(off.length ? names(off) : '');
+  $('hint').textContent = T.hint(off.length ? names(off) : '') + (has(pack.hint) ? (lang === 'zh' ? '' : ' ') + say(pack.hint) : '');
   for (const g of list) {
     const inside = pack.features.filter(f => groupOf(f) === g.id);
     if (!inside.length) continue;
@@ -341,7 +341,7 @@ function numbers(x, of) {
 
 // The page about one feature.
 function details(f, x) {
-  const out = [], about = lines(x.about), warn = lines(x.warnings);
+  const out = [], about = lines(x.about), warn = [...has(f.note) ? [say(f.note)] : [], ...lines(x.warnings)];
   const other = about.length && about !== x.about?.[lang] ? (lang === 'en' ? 'zh-Hans' : 'en') : undefined;
   out.push(h('div', { class: 'head' }, h('h3', { tabindex: -1 }, title(f.id)), onOff(f.id), has(x.summary) && p('p', x.summary), reason(f, x)));
   const figure = (inside, words, props = {}) => h('figure', props, inside, h('figcaption', { 'data-fig': T.fig }, neat(words)));
@@ -386,14 +386,21 @@ function details(f, x) {
   const facts = [has(x.where) && fact(T.colMenu, h('span', { class: 'menu-place', lang: x.where[lang]?.length ? undefined : lang === 'en' ? 'zh-Hans' : 'en' }, menu(say(where(x, codes(pack, picked)))))),
     fact(T.colTest, T.state[state] + (lang === 'zh' ? '。' : '. '), has(x.stateNote) && p('span', x.stateNote)),
     f.size > 0 && fact(T.fsize, bytes(f.size)),
-    ...[[T.needs, (f.needs ?? []).filter(id => !mates.includes(id))], [T.neededBy, users], [T.withs, mates], [T.rivals, rivals]]
+    ...[[T.needs, (f.needs ?? []).filter(id => !mates.includes(id))], [T.needsOne, f.needsOne ?? []], [T.neededBy, users], [T.withs, mates], [T.rivals, rivals]]
       .filter(([, ids]) => ids.length).map(([k, ids]) => fact(k, names([...new Set(ids)]))),
+    ...shared(f.id),
     f.settings?.length > 0 && fact(T.settings, f.settings.join(', ')),
     f.ownFiles?.length > 0 && fact(T.ownFiles, f.ownFiles.join(', '))];
   out.push(h('ul', { class: 'facts' }, facts));
   if (safe(x.guide)) out.push(h('p', {}, link(lang === 'zh' && safe(x.guideZh) || x.guide, T.guide)));
   return out;
 }
+
+// The parts that several features use. Nobody chooses them: they are in as soon as one of these features is.
+const shared = id => Object.entries(pack.parts ?? {}).filter(([, x]) => x.for[id]).map(([part, x]) => {
+  const t = texts.parts?.[part] ?? {};
+  return fact(T.sharedPart, `${say(t.name) || part}${lang === 'zh' ? '，' : ', '}${bytes(x.for[id])}${lang === 'zh' ? '。' : '. '}`, has(t.text) && p('span', t.text));
+});
 
 function paint() {
   const out = leftOut(), of = codes(pack, picked), words = query.split(' '), every = t => words.every(w => t.includes(w));
@@ -424,7 +431,8 @@ function paint() {
   $('count').textContent = T.count(picked.size, pack.features.length);
   // the files when their size is known; before a build of parts it is only known for the features
   const sum = list => list.reduce((n, x) => n + x, 0), ready = pack.prebuilt?.files[pack.prebuilt.switches.map(x => picked.has(x) ? '1' : '0').join('')]?.bytes;
-  const files = result ? sum(result.files.filter(f => !f.info && !f.optional).map(f => f.data.length)) : ready, size = sum(pack.features.map(f => picked.has(f.id) ? f.size ?? 0 : 0));
+  const files = result ? sum(result.files.filter(f => !f.info && !f.optional).map(f => f.data.length)) : ready, size = sum(pack.features.map(f => picked.has(f.id) ? f.size ?? 0 : 0))
+    + sum(Object.values(pack.parts ?? {}).map(x => Math.max(0, ...Object.entries(x.for).map(([id, n]) => picked.has(id) ? n : 0))));
   $('size').textContent = files ? T.sizeFiles(bytes(files)) : size ? T.size(bytes(size)) : '';
   $('dock-model').textContent = T.on(entry.camera, entry.firmware);
   $('build').disabled = busy || !!card?.busy;
@@ -539,7 +547,7 @@ function startWorker() {
 
 // Builds in a worker so that the page stays usable; without a working worker it builds here.
 function make(step, got) {
-  const options = { page: pageUrl(), lang, names: Object.fromEntries(pack.features.map(f => [f.id, title(f.id)])) };   // for BUILD.TXT
+  const options = { page: pageUrl(), lang, names: Object.fromEntries([...pack.features.map(f => [f.id, title(f.id)]), ...Object.keys(pack.parts ?? {}).map(id => [id, say(texts.parts?.[id]?.name)])]) };   // for BUILD.TXT
   const path = entry.path, load = x => read(path + x, got), my = pack, list = new Set(picked);
   const here = () => build(my, list, load, { ...options, step });
   let w;

@@ -7,7 +7,8 @@ function graph(pack) {
   let g = graphs.get(pack);
   if (g) return g;
   const map = () => new Map(pack.features.map(f => [f.id, []]));
-  g = { needs: map(), users: map(), mates: map(), rivals: map(), fixed: new Set() };
+  g = { needs: map(), users: map(), mates: map(), rivals: map(), one: new Map(), fixed: new Set() };
+  for (const f of pack.features) if (f.needsOne) g.one.set(f.id, f.needsOne.filter(id => g.needs.has(id)));
   for (const f of pack.features) for (const n of f.needs ?? []) {
     if (!g.needs.has(n)) continue;
     g.needs.get(f.id).push(n);
@@ -40,6 +41,9 @@ function grow(g, start) {
     const id = todo.shift();
     for (const n of g.needs.get(id)) add(n, 'needs', id);
     for (const m of g.mates.get(id)) add(m, 'together', id);
+    if (!todo.length) for (const [f, list] of g.one) {   // the first one, when none of them is in
+      if (list.length && picked.has(f) && !list.some(x => picked.has(x))) add(list[0], 'needs', f);
+    }
   }
   return { picked, added: [...added.values()] };
 }
@@ -82,6 +86,7 @@ export function untick(pack, picked, id) {
     const x = todo.shift();
     for (const m of g.mates.get(x)) drop(m, 'together', x);
     for (const u of g.users.get(x)) drop(u, 'needs', x);
+    for (const [u, list] of g.one) if (list.includes(x) && !list.some(y => out.has(y))) drop(u, 'needs', x);
   }
   return { picked: out, removed, why };
 }

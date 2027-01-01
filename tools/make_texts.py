@@ -19,6 +19,7 @@ Map, top level
     groupList groups in the wanted order, for projects without feature tables: {id, en, zh}
     langs     languages of the guides ["en", "zh"], also possible per feature
     core      README rows that are always built in and have no feature id
+    parts     ids that are not features but shared parts, with a text of our own: {id: {name: {en, zh}, text: {en, zh}}}
     where     short names for menu places, {en, zh}
     drop      sentences that are not for camera owners, regular expressions per language
     headings  sections that are never used, regular expression
@@ -568,7 +569,12 @@ class Texts:
         raise Shape(f'{var} not found in {file}')
 
     def build(self):
+        parts = self.conf.get('parts', {})
         ids = self.ids()
+        for i in parts:
+            if i not in ids:
+                self.lose(f'{i}: in the parts of the map but no longer in the project')
+        ids = [i for i in ids if i not in parts]
         features = {i: self.feature(i) for i in ids}
         for i in self.conf['features']:
             if i not in features:
@@ -582,7 +588,7 @@ class Texts:
             if self.rows and not self.row(t):
                 self.lose(f'README row "{t}" (built in) not found')
         have = {f['group'] for f in features.values()}
-        return {'format': 1, 'groups': [g for g in self.groups if g['id'] in have], 'features': features}
+        return {'format': 1, 'groups': [g for g in self.groups if g['id'] in have], 'features': features, **({'parts': parts} if parts else {})}
 
 
 def main():

@@ -295,7 +295,18 @@
   "Single-point, dynamic S and M, and Wide-area S in the i menu (Chinese menu)": "i 菜单中的单点、动态区域 S、动态区域 M 和宽区域 S",
   "These are software checks; physical reset completion and failure-page behavior remain camera validation items.": "以上只是软件检查；重设能否在相机上完成，以及失败页面的表现，仍待实机验证。",
   "Setup and Photo items are not part of Reset custom settings.": "「重设自定义设定」不包括设定菜单和照片拍摄菜单中的项目。",
-  "No stripes appear on the camera yet, and with zebras the whole module needs the camera host of 13 December 2026: The new module loads on API72 and rejects API44.": "目前相机上还不能显示斑马纹，而且使用斑马纹时，整个模块需要 2026 年 12 月 13 日版的相机宿主固件：新模块可由 API72 宿主加载，但会拒绝 API44 宿主。"
+  "No stripes appear on the camera yet, and with zebras the whole module needs the camera host of 13 December 2026: The new module loads on API72 and rejects API44.": "目前相机上还不能显示斑马纹，而且使用斑马纹时，整个模块需要 2026 年 12 月 13 日版的相机宿主固件：新模块可由 API72 宿主加载，但会拒绝 API44 宿主。",
+  "C30 in the release mode row (Chinese menu)": "释放模式中选中 C30",
+  "C60 in the release mode row (Chinese menu)": "释放模式中选中 C60",
+  "C120 in the release mode row (Chinese menu)": "释放模式中选中 C120",
+  "Exposure data of a merged photo with the MERGED mark": "带 MERGED 标记的合成照片的曝光数据",
+  "Merged photos among the thumbnails": "四宫格缩略图中的合成照片",
+  "Pixel shift shooting with the two import rows at the end (Chinese menu)": "像素变化拍摄菜单，末尾两项用于导入以前的合成照片",
+  "Pixel shift shooting: mode, shot count, delay, interval, calibration, in-camera merge, two rows for earlier merges (Chinese menu)": "像素变化拍摄：模式、拍摄张数、延迟、拍摄间隔、校准、机内合成，以及导入以前合成照片的两项",
+  "Version page with module version, host firmware revision and the card that was loaded": "版本页面：模块版本、宿主固件版本和加载模块的存储卡",
+  "Focal length page, lens 01 set to 90.0 mm": "焦距编辑页，镜头编号 01 设为 90.0 mm",
+  "Feature modules in the Setup Menu": "设定菜单中的功能开关",
+  "Enable all, Disable all and the feature list": "开启全部、关闭全部和功能列表"
  },
  "en": {
   "2026-12-24，R7 通过 Z 7 II 实机验证。": "R7 passed the test on a Z 7 II on December 24, 2026."
