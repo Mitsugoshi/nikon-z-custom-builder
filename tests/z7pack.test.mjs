@@ -89,7 +89,7 @@ test('pack.json is complete', () => {
     if (f.fixed) assert.ok(f.fixed.en && f.fixed.zh, f.id); else assert.ok(f.size > 0, f.id);
   }
   for (const id of pack.together.flat()) assert.ok(switches.includes(id));
-  assert.ok(pack.host.text.en && pack.host.text.zh && pack.host.guide.includes(pack.source.commit));
+  assert.ok(pack.host.text.en && pack.host.text.zh && /\/INSTALL\.md$/.test(pack.host.guide));
   assert.equal(pack.install.en.length, pack.install.zh.length);
   assert.ok(existsSync(new URL('../../' + pack.host.page, root)));
 });

@@ -916,6 +916,18 @@ test('host page: wrong files and failures say what to do, and there is no file t
   await give(late, nikonFile());
   await ready(late);
   await finish(late);
+
+  let go;   // while the page is still at work with a wrong file, the right one is chosen, and the other way round
+  for (const good of [true, false]) {
+    slow = new Promise(r => { go = r; });
+    const busy = await visit('z7-host.html'), files = [['Setup.exe', 'MZ1'], [nikonFile()]];
+    if (!good) files.reverse();
+    for (const f of files) await give(busy, ...f);
+    go(); slow = null;
+    if (good) { await ready(busy); assert.equal(await busy.locator('#out [role=alert]').count(), 0); }
+    else { assert.match(await trouble(busy), /“Setup\.exe” is a Windows program/); assert.equal(await busy.locator('#save').count(), 0); }
+    await finish(busy);
+  }
 });
 
 test('host page: a file can be dropped, also beside the box', { skip }, async () => {

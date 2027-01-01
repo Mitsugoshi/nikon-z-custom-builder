@@ -70,8 +70,10 @@ const step = name => new Promise(go => {
 });
 const bad = code => e => { throw Object.assign(new Error(code), { code, detail: String(e?.message ?? e) }); };
 
+let next;   // a file chosen while another one is at work: it comes right after
 async function choose(file) {
-  if (!file || now.step) return;
+  if (!file) return;
+  if (now.step) { next = file; return; }
   if (now.made) URL.revokeObjectURL(now.made.url);   // 33 MB
   try {
     await step('read');
@@ -83,6 +85,7 @@ async function choose(file) {
   } catch (e) {
     now = { failed: e, name: file.name, size: file.size };
   }
+  if (next) { file = next; next = null; return choose(file); }
   drawOut();
   $('live').textContent = now.made ? `${T.made}. ${T.same}` : '';   // an error is read out by itself
   $('out').scrollIntoView({ block: 'nearest' });

@@ -84,7 +84,7 @@ HOST = {
     'needs': {'en': 'C 3.80 card module host (API 44). Photo zebras: the host of 13 December 2026 (API 72)',
               'zh': 'C 3.80 存储卡模块宿主（API 44）。照片斑马纹需要 2026 年 12 月 13 日的宿主（API 72）。'},
     'page': 'z7-host.html',   # of this site: makes the host from the person's own update file
-    'guide': BLOB + 'README.md#how-to',
+    'guide': 'https://github.com/tylermcm/nikon-z7-extensions/blob/main/INSTALL.md',   # the newest, it is not about one version of the features
     'text': {
         'en': 'The camera host is a small loader that you install once, with a normal firmware update. Without it the camera does not load the features made here. '
               'You make it from your own copy of Nikon\'s update file. It is only for the original Z 7 with firmware C 3.80. '
