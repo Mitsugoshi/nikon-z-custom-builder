@@ -292,6 +292,23 @@ footer { padding-top: 44px; padding-bottom: 34px; color: var(--soft); font-size:
 footer p { max-width: 58em; text-wrap: pretty; }
 footer p + p { margin-top: 8px; }
 
+/* the page that makes the camera host (z7-host.html): the steps are groups, at the right stands whom it is for */
+.host-page { --foot: 0px; }
+#plate { padding: 0 var(--pad); }
+#h-for { margin-top: 24px; font-size: var(--h3); line-height: 1.3; }
+#h-for ~ * { margin-top: 12px; text-wrap: pretty; }
+.host-page .group:first-child { margin-top: 12px; }
+.host-page .group:nth-child(n) > header { padding-bottom: 0; border-top: 2px solid var(--rule); }
+.host-page .group > * + *, #out > * { margin-top: 12px; }
+.host-page .group > :not(header) { max-width: calc(44 * var(--text)); text-wrap: pretty; }
+#drop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px; border: 1px solid var(--rule); background: var(--well); }
+#drop.over { border-color: var(--mark); outline: 1px solid var(--mark); }
+@media (hover: none) { #drop span { display: none; } }      /* nothing can be dropped on a phone */
+#out:empty { display: none; }
+.mono { overflow-wrap: anywhere; }
+.agree { display: grid; grid-template-columns: auto 1fr; gap: 12px; cursor: pointer; }
+input[type="checkbox"] { width: 22px; height: 22px; margin: 0; accent-color: var(--mark); cursor: pointer; }
+
 /* room for tables */
 @media (min-width: 760px) {
   :root { --small: 13px; --text: 15px; --h3: 18px; --h1: 52px; --edge: 28px; --pad: 28px; --switch: 72px; --tail: 52%; }
@@ -423,6 +440,7 @@ footer p + p { margin-top: 8px; }
   #sum { padding-left: var(--pad); white-space: nowrap; }
   #unofficial { grid-column: 3; justify-self: end; padding: 0 20px; border: 0; line-height: 17px; }
   #build { margin-right: var(--pad); }
+  .start.host-page #unofficial { grid-column: 2; justify-self: stretch; padding: 10px var(--pad); border-bottom: 1px solid var(--line); }
   body:has(#work[hidden]) .dock { display: grid; }
   body:has(#work[hidden]) :is(.search, .dock > :not(#unofficial)) { display: none; }
   .start #unofficial { justify-self: start; padding: 0 var(--pad); }

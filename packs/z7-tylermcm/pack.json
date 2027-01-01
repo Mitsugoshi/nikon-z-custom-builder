@@ -13,16 +13,20 @@
     "author": "tylermcm"
   },
   "host": {
-    "needs": {"en": "C 3.80 card module host (API 44). Photo zebras: the host of 13 December 2026 (API 72)", "zh": "C 3.80 存储卡模块宿主（API 44）。照片斑马纹需要 2026 年 12 月 13 日的宿主（API 72）。"},
+    "needs": {
+      "en": "C 3.80 card module host (API 44). Photo zebras: the host of 13 December 2026 (API 72)",
+      "zh": "C 3.80 存储卡模块宿主（API 44）。照片斑马纹需要 2026 年 12 月 13 日的宿主（API 72）。"
+    },
+    "page": "z7-host.html",
     "guide": "https://github.com/tylermcm/nikon-z7-extensions/blob/510c6a56f134f5fe7e524d4eed0c5f38fc2696b0/README.md#how-to",
     "text": {
-      "en": "The module needs the project's card module host in the camera firmware: once, C 3.80 only. The project gives out no firmware. You build the host from your own official Nikon update, and a failed update can make the camera unusable; no emergency recovery is known. Without photo zebras the display host (API 44) is enough. With photo zebras the whole module only starts on the host of 13 December 2026 (API 72). Leave that host alone for now: the author runs it on one camera, but their review and installation notes still say \"do not flash\", and the zebra stripes do not appear yet. This page never asks you to flash anything.",
-      "zh": "模块需要相机中已安装该项目的宿主固件，只需安装一次，仅限 C 3.80。该项目不提供任何固件，宿主固件须由您用自己的尼康官方升级文件生成。刷入失败可能使相机无法使用，目前没有已知的应急恢复方法。不含照片斑马纹时，显示版宿主（API 44）即可。含照片斑马纹时，整个模块只能在 2026 年 12 月 13 日的宿主（API 72）上启动。目前请不要安装 API 72 宿主：作者只在一台相机上运行它，其审查和安装说明仍写着「不要刷入」，而且斑马纹还不能显示。本页绝不会要求您刷入任何东西。"
+      "en": "The camera host is a small loader that you install once, with a normal firmware update. Without it the camera does not load the features made here. You make it from your own copy of Nikon's update file. It is only for the original Z 7 with firmware C 3.80. A failed update can make the camera unusable, and no way to recover it is known. This host (API 44) is enough for everything except photo zebras. With photo zebras nothing starts on it: they need the host of 13 December 2026 (API 72). Do not install that one: the author runs it on one camera, but their notes still say \"do not flash\", and the zebra stripes do not appear yet.",
+      "zh": "宿主固件是一个小型加载程序，通过普通的固件升级装入相机，只需安装一次。没有它，相机不会载入此处生成的功能。宿主固件由您用自己下载的尼康升级文件生成，仅适用于固件版本为 C 3.80 的初代 Z 7。升级失败可能使相机无法使用，目前没有已知的恢复方法。此宿主（API 44）可用于除照片斑马纹以外的所有功能。开启照片斑马纹后，所有功能都无法在它上面启动，因为斑马纹需要 2026 年 12 月 13 日的宿主（API 72）。请不要安装 API 72 宿主：作者只在一台相机上运行它，其说明仍写着「不要刷入」，而且斑马纹还不能显示。"
     }
   },
   "install": {
     "en": [
-      "Use this only on an original Nikon Z 7 with firmware C 3.80 that already has the project's module host. Not for the Z 7II or the Z 6, and not for a Z 7 with the paid RAW video upgrade.",
+      "Use this only on an original Nikon Z 7 with firmware C 3.80 that already has the camera host. Not for the Z 7II or the Z 6, and not for a Z 7 with the paid RAW video upgrade.",
       "Switch the camera off, wait until the card light is out, take the card out and copy your photos and the old Z7APP.BIN to the computer.",
       "Copy Z7APP.BIN to the top folder of the card, next to DCIM, and eject the card properly.",
       "If you use them, put your own files next to it: SHUTTER1.WAV, Z7REF1.RFG, Z7SPLASH.RFG, Z7SHOT.ON.",
@@ -30,7 +34,7 @@
       "Take Z7APP.BIN off the card before every Nikon firmware update. To go back, delete it or put the old one back."
     ],
     "zh": [
-      "仅用于已安装该项目宿主固件、固件版本为 C 3.80 的初代尼康 Z 7。不适用于 Z 7II、Z 6，也不适用于做过付费 RAW 视频升级的 Z 7。",
+      "仅用于已安装宿主固件、固件版本为 C 3.80 的初代尼康 Z 7。不适用于 Z 7II、Z 6，也不适用于做过付费 RAW 视频升级的 Z 7。",
       "关闭相机，等存储卡指示灯熄灭后取出存储卡，把照片和旧的 Z7APP.BIN 复制到电脑。",
       "把 Z7APP.BIN 复制到存储卡根目录（与 DCIM 并列），然后安全弹出存储卡。",
       "如果要用到以下自备文件，请一并放在存储卡根目录：SHUTTER1.WAV、Z7REF1.RFG、Z7SPLASH.RFG、Z7SHOT.ON。",

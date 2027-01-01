@@ -8,8 +8,11 @@ The page only joins the ready-made parts ("link" packs) or picks the matching re
 
 Rules
 - Everything is on by default. All on = the project's own full build, unchanged.
-- The page never asks for, contains or sends Nikon firmware. It makes card files only and links to each project's own
-  guide for the one-time camera host.
+- No Nikon firmware is in this repository or in the pages, and nothing is sent anywhere. The main page makes card files only and never
+  asks for firmware. For the one-time camera host it links to each project's own guide.
+- One page does need Nikon's file: `z7-host.html` makes the camera host for the Z 7. It reads the person's own copy of the update file in
+  the browser. It takes only Nikon's original and hands out only the one result that has run on a camera, both by SHA-256. There is no
+  way around these two checks. It says what a failed update can do, and the person confirms this before the file can be saved.
 - The files of one build belong together. The page always gives all of them, plus licences, SHA256SUMS and BUILD.TXT.
 - Sources stay with their projects: packs name the exact commit, the licence and the author.
 - A pack is pinned to a commit. Updates come through a checked script, never "latest" at run time.
@@ -23,7 +26,10 @@ Rules
     core/sha256.js                     SHA-256, also for pages opened from a file
     core/card.js                       writes to a chosen folder: backup, write, read back
     core/worker.js                     runs core/build.js away from the page
-    text.js                            all wording of the page, English and Chinese
+    z7-host.html  z7-host.js           the page that makes the camera host for the Z 7
+    core/host.js                       Nikon's update file + recipe -> camera host
+    ui.js                              small helpers of both pages
+    text.js                            all wording of both pages, English and Chinese
     guide.js                           which camera buttons a feature uses, which lists are steps (read from the guides by hand)
     fonts/                             the typeface of the page and its licence
     packs/index.json                   cameras and packs shown on the page
@@ -33,6 +39,7 @@ Rules
     packs/<id>/variants/*.bin.gz       prebuilt packs
     packs/<id>/files/*                 files copied to the card as they are
     packs/<id>/official/*.gz           the project's release files, used when everything is on
+    packs/z7-tylermcm/host.json        recipe for the camera host of the Z 7 (below)
     tools/                             scripts that make packs and texts
     tests/                             node --test, plus Python checks against ld.lld
     .github/workflows/                 publish the page; look for new releases and propose new packs
@@ -69,6 +76,17 @@ app.js moves the few that need another parent (search, notice, details, files).
 - Keys: Up and Down move through the names (and open them on a wide screen) or through the switches, Space and Enter switch, a second
   Enter on a name goes to its text, Escape comes back. The keys of the browser are left alone.
 
+## The page for the Z 7 host
+`z7-host.html` has the look and the language switch of the main page. Its parts stand in the order of the work: what it makes, whom it is
+for and the risk, get Nikon's file, make the host, install it, get the features. From 1180 px camera and risk stand at the right and stay
+in sight.
+
+- The file is chosen or dropped; a drop beside the box counts too. Of a file with a wrong size only the two ends are read, to say what it is.
+- The work runs in the page, not in a worker. Before each step the page shows its name and waits until the browser has drawn it.
+- "Save" works after the person has ticked that the camera fits and that the risk is clear. That holds until the page is loaded again.
+- Another file can be chosen after an error and after a success. The memory of the last result is freed then.
+- The text of an error depends on its code. After "decode", "program" and "result" the page shows a line for a report.
+
 ## packs/index.json
     { "format": 1,
       "packs": [ { "id": "z7ii-upstream", "camera": "Nikon Z 7II", "firmware": "C 1.70",
@@ -80,7 +98,7 @@ app.js moves the few that need another parent (search, notice, details, files).
     { "format": 1, "id": "...", "camera": "Nikon Z 7II", "firmware": "C 1.70", "kind": "link" | "prebuilt",
       "source": { "name": "JKWTCN/z7ii-extensions", "url": "https://github.com/...", "version": "v0.46.0", "commit": "<40 hex>",
                   "licence": "MIT", "author": "JKWTCN", "released": true | absent },
-      "host": { "needs": "1.70-r5", "guide": "https://...", "text": {"en": "...", "zh": "..."} },
+      "host": { "needs": "1.70-r5", "page": "z7-host.html" | absent, "guide": "https://...", "text": {"en": "...", "zh": "..."} },
       "install": { "en": ["step", ...], "zh": [...] },
       "features": [ { "id": "z72_x", "needs": ["z72_y"], "size": 2016, "fixed": {"en": "...", "zh": "..."} | absent,
                       "settings": ["X.CFG"], "ownFiles": ["Y.WAV"] | absent, "default": false | absent } ],
@@ -102,6 +120,8 @@ SHA256SUMS. `optional: true` marks files the camera also works without (sample s
 "Save to card", but "Save files" does not start a download for them, and they never replace a file that is already on the card.
 `start` is the file the camera looks for. "Save to card" removes it first and writes it last, so a half-written card starts nothing.
 Every `sha256` is that of the unpacked file; a file without one is not used. A pack without `official` builds the full selection like any other.
+`host.page` is a page of this site that makes the host; it is linked before `guide`. The one-file version links to the published page,
+or leaves the link out without `--home`.
 `ownFiles` are files the feature reads from the card and the person has to make; `settings` are written by the camera.
 `source.released` says that the `official` files are those the project itself gives out. Without it the page only calls them the
 full build of this version. `official` is what the normal selection gives. Leave it out if a `default: false` feature is in the project's release file.
@@ -137,6 +157,17 @@ When patches no longer fit, the tool names all of them. The daily job shows the 
     "prebuilt": { "name": "Z7APP.BIN", "switches": ["feature ids, one per character of the key"],
                   "files": { "1111011": { "file": "variants/1111011.bin.gz", "sha256": "...", "bytes": 181800,
                              "official": true | absent } } }     // the project's own release file, when `official` above is left out
+
+## packs/z7-tylermcm/host.json
+    { "format": 1, "camera": "Nikon Z 7", "firmware": "C 3.80", "api": 44, "source": { name, commit, licence, build, notes },
+      "input": { "name": "Z_7_0380.bin", "size", "sha256", "anchor", "samples": [positions that are zero, to find the mask] },
+      "program": { "name", "size", "sha256" },          // the camera program inside the update file
+      "output": { "name": "EG161080.BIN", "size", "sha256" },   // the host that ran on the project's camera, from its notes
+      "code": { "size", "sha256" },                     // the compiled loader at the start of "append"
+      "edits": [[position, "new bytes as hex"]],        // in order, not overlapping
+      "append": "base64" }                              // the project's code, put behind the program
+Made by `tools/make_z7_host.py` without Nikon firmware. It holds positions, sizes, checksums and the project's own code. The bytes that an
+edit replaces are not written down.
 
 ## packs/<id>/texts.json
     { "format": 1, "groups": [ { "id": "photo", "name": {"en": "...", "zh": "..."} } ],
@@ -186,6 +217,10 @@ it is compiled. The guides of the projects use the numbers of the full build.
                 read(path relative to the pack) -> Promise<Uint8Array>; gz files are unpacked with DecompressionStream
     buildId = first 8 hex digits of SHA-256 over "<pack id>\n<commit>\n<sorted feature ids, joined by \n>"
     zip.js      zip(files, folder?) -> Uint8Array
+    host.js     makeHost(file, recipe, step?, name?) -> { name, data, sha256 }
+                step(name) before "check", "make" and "compare"; it may return a promise
+                errors have a code: "size" and "file" (not Nikon's original; detail says what it looks like: kind()),
+                "decode", "program" and "result" (nothing was made)
 
 BUILD.TXT names camera, project, version, commit, build id, the features that are in and the ones left out, and the link that
 restores the selection (`#<pack id>=<feature ids left out, joined by .>`). A feature with `default: false` is only listed

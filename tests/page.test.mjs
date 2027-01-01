@@ -7,12 +7,14 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from '../core/build.js';
 import { all, always, untick } from '../core/select.js';
+import { HOST } from '../text.js';
+import { madeUp } from './made-up-z7.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 let playwright;
@@ -829,6 +831,207 @@ test('published packs: on a phone the search is in the first view, and what is f
     assert.equal(await page.locator('#about-pack a', { hasText: 'NOTICE' }).count(), id === 'z7-tylermcm' ? 0 : 1);
     await chinese(page).click();
     assert.ok(await page.locator('.about-note').isVisible(), 'stays open');
+    await finish(page);
+  }
+}));
+
+/* z7-host.html, with a made-up update file and the recipe for it */
+const z7 = madeUp(), RECIPE = 'packs/z7-tylermcm/host.json';
+const recipe = change => { instead[RECIPE] = ['application/json', JSON.stringify({ ...z7.recipe, ...change })]; };
+const nikonFile = () => { const path = join(tmp, 'Z_7_0380.bin'); if (!existsSync(path)) writeFileSync(path, z7.file); return path; };
+const give = (page, name, data) => page.locator('#file').setInputFiles(data === undefined ? name : { name, mimeType: 'application/octet-stream', buffer: Buffer.from(data) });
+const trouble = async page => { await page.locator('#out [role=alert]').waitFor(); return text(page, '#out'); };
+const ready = page => page.locator('#save').waitFor();
+
+test('host page: Nikon\'s file goes in, the host comes out, after the person has confirmed', { skip }, async () => {
+  recipe();
+  const page = await visit('z7-host.html', pc, () => {
+    globalThis.freed = [];
+    const free = URL.revokeObjectURL;
+    URL.revokeObjectURL = url => { freed.push(url); free.call(URL, url); };
+    addEventListener('DOMContentLoaded', () => {   // what the person gets to see while it works
+      globalThis.said = [];
+      const look = () => { const now = document.querySelector('#out .now'); if (now) said.push(now.textContent); requestAnimationFrame(look); };
+      look();
+    });
+  });
+  assert.match(await text(page, '#plate'), /original Nikon Z\s7\. Not the Z\s7II, not the Z\s6[\s\S]*C\s3\.80[\s\S]*RAW video output upgrade[\s\S]*unusable/);
+  assert.equal(await page.locator('#list a').first().getAttribute('href'), 'https://downloadcenter.nikonimglib.com/en/download/fw/558.html');
+  assert.equal(await page.locator('#save').count(), 0);
+  await page.locator('#pick').focus();
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press('Enter')]);
+  await chooser.setFiles(nikonFile());
+  await ready(page);
+  assert.deepEqual(await page.evaluate(() => [...new Set(said)]), Object.values(HOST.en.work), 'every step is seen');
+  assert.match(await text(page, '#out'), /This is exactly the host that ran on the project’s Z\s7\./);
+  assert.ok((await text(page, '#out')).includes(z7.recipe.output.sha256));
+  assert.ok(await page.locator('#save').isDisabled());
+  await page.getByRole('checkbox', { name: /a failed update can leave it unusable/ }).check();
+  const save = () => download(page, () => page.getByRole('button', { name: 'Save EG161080.BIN' }).click()), made = await save();
+  assert.equal(made.name, 'EG161080.BIN');
+  assert.ok(made.data.equals(z7.want));
+  assert.ok((await save()).data.equals(z7.want), 'saving twice works');
+
+  await give(page, 'other.bin', 'x');   // the old result goes away and its memory is free
+  await trouble(page);
+  assert.equal(await page.locator('#save').count(), 0);
+  assert.equal(await page.evaluate(() => freed.length), 1);
+  await give(page, nikonFile());
+  await ready(page);
+  assert.ok(await page.locator('#save').isEnabled(), 'confirming once is enough');
+  assert.ok((await save()).data.equals(z7.want));
+  assert.deepEqual(page.outside, []);
+  await finish(page);
+});
+
+test('host page: wrong files and failures say what to do, and there is no file to save', { skip }, async () => {
+  recipe();
+  const page = await visit('z7-host.html'), wrong = Buffer.from(z7.file), none = async () => assert.equal(await page.locator('#save').count(), 0);
+  wrong[999999] ^= 1;
+  writeFileSync(join(tmp, 'wrong.bin'), wrong);
+  const end = Buffer.alloc(9000);
+  end.write('koly', 9000 - 512);
+  for (const [name, data, say] of [['Setup.exe', 'MZ1', /“Setup\.exe” is a Windows program.*Z_7_0380\.bin directly/], ['fw.zip', 'PK1', /is a packed file/], ['fw.bin', end, /is a disk image for the Mac/],
+    ['Z7_2_0170.bin', 'x', /is for the Z\s7II.*must not go into another camera/], ['Z_7_0380.bin', 'x'.repeat(5000), /not complete\. It has 5,000 bytes and should have 16,842,784 bytes\. Download the file again/],
+    ['empty.bin', '', /It has 0 bytes/], [`${'long'.repeat(40)}.bin`, 'x', /^“(long){15}…” is not/], [join(tmp, 'wrong.bin'), undefined, /“wrong\.bin” has the right size, but it is not Nikon’s original/]]) {
+    await give(page, name, data);
+    await page.waitForFunction(() => !document.querySelector('#out .steps'));
+    assert.match(await trouble(page), say);
+    await none();
+  }
+  await page.close();
+
+  recipe({ output: { ...z7.recipe.output, sha256: '0'.repeat(64) } });
+  const other = await visit('z7-host.html');
+  await give(other, nikonFile());
+  assert.match(await trouble(other), new RegExp(`nothing was made[\\s\\S]*z7-host result ${z7.recipe.output.sha256}`));
+  assert.equal(await other.locator('#save').count(), 0);
+  await finish(other);
+
+  instead = {};   // the fixtures have no recipe
+  const late = await visit('z7-host.html');
+  await give(late, nikonFile());
+  assert.match(await trouble(late), /could not be loaded\. Check the connection/);
+  recipe();
+  await give(late, nikonFile());
+  await ready(late);
+  await finish(late);
+});
+
+test('host page: a file can be dropped, also beside the box', { skip }, async () => {
+  recipe();
+  instead['made-up.bin'] = ['application/octet-stream', z7.file];
+  const page = await visit('z7-host.html', pc);
+  const drop = (to, type, what) => page.evaluate(async ([to, type, what]) => {
+    const data = new DataTransfer(), el = document.querySelector(to);
+    what ? data.items.add(new File([await (await fetch('made-up.bin')).arrayBuffer()], what)) : data.setData('text/plain', 'words');
+    const e = new DragEvent(type, { dataTransfer: data, bubbles: true, cancelable: true });
+    el.dispatchEvent(e);
+    return [e.defaultPrevented, document.querySelector('#drop').classList.contains('over')];
+  }, [to, type, what]);
+  assert.deepEqual(await drop('#drop', 'dragover', 'a.bin'), [true, true]);
+  assert.deepEqual(await drop('footer', 'drop', 'a.bin'), [true, false]);
+  await ready(page);
+  assert.deepEqual(await drop('#drop', 'drop'), [false, false], 'words are not a file');
+  await finish(page);
+});
+
+test('host page: Chinese, and the language is the same on both pages', { skip }, async () => {
+  recipe();
+  const page = await visit('z7-host.html', pc);
+  await give(page, nikonFile());
+  await ready(page);
+  await page.locator('.agree input').check();
+  await chinese(page).click();
+  assert.equal(await page.title(), '尼康 Z 7 宿主固件');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
+  assert.ok(await page.getByRole('button', { name: '保存 EG161080.BIN' }).isEnabled(), 'nothing is lost');
+  const plain = async () => (await text(page, 'main')).split('\n').filter(t => /[a-z]{3}/i.test(t) && !/\p{Script=Han}/u.test(t) && !/^(EG161080\.BIN|SHA-256：\s*[0-9a-f]{64}|tylermcm\/nikon-z7-extensions)$/.test(t.trim()));
+  assert.deepEqual(await plain(), []);
+  await give(page, 'Setup.exe', 'MZ');
+  assert.match(await trouble(page), /「Setup\.exe」是 Windows 程序/);
+  assert.deepEqual(await plain(), []);
+  await page.locator('#home').click();
+  await page.locator('#cameras .camera').first().waitFor();
+  assert.ok(await chinese(page).isChecked());
+  await chinese(page).click();
+  await page.goBack();
+  assert.equal(await text(page, '#model'), 'Camera host for the Nikon Z\u00a07');
+  await finish(page);
+});
+
+test('host page, 360 px: nothing sticks out, targets and text are large enough', { skip }, async () => {
+  recipe();
+  for (const locale of ['en-GB', 'zh-CN']) {
+    const page = await visit('z7-host.html', { locale, hasTouch: true, isMobile: true });
+    const look = async at => assert.deepEqual(await page.evaluate(() => {
+      const out = [], seen = e => e.checkVisibility() && !e.closest('.sr');
+      if (document.documentElement.scrollWidth > 360) out.push('page is wider than the screen');
+      for (const e of document.querySelectorAll('button, .agree')) { const r = e.getBoundingClientRect(); if (seen(e) && (r.height < 43.9 || r.width < 43.9)) out.push(e.outerHTML.slice(0, 80)); }
+      for (const e of document.querySelectorAll('body *')) {
+        if (!seen(e)) continue;
+        if (e.getBoundingClientRect().right > 360.5) out.push('sticks out: ' + e.outerHTML.slice(0, 80));
+        if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14) out.push('small text: ' + e.textContent.slice(0, 40));
+      }
+      return out;
+    }), [], `${locale} ${at}`);
+    await look('start');
+    await give(page, `${'long'.repeat(40)}.bin`, 'x');
+    await trouble(page);
+    await look('error');
+    await give(page, nikonFile());
+    await ready(page);
+    await look('ready');
+    await finish(page);
+  }
+});
+
+test('host page as one file: works from a file, without network', { skip }, async () => {
+  const data = join(tmp, 'data'), out = join(tmp, 'host.html'), HOME = 'https://example.org/b/';
+  cpSync(join(root, 'tests/fixtures'), data, { recursive: true });
+  mkdirSync(join(data, 'packs/z7-tylermcm'));
+  writeFileSync(join(data, RECIPE), JSON.stringify(z7.recipe));
+  const pack = JSON.parse(readFileSync(join(data, 'packs/demo-link/pack.json')));
+  pack.host.page = 'z7-host.html';
+  writeFileSync(join(data, 'packs/demo-link/pack.json'), JSON.stringify(pack));
+  for (const home of ['', HOME]) {
+    const single = (...more) => execFileSync('python3', ['-B', join(root, 'tools/make_single.py'), '--data', data, '-o', out, '--home', home, ...more]);
+    single('--page', 'z7-host');
+    const page = await visit(pathToFileURL(out).href, { offline: true });
+    await give(page, nikonFile());
+    await ready(page);
+    await page.locator('.agree input').check();
+    const made = await download(page, () => page.locator('#save').click());
+    assert.equal(made.name, 'EG161080.BIN');
+    assert.ok(made.data.equals(z7.want));
+    assert.deepEqual([await page.locator('#home').getAttribute('href'), await page.locator('#features').getAttribute('href')], home ? [HOME, HOME + '#z7-tylermcm='] : [null, null]);
+    assert.deepEqual(page.outside, []);
+    await finish(page);
+
+    single();   // the main page as one file: the link to the host page leads to the published one, or is not there
+    const main = await visit(pathToFileURL(out).href, { offline: true });
+    await pick(main, /Demo One/);
+    assert.deepEqual(await main.locator('#about-pack .host a').evaluateAll(l => l.map(a => a.getAttribute('href')).filter(u => /z7-host/.test(u))), home ? [HOME + 'z7-host.html'] : []);
+    await finish(main);
+  }
+});
+
+test('published packs: the Z 7 page leads to the page that makes its host, other cameras have their guide', site, () => onSite(async () => {
+  for (const { id } of JSON.parse(readFileSync(join(root, 'packs/index.json'))).packs) for (const size of [pc, {}]) {
+    const page = await visit(`#${id}`, size);
+    await opened(page);
+    const links = await page.locator('#about-pack .host a').evaluateAll(l => l.map(a => a.getAttribute('href')));
+    assert.equal(links.length, id === 'z7-tylermcm' ? 2 : 1, id);
+    assert.match(links.at(-1), /^https:\/\/github\.com\//);
+    if (id === 'z7-tylermcm') {
+      assert.equal(links[0], 'z7-host.html');
+      assert.doesNotMatch(await page.locator('body').innerText(), /never ask/);
+      await page.locator('#about-pack .host a').first().click();
+      await page.locator('#features').click();   // and back to the features, without zebras
+      await opened(page);
+      assert.equal(new URL(page.url()).hash, '#z7-tylermcm=');
+      assert.equal(await flip(page, 'Photo highlights (zebra stripes)').isChecked(), false);
+    }
     await finish(page);
   }
 }));

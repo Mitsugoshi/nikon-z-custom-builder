@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2b2927">
+<meta name="description" content="Makes the camera host for the original Nikon Z 7 from your own copy of Nikon's update file, in the browser. Unofficial, not from Nikon.">
+<title>Camera host for the Nikon Z 7</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="z7-host.js"></script>
+</head>
+<body class="start host-page">
+<header class="bar" id="head">
+  <h1><a id="home" data-t="title">Nikon Z custom builder</a></h1>
+  <button type="button" role="switch" id="lang" aria-checked="false" aria-label="中文 (Chinese)"><span lang="en">EN</span><span lang="zh-Hans">中文</span></button>
+</header>
+<main>
+  <noscript><p class="box">This page needs JavaScript. / 此页面需要 JavaScript。</p></noscript>
+  <p id="unofficial" data-t="unofficial">Unofficial, not from Nikon. Modified camera software can damage a camera, and you use it at your own risk.</p>
+  <section id="cover" aria-labelledby="model">
+    <h2 id="model" data-t="name">Camera host for the Nikon Z 7</h2>
+    <p class="lead" data-t="intro"></p>
+  </section>
+  <section id="plate" aria-labelledby="h-for">
+    <h3 id="h-for" data-t="forTitle"></h3>
+    <ul class="facts" id="for-list"></ul>
+    <p class="box" data-t="risk"></p>
+  </section>
+  <div id="list">
+    <section class="group">
+      <header><h3 data-t="get"></h3></header>
+      <p data-t="getText"></p>
+      <p><a href="https://downloadcenter.nikonimglib.com/en/download/fw/558.html" target="_blank" rel="noopener noreferrer" data-t="getLink"></a></p>
+    </section>
+    <section class="group">
+      <header><h3 data-t="make"></h3></header>
+      <p data-t="makeText"></p>
+      <div id="drop">
+        <input type="file" id="file" hidden>
+        <button type="button" id="pick" class="main"></button>
+        <span data-t="drop"></span>
+      </div>
+      <div id="out"></div>
+    </section>
+    <section class="group">
+      <header><h3 data-t="put"></h3></header>
+      <ol class="inorder" id="put-list"></ol>
+      <p data-t="putNote"></p>
+    </section>
+    <section class="group">
+      <header><h3 data-t="add"></h3></header>
+      <p data-t="addText"></p>
+      <p><a id="features" data-t="addLink"></a></p>
+      <p data-t="addNote"></p>
+    </section>
+  </div>
+  <footer>
+    <p><span data-t="source"></span> <a href="https://github.com/tylermcm/nikon-z7-extensions" target="_blank" rel="noopener noreferrer">tylermcm/nikon-z7-extensions</a></p>
+    <p data-t="sourceNote"></p>
+  </footer>
+</main>
+<p id="live" class="sr" role="status"></p>
+</body>
+</html>

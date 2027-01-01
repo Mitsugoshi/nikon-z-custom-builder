@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { HOST, TEXT } from '../text.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const json = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -32,6 +33,26 @@ const clean = (x, where) => {
     assert.doesNotMatch(s, /\p{Extended_Pictographic}|undefined|\bNone\b.*\bnull\b|�/u, `${where}${at}: unexpected characters`);
   }
 };
+
+test('text.js: both languages have the same entries', () => {
+  const shape = (x, at) => x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => shape(v, `${at}/${k}`)) : [`${at} ${typeof x}`];
+  for (const [name, all] of Object.entries({ TEXT, HOST })) {
+    assert.deepEqual(Object.keys(all), LANGS);
+    assert.deepEqual(shape(all.zh, name).sort(), shape(all.en, name).sort());
+  }
+  assert.deepEqual(Object.keys(HOST.en).filter(k => k in TEXT.en), [], 'z7-host.js uses both, so a name must not be in both');
+  clean(HOST, 'HOST');
+  // file names, versions and checksum names are the same in both languages
+  const marks = x => [...new Set(JSON.stringify([...strings(x)].map(s => s[1])).match(/\b(?:[\w-]+\.(?:BIN|bin)|C \d\.\d\d|Z \d(?:II)?|SHA-256|33 MB)(?!\w)/g))].sort();
+  assert.deepEqual(marks(HOST.zh), marks(HOST.en));
+  assert.deepEqual(marks(HOST.zh.putList), marks(HOST.en.putList));
+});
+
+test('the published site has every file of the pages', () => {
+  const copied = readFileSync(join(root, '.github/workflows/pages.yml'), 'utf8').match(/cp -r (.*) _site\/$/m)[1].split(' ');
+  assert.deepEqual(readdirSync(root).filter(f => /\.(html|css|js)$/.test(f) && !/^nikon-z-custom-builder.*\.html$/.test(f)).filter(f => !copied.includes(f)), []);
+  for (const f of copied) assert.ok(existsSync(join(root, f)), f);
+});
 
 test('translations.json', () => {
   clean(words, 'translations.json');

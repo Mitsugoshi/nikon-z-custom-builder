@@ -4,6 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { crc32, gunzipSync } from 'node:zlib';
 import { all, resolve, untick } from '../core/select.js';
 import { build } from '../core/build.js';
@@ -88,6 +91,13 @@ test('pack.json is complete', () => {
   for (const id of pack.together.flat()) assert.ok(switches.includes(id));
   assert.ok(pack.host.text.en && pack.host.text.zh && pack.host.guide.includes(pack.source.commit));
   assert.equal(pack.install.en.length, pack.install.zh.length);
+  assert.ok(existsSync(new URL('../../' + pack.host.page, root)));
+});
+
+test('making the pack again gives the same texts', () => {
+  const tools = fileURLToPath(new URL('../../tools', root)), said = execFileSync('python3', ['-B', '-c',
+    'import sys, json; sys.path.insert(0, sys.argv[1]); import make_pack_z7 as m; print(json.dumps([m.HOST, m.INSTALL, m.COMMIT, m.MENU, m.TOGETHER]))', tools]);
+  assert.deepEqual(JSON.parse(said), [pack.host, pack.install, pack.source.commit, pack.menu, pack.together]);
 });
 
 test('every selection the page allows has a file, and there are no others', async () => {

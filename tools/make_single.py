@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Packs the page, its code, the texts and all packs into ONE html file that needs no network.
+"""Packs a page, its code, the texts and its data into ONE html file that needs no network.
 
     python3 tools/make_single.py -o nikon-z-custom-builder.html [--home https://example.org/] [--packs z7ii-upstream,z7]
+    python3 tools/make_single.py --page z7-host -o nikon-z-custom-builder-z7-host.html [--home https://example.org/]
 
---home   address of the published page; "Copy link" and BUILD.TXT then point there
---packs  only these cameras, for a smaller file
+--page   "index" with the packs, or "z7-host", which makes the camera host for the Z 7
+--home   address of the published pages; "Copy link", BUILD.TXT and the links from one page to the other then point there
+--packs  only these cameras, for a smaller file (index)
 --data   folder that holds packs/ (default: this repository)
 """
 import argparse, base64, gzip, json, posixpath, re, sys
@@ -85,17 +87,18 @@ def pack_files(pack):
         yield pack['link']['objects']
 
 
-def data(root, only):
+def as_json(path, value):
+    text = json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    return f'<script type="application/json" data-path="{path}">{text}</script>'
+
+
+def packs(root, only):
     index = json.loads((root / 'packs/index.json').read_text('utf-8'))
     if only:
         unknown = set(only) - {p['id'] for p in index['packs']}
         if unknown:
             sys.exit('no such pack: ' + ', '.join(sorted(unknown)))
         index['packs'] = [p for p in index['packs'] if p['id'] in only]
-
-    def as_json(path, value):
-        text = json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-        return f'<script type="application/json" data-path="{path}">{text}</script>'
     yield as_json('packs/index.json', index)
     for p in index['packs']:
         pack = json.loads((root / p['path'] / 'pack.json').read_text('utf-8'))
@@ -109,26 +112,31 @@ def data(root, only):
             yield f'<script type="text/plain" data-path="{p["path"]}{name}">{base64.b64encode(small).decode()}</script>'
 
 
-def make(root, home, only):
-    seen, core, page, worker = set(), [], [], []
-    for path in ('core/build.js', 'core/card.js', 'core/zip.js'):
-        convert(path, seen, core)
-    convert('core/worker.js', set(seen), worker)
-    convert('app.js', seen, page)
-    html = (ROOT / 'index.html').read_text('utf-8')
+def make(root, home, only, page='index'):
+    seen, core, code, worker, file = set(), [], [], [], page + '.html'
+    if page == 'index':
+        for path in ('core/build.js', 'core/card.js', 'core/zip.js'):
+            convert(path, seen, core)
+        convert('core/worker.js', set(seen), worker)
+        main, data = 'app.js', packs(root, only)
+    else:
+        recipe = 'packs/z7-tylermcm/host.json'
+        main, data = page + '.js', [as_json(recipe, json.loads((root / recipe).read_text('utf-8')))]
+    convert(main, seen, code)
+    html = (ROOT / file).read_text('utf-8')
 
     def swap(pattern, new):
         nonlocal html
         html, n = re.subn(pattern, lambda m: new, html, count=1)
         if n != 1:
-            sys.exit('index.html has changed, not found: ' + pattern)
+            sys.exit(f'{file} has changed, not found: {pattern}')
     swap(r'(?<=http-equiv="Content-Security-Policy" content=")[^"]*', POLICY)
     style = re.sub(r'url\((fonts/[\w.-]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((ROOT / m[1]).read_bytes()).decode() + ')',
                    (ROOT / 'style.css').read_text('utf-8'))
     swap(r'<link rel="stylesheet"[^>]*>', '<style>\n' + style + '</style>')
-    swap(r'<script type="module" src="app.js"></script>\n', '')
-    scripts = [*data(root, only), script('\n'.join(core), id='ncb-core'), script('\n'.join(worker), id='ncb-worker', type='text/plain'),
-               script(BOOT % json.dumps(home or None)), script('\n'.join(page))]
+    swap(f'<script type="module" src="{main}"></script>\n', '')
+    scripts = [*data, script('\n'.join(core), id='ncb-core'), script('\n'.join(worker), id='ncb-worker', type='text/plain'),
+               script(BOOT % json.dumps(home or None)), script('\n'.join(code))]
     swap(r'</body>', '\n'.join(scripts) + '\n</body>')
     return html
 
@@ -136,10 +144,11 @@ def make(root, home, only):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('-o', '--output', default='nikon-z-custom-builder.html')
+    a.add_argument('--page', choices=['index', 'z7-host'], default='index')
     a.add_argument('--home', default='')
     a.add_argument('--packs', default='')
     a.add_argument('--data', type=Path, default=ROOT)
     o = a.parse_args()
-    text = make(o.data, o.home, [x for x in o.packs.split(',') if x])
+    text = make(o.data, o.home, [x for x in o.packs.split(',') if x], o.page)
     Path(o.output).write_text(text, 'utf-8')
     print(f'{o.output}: {len(text.encode()) / 1e6:.1f} MB')

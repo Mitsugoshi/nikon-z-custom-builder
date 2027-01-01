@@ -22,7 +22,8 @@ packs/z7ii-fork       tylermcm/z7ii-extensions, a fork of the project above, MIT
 packs/z7-tylermcm     tylermcm/nikon-z7-extensions, module sources MIT, Copyright (c) 2026 JKWTCN, WonderLantern and the
                       contributors of the project. packs/z7-tylermcm/files/LICENCES.TXT has the licences and credits and
                       comes with every build in the same way. The project gives out sources only; these modules were
-                      compiled for this page.
+                      compiled for this page. host.json holds the compiled camera host of the same project
+                      (MIT) and the positions where it goes. It was made without Nikon firmware.
 
 The names, descriptions, warnings and pictures of the features come from the documentation of these projects at the named
 commit and are under the same licences. Pictures are not copied; the page loads them from GitHub when a feature is opened.

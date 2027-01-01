@@ -7,15 +7,11 @@ import { looksLikeCard, newJob, saveToCard } from './core/card.js';
 import { zip } from './core/zip.js';
 import { TEXT } from './text.js';
 import { buttons, inOrder } from './guide.js';
+import { factLine, fill, firstLang, h, link, read, readJson, single, store } from './ui.js';
 
-const single = globalThis.NCB_SINGLE;   // the one-file version (tools/make_single.py): { read, worker, home }
 const $ = id => document.getElementById(id);
-const store = {   // may be blocked, for example in a page opened from a file
-  get(k) { try { return localStorage.getItem('ncb.' + k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem('ncb.' + k, v); } catch { /* not remembered then */ } },
-};
 
-let lang = store.get('lang') ?? (navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+let lang = firstLang();
 let T = TEXT[lang];
 let index = null, entry = null, pack = null, texts = {}, picked = new Set(), result = null, busy = false, turn = 0;
 let changed = false;                      // there were files, but the selection is another one now
@@ -34,20 +30,6 @@ const wide = matchMedia('(min-width: 1180px)'), barred = matchMedia('(min-width:
 let view = 'camera';
 
 /* small helpers */
-function h(tag, props = {}, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (v === undefined || v === null || v === false) continue;
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k === 'checked' || k === 'disabled') el[k] = v;
-    else el.setAttribute(k, v === true ? '' : v);
-  }
-  return fill(el, ...kids);
-}
-function fill(el, ...kids) {   // lists are opened up, null and false are left out
-  el.replaceChildren(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
-  return el;
-}
 const say = v => typeof v === 'string' ? v : v?.[lang] ?? v?.en ?? v?.zh ?? '';
 const has = v => typeof v === 'string' ? !!v : !!(v && (v[lang]?.length || v.en?.length || v.zh?.length));
 // keeps AF-C, AF-ON, 1.70-r5, "i menu" and "15 KB" on one line
@@ -64,7 +46,6 @@ const names = (ids, most = ids.length, more = T.more) => ids.slice(0, most).map(
 // for the search: AF-ON, AF\u2011ON and "af on" are the same
 const flat = t => t.normalize('NFKC').toLowerCase().replace(/[\s\u2010\u2011-]+/g, ' ');
 const bytes = n => n < 1000 ? `${n} B` : n < 1e6 ? `${Math.round(n / 1000)} KB` : `${(n / 1e6).toFixed(n < 1e7 ? 2 : 1)} MB`;
-const link = (url, text, props = {}) => h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, text);
 const safe = (url, start = 'https://') => typeof url === 'string' && url.startsWith(start) ? url : null;
 const pageUrl = () => single ? single.home ?? '' : location.href.replace(/#.*/s, '');
 const announce = text => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = text; }, 50); };
@@ -131,25 +112,6 @@ function drawing(marked) {
   return letter(el, marked);
 }
 
-async function read(path, got) {
-  if (single) return single.read(path);
-  let r;
-  try { r = await fetch(path, path.endsWith('.json') ? { cache: 'no-cache' } : {}); } catch { r = null; }
-  // a login page of a hotel or a proxy also comes with "ok"; no file of a pack is HTML
-  if (!r?.ok || /^text\/html\b/.test(r.headers.get('content-type'))) throw Object.assign(new Error(path), { code: 'load', detail: path });
-  if (!got || !r.body) return new Uint8Array(await r.arrayBuffer());
-  const parts = [], from = r.body.getReader();
-  let n = 0;
-  try {
-    for (let c; !(c = await from.read()).done;) { parts.push(c.value); n += c.value.length; got(n); }
-  } catch { throw Object.assign(new Error(path), { code: 'load', detail: path }); }
-  const out = new Uint8Array(n);
-  n = 0;
-  for (const c of parts) { out.set(c, n); n += c.length; }
-  return out;
-}
-const readJson = async path => JSON.parse(new TextDecoder().decode(await read(path)));
-
 /* camera */
 function drawCameras() {
   const here = $('cameras').contains(document.activeElement);
@@ -185,19 +147,24 @@ function unfold(on) {
 // About the pack. Above the list there is only room for the part that has to be done first, the rest is folded there.
 function drawAbout() {
   const s = pack.source, host = pack.host ?? {}, was = $('about-more')?.open;
-  const head = h('h3', {}, T.hostTitle(brief(say(host.needs)))), guide = hostGuide(host), more = guide && h('p', {}, guide);
-  const text = [has(host.needs) && !brief(say(host.needs)) && p('p', host.needs), p('p', has(host.text) ? host.text : T.hostText)];
+  const head = h('h3', {}, T.hostTitle(brief(say(host.needs)))), more = hostLinks(host).map(a => h('p', {}, a));
+  const text = has(host.text) ? p('p', host.text) : [has(host.needs) && !brief(say(host.needs)) && p('p', host.needs), p('p', T.hostText)];
   const terms = (pack.card ?? []).some(c => c.info && c.name === 'NOTICE') && /^[\w.-]+\/[\w.-]+$/.test(s.name);
   const facts = h('ul', { class: 'facts' }, fact(T.from, safe(s.url) ? link(s.url, s.name) : s.name), fact(T.version, s.version),
     fact(T.commit, h('span', { class: 'mono' }, s.commit.slice(0, 7))),
     fact(T.licence, s.licence, terms && [lang === 'zh' ? '，' : '; ', T.someData, ' ', link(`https://github.com/${s.name}/blob/${s.commit}/NOTICE`, 'NOTICE')]));
-  fill($('about-pack'), wide.matches ? [h('div', { class: 'host' }, head, text, more), facts]
+  fill($('about-pack'), wide.matches ? [h('div', { class: 'host' }, head, host.page ? [more, text] : [text, more]), facts]
     : [h('div', { class: 'host' }, head, more), h('details', { id: 'about-more', open: was }, h('summary', {}, T.aboutMore),
       has(entry.note) && p('p', entry.note, { class: 'about-note' }), text, facts)]);
 }
+// The ways to the camera host: the page of this site that makes it, if there is one, and the project's guide.
+// The one-file version has no such page beside it, so there the link goes to the published one.
+function hostLinks(host) {
+  const page = /^[\w-]+\.html$/.test(host?.page) && (single ? single.home && link(single.home + host.page, T.hostPage) : h('a', { href: host.page }, T.hostPage));
+  return [page, hostGuide(host)].filter(Boolean);
+}
 const hostGuide = host => (lang === 'zh' && safe(host?.guideZh) || safe(host?.guide)) && link(lang === 'zh' && safe(host.guideZh) || host.guide, T.hostGuide);
-// one line of a table with a name in the margin and the value beside it
-const fact = (name, ...value) => h('li', {}, h('span', { class: 'key' }, name, h('span', { class: 'colon' }, T.colon.trim())), h('span', { class: 'gap' }, ' '), h('span', { class: 'value' }, ...value));
+const fact = (name, ...value) => factLine(T.colon, name, ...value);
 
 const brief = v => v && v.length <= 20 ? v.replaceAll('-', '\u2011') : '';   // a version fits into the heading, a sentence does not
 
@@ -659,9 +626,9 @@ function drawResult() {
       h('button', { type: 'button', onclick: run }, T.retry)));
     return;
   }
-  const own = encode(pack, picked) !== '', todo = say(pack.install), guide = hostGuide(pack.host);
+  const own = encode(pack, picked) !== '', todo = say(pack.install);
   const install = left => [h('h3', {}, T.install),
-    h('p', {}, T.hostTitle(brief(say(pack.host?.needs))) + (lang === 'zh' ? '。' : '. '), guide),
+    h('p', {}, T.hostTitle(brief(say(pack.host?.needs))) + (lang === 'zh' ? '。' : '. '), hostLinks(pack.host).map((a, n) => [n > 0 && (lang === 'zh' ? '，' : ', '), a])),
     left && h('p', { class: 'box' }, T.buttonNote),
     Array.isArray(todo) && h('ol', { class: 'inorder' }, todo.map(t => h('li', {}, t))),
     moved(codes(pack, picked)) && h('p', { class: 'quiet' }, T.numbersMove)];

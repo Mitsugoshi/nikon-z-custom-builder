@@ -12,8 +12,9 @@ your own risk.
 
 ## How to use it
 
-1. Install the *camera host* of the project once, with the project's own guide. The page links to it. The files made here do
-   nothing on a camera without the host.
+1. Install the *camera host* of the project once. The files made here do nothing on a camera without it. For the Z 7, the page
+   [Camera host for the Nikon Z 7](https://mitsugoshi.github.io/nikon-z-custom-builder/z7-host.html) makes it and shows how to
+   install it. For the Z 7II, follow the project's own guide; the page links to it.
 2. Open the page and choose your camera. Every feature shows what it does, where it is in the menu and whether it was tested
    on a camera. A press on a name shows details and pictures.
 3. Everything is on at the start. Press ON to switch off what you do not want. If another feature needs it, the page says what
@@ -40,9 +41,22 @@ To go back, put the old files back or delete the `.BIN` files from the card.
 
 For other cameras the page links to the projects that support them.
 
+## Camera host for the Z 7
+
+The host is a small loader in the camera's firmware. It loads the file with the features from the memory card. The page
+`z7-host.html` makes it in the browser: you choose your own copy of Nikon's update file `Z_7_0380.bin`, and the page adds the
+loader of [tylermcm/nikon-z7-extensions](https://github.com/tylermcm/nikon-z7-extensions) and gives you `EG161080.BIN`. It takes
+no other file, and it gives out the result only if its checksum is that of the host that ran on the project's own Z 7.
+
+It is only for the original Z 7 with firmware C 3.80 and without the paid RAW video upgrade. **A failed or wrong firmware update
+can leave the camera unusable, and no way to recover it is known.** This host is enough for all features except "Photo
+highlights (zebra stripes)". That one needs a newer host, which should not be installed yet.
+
 ## Safety
 
-- No Nikon firmware is in this repository, and the page never asks for any. Please do not add any in issues or pull requests.
+- No Nikon firmware is in this repository. Please do not add any in issues or pull requests.
+- Only the page that makes the host for the Z 7 asks for Nikon's update file. It reads your own copy in the browser and sends it
+  nowhere.
 - Every part and file of a pack is checked against its checksum when the page loads it. If one is wrong, nothing is made.
 - A custom selection is made from the same compiled sources as the release, but a particular selection has usually not been
   tried on a camera by anyone. The label "Tested on camera" is what the project says about the feature in its own build.
@@ -55,7 +69,7 @@ For other cameras the page links to the projects that support them.
 
 makes one HTML file with everything in it (about 37 MB). It needs no network and can be sent by chat. `--packs z7ii-upstream`
 makes a file for one camera, about 5 MB for the Z 7II and 27 MB for the Z 7. The published page also offers them as
-`one-file/<pack id>.html`.
+`one-file/<pack id>.html`. `--page z7-host` packs the page that makes the host for the Z 7 (about 0.1 MB).
 
 ## How it works
 
@@ -74,6 +88,9 @@ version string. For the Z 7, whose module is a single source file, the pack hold
 This needs clang and ld.lld 20 for the Z 7II, and Zig 0.15.2 for the Z 7 (`tools/make_pack_z7.py`). The help text of each script
 lists its options. A pack is pinned to a commit. The workflow "Look for new releases" checks once a day, builds the new release,
 compares the full build with the release files byte for byte, runs all tests and opens a pull request. A person decides.
+
+The recipe for the Z 7 host, `packs/z7-tylermcm/host.json`, comes from `tools/make_z7_host.py`. That needs Zig 0.15.2 and
+keystone-engine, but no Nikon firmware.
 
 ### Add a camera
 
@@ -110,7 +127,7 @@ files. The page lists them with every build, and the ZIP and "Save to card" cont
 
 ### 使用方法
 
-1. 先按项目自己的指南安装一次**宿主固件**（页面有链接）。没有宿主时，此处生成的文件不起作用。
+1. 先安装一次**宿主固件**，没有它，此处生成的文件不起作用。Z 7 可在[尼康 Z 7 宿主固件](https://mitsugoshi.github.io/nikon-z-custom-builder/z7-host.html)页面生成，页面上有安装步骤；Z 7II 请按项目自己的指南安装（页面有链接）。
 2. 打开网页并选择相机。每项功能都写明用途、菜单位置和是否经过实机测试，点功能名称可查看详细说明和图片。
 3. 所有功能默认开启。点 ON 即可关闭不需要的功能。如果其他功能依赖它，页面会说明哪些功能会一起关闭。在电脑上，左侧栏会列出已关闭的功能。
 4. 点“生成”，然后选择“写入存储卡”（电脑，以及支持写入文件夹的手机浏览器）、“保存文件”或 ZIP。
@@ -122,9 +139,16 @@ files. The page lists them with every build, and the ZIP and "Save to card" cont
 
 **如果要关闭的功能已分配给相机按键，** 请先在相机上把该按键设为“无”，之后再重新分配。
 
+### Z 7 宿主固件
+
+宿主固件是相机固件中的一个小型加载程序，用来从存储卡载入功能文件。`z7-host.html` 页面在浏览器中生成它：选择您自己下载的尼康升级文件 `Z_7_0380.bin`，页面会写入 [tylermcm/nikon-z7-extensions](https://github.com/tylermcm/nikon-z7-extensions) 的加载程序，并给出 `EG161080.BIN`。页面不接受其他文件；只有结果的校验值与在该项目的 Z 7 上实际运行过的宿主固件一致时，才会给出文件。
+
+仅适用于固件版本为 C 3.80、没有做过付费 RAW 视频升级的初代 Z 7。**升级失败或装错固件都可能使相机无法使用，目前没有已知的恢复方法。** 除「照片加亮显示（斑马纹）」外，所有功能都可使用此宿主固件；斑马纹需要更新的宿主固件，目前请不要安装。
+
 ### 安全说明
 
-- 本仓库不包含尼康固件，页面也不会要求您提供固件。请不要在 Issue 或 Pull Request 中上传固件。
+- 本仓库不包含尼康固件。请不要在 Issue 或 Pull Request 中上传固件。
+- 只有生成 Z 7 宿主固件的页面需要尼康升级文件。它在浏览器中读取您自己的文件，不会发送到任何地方。
 - 页面载入每个部件和文件时都会核对校验值，不一致时不会生成任何文件。
 - 自选组合使用与发布版相同的已编译代码，但具体某个组合通常没有人在相机上试过。“已实机测试”是项目对其自身版本中该功能的说明。
 - 所有操作都在浏览器中完成，不上传任何内容，没有 Cookie，也没有统计。只有打开某项功能时才会从 GitHub 载入图片。
